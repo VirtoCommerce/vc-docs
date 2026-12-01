@@ -59,9 +59,10 @@ Next you will be forced to set your own credentials:
 1. Login to your new environment using new credentials.
 1. In the main menu, click **Security**.
 1. Go to **Users** --> **admin** --> **API key**.
-1. In the next blade, click **Generate** in the toolbar, then copy the generated API key to clipboard. 
+1. In the next blade, click **OK**. If the admin already has a key, click **Generate** in the toolbar and confirm with **Yes** instead.
+1. Copy the key from the **New API key** field to clipboard.
 
-You will need this API key later.
+You will need this API key later. The key is shown only once: save it now. If it is lost, generate a new one.
 
 
 ## Enable GitOps

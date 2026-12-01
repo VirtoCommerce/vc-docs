@@ -72,5 +72,5 @@ For category managers, the Platform will only display modules for which they hav
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../order-manager">← Order manager</a>
-    <a href="../api-key">Generating API key →</a>
+    <a href="../api-key">Managing API keys →</a>
 </div>
