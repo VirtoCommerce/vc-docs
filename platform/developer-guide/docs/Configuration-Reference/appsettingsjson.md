@@ -576,6 +576,22 @@ This node configures AI-based document processing services and file upload setti
 ```
 
 
+### ApiKeyAuthentication
+
+This optional node configures [API key authentication](../Fundamentals/Security/authentication/api-key-authentication.md).
+
+| Node             | Default or sample value | Description |
+| ---------------- | ----------------------- | ----------- |
+| AllowQueryString | true                    | Accept an API key in the `api_key` query string parameter. Set to `false` to accept keys only in the `api_key` header. |
+
+**Example**
+
+```json title="appsettings.json"
+"ApiKeyAuthentication": {
+    "AllowQueryString": false
+}
+```
+
 ### Assets
 
 This **required** node defines how the Virto Commerce Platform manages assets (files), including storage location, access configuration, and provider-specific settings.

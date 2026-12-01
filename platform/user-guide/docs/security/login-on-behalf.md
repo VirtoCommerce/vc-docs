@@ -63,6 +63,6 @@ The change takes effect on the operator's next action, with no sign-out required
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../api-key">← Generating API key</a>
+    <a href="../api-key">← Managing API keys</a>
     <a href="../active-sessions">Managing active sessions →</a>
 </div>

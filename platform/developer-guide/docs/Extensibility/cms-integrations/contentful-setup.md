@@ -60,6 +60,9 @@ To synchronize content changes from Contentful with the Virto Commerce Platform,
     * {STOREID} is the ID of the Virto Commerce store.
     * {VIRTO_API_KEY} is the [Virto Commerce API key](/platform/user-guide/latest/security/api-key/).
 
+    !!! note
+        The key is passed in the query string, so the `ApiKeyAuthentication:AllowQueryString` setting must stay `true` (the default).
+
     ![Configure events](media/configure-events.png)
 
 1. In the event selection section, enable only the following entry events:
