@@ -8,7 +8,7 @@ To configure event translation within the Event Bus module, you have two options
 Both methods utilize the same data structures for options.
 
 !!! note
-    Accessing API endpoints requires [creating an API Key and granting permissions beforehand](https://virtocommerce.com/docs/latest/user-guide/security/#generate-api-key).
+    Accessing API endpoints requires [creating an API Key and granting permissions beforehand](/platform/user-guide/latest/security/api-key/).
 
 
 ## Provider connections
