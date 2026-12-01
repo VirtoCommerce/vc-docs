@@ -75,6 +75,9 @@ The following example shows how to configure scaling for push notifications usin
 ...
 ```
 
+!!! note
+    **HubUrl** passes a Platform [API key](../Security/authentication/api-key-authentication.md) in the query string, so keep the `ApiKeyAuthentication:AllowQueryString` setting `true` (the default) on these instances. Use the key of a dedicated service account.
+
 ## Session affinity (sticky sessions)
 
 **Session affinity**, also called **sticky sessions**, keeps a client's requests routed to the same Platform instance. On Azure App Service this is the **ARR Affinity** setting (Application Request Routing), toggled per app under **Configuration** --> **General settings** --> **ARR affinity**.
