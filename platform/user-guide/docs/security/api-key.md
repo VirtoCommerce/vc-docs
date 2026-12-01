@@ -1,4 +1,4 @@
-# Manage API Keys
+﻿# Manage API Keys
 
 An API key lets an external system, such as an ERP, PIM or integration script, call the Platform REST API on behalf of a user. Each call runs with the permissions of the key's owner.
 

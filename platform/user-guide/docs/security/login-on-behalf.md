@@ -1,4 +1,4 @@
-# Log in on Behalf
+﻿# Log in on Behalf
 
 The **Login on behalf** feature lets you sign in as another user and act on their behalf without ever seeing or entering their password. It serves two audiences:
 

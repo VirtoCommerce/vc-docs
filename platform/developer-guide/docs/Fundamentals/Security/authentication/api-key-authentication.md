@@ -1,4 +1,4 @@
-
+﻿
 Virto Commerce supports simple authentication based on sending an API key with each request. A request with an API key runs on behalf of the user the key belongs to, with that user's permissions.
 
 One of the clear advantages of API key authentication is its simplicity: a single key authenticates a request. This makes calls easy from scripts, cURL, integrations and interactive docs.

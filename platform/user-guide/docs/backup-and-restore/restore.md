@@ -47,7 +47,9 @@ Your own admin account (username) will not be modified — your password and act
 
 The Platform automatically preserves the account of the administrator who initiated the restore. Your **PasswordHash**, **SecurityStamp**, **LockoutEnd**, and **AccessFailedCount** values stay unchanged, your active session is not invalidated, and the password you logged in with continues to work.
 
-All other users in the backup file have their credentials replaced with the values stored in the backup. API keys keep working after the restore, including keys from a backup made before the upgrade to Platform 3.1107.0, which are stored as hashes when restored. After the restore, they may need to use the password they had at the moment the backup was created.
+All other users in the backup file have their credentials replaced with the values stored in the backup. After the restore, they may need to use the password they had at the moment the backup was created.
+
+API keys keep working after the restore, including keys from a backup made before the upgrade to Platform 3.1107.0, which are stored as hashes when restored.
 
 <br>
 <br>
