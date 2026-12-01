@@ -54,6 +54,6 @@ The Frontend application will open in a new window and prompt you to re-enter yo
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../api-key">← Generating API key</a>
+    <a href="../api-key">← Managing API keys</a>
     <a href="../active-sessions">Managing active sessions →</a>
 </div>
