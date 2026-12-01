@@ -1,4 +1,4 @@
-﻿# Log in on Behalf
+# Log in on Behalf
 
 The **Login on behalf** feature lets you sign in as another user and act on their behalf without ever seeing or entering their password. It serves two audiences:
 
@@ -63,6 +63,6 @@ The change takes effect on the operator's next action, with no sign-out required
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../api-key">← Generating API key</a>
+    <a href="../api-key">← Managing API keys</a>
     <a href="../active-sessions">Managing active sessions →</a>
 </div>
