@@ -48,6 +48,8 @@ User 'admin' skipped to preserve your active session — password and security s
 !!! warning
     All other users in the backup file have their credentials replaced with the values stored in the backup. After the restore, they may need to use the password they had at the moment the backup was created.
 
+API keys keep working after the restore, including keys from a backup made before the upgrade to Platform 3.1039.22, which are stored as hashes when restored.
+
 <br>
 <br>
 ********
