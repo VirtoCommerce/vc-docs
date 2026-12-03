@@ -29605,7 +29605,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- mkdocs-git-revision-date-localized-plugin -->
         
         Last update:
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="August 18, 2026 10:35:31 UTC">August 18, 2026</span>
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 11:49:58 UTC">December 3, 2026</span>
         
 
         <!-- mkdocs-git-revision-date-plugin -->
@@ -29680,6 +29680,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">    </span><span class="p">}</span>
 <a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="err">...</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>HubUrl</strong> passes a Platform <a href="../../Security/authentication/api-key-authentication/">API key</a> in the query string, so keep the <code>ApiKeyAuthentication:AllowQueryString</code> setting <code>true</code> (the default) on these instances. Use the key of a dedicated service account.</p>
+</div>
 <h2 id="configure-hangfire-server-to-process-background-jobs-in-another-process">Configure hangfire server to process background jobs in another process<a class="headerlink" href="#configure-hangfire-server-to-process-background-jobs-in-another-process" title="Permanent link">&para;</a></h2>
 <p>To ensure overall application reliability, it is important to process all background tasks on a separate Platform instance (process). This separation prevents background processing from consuming excessive CPU or other resources, which could otherwise degrade the main application's performance. We strongly recommend using a dedicated Platform instance for processing background jobs.</p>
 <p>To configure this setup, set up one Platform instance (<strong>Commerce services</strong> on the diagram above) to only enqueue background jobs. Another Platform instance (<strong>Authoring</strong> on the diagram above) will host the Hangfire server responsible for processing these background jobs, which are retrieved from shared storage.</p>

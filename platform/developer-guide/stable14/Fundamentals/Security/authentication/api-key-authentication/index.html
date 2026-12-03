@@ -98,7 +98,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div data-md-component="skip">
       
         
-        <a href="#create-api-key" class="md-skip">
+        <a href="#how-api-keys-are-stored" class="md-skip">
           Skip to content
         </a>
       
@@ -9725,6 +9725,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         
         <!-- Table of contents item -->
 <li class="md-nav__item">
+    <a href="#how-api-keys-are-stored" class="md-nav__link">
+        How API keys are stored
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
     <a href="#create-api-key" class="md-nav__link">
         Create API key
     </a>
@@ -9736,7 +9746,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- Table of contents item -->
 <li class="md-nav__item">
     <a href="#use-api-key" class="md-nav__link">
-        Use API Key
+        Use API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#manage-api-keys-through-rest-api" class="md-nav__link">
+        Manage API keys through REST API
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#upgrade-existing-installation" class="md-nav__link">
+        Upgrade existing installation
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#changes-for-custom-code" class="md-nav__link">
+        Changes for custom code
     </a>
 
     <!-- Render nested item list -->
@@ -29450,6 +29490,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         
         <!-- Table of contents item -->
 <li class="md-nav__item">
+    <a href="#how-api-keys-are-stored" class="md-nav__link">
+        How API keys are stored
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
     <a href="#create-api-key" class="md-nav__link">
         Create API key
     </a>
@@ -29461,7 +29511,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- Table of contents item -->
 <li class="md-nav__item">
     <a href="#use-api-key" class="md-nav__link">
-        Use API Key
+        Use API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#manage-api-keys-through-rest-api" class="md-nav__link">
+        Manage API keys through REST API
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#upgrade-existing-installation" class="md-nav__link">
+        Upgrade existing installation
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#changes-for-custom-code" class="md-nav__link">
+        Changes for custom code
     </a>
 
     <!-- Render nested item list -->
@@ -29489,7 +29569,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- mkdocs-git-revision-date-localized-plugin -->
         
         Last update:
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="October 15, 2025 11:01:34 UTC">October 15, 2025</span>
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 11:49:58 UTC">December 3, 2026</span>
         
 
         <!-- mkdocs-git-revision-date-plugin -->
@@ -29511,33 +29591,124 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 <!-- Markdown content -->
-<p>Virto commerce supports simple authentication based on sending an API key across all requests to authenticate a user.</p>
-<p>One of the clear advantages of using API key authentication is its inherent simplicity. It is a single key that allows you to authenticate just by including it. This simplicity also enables the user to make calls easily, with cURL, interactive docs, or even in their browser.</p>
+<p>Virto Commerce supports simple authentication based on sending an API key with each request. A request with an API key runs on behalf of the user the key belongs to, with that user's permissions.</p>
+<p>One of the clear advantages of API key authentication is its simplicity: a single key authenticates a request. This makes calls easy from scripts, cURL, integrations and interactive docs.</p>
+<h2 id="how-api-keys-are-stored">How API keys are stored<a class="headerlink" href="#how-api-keys-are-stored" title="Permanent link">&para;</a></h2>
+<p>Starting with Platform 3.1007.30, the Platform does not store API keys:</p>
+<ul>
+<li>A key is saved as a SHA-256 hash (<code>ApiKeyHash</code>) and a short hint (<code>ApiKeyHint</code>), such as <code>vc_U…Y2sU</code>.</li>
+<li>New keys are generated by the Platform: <code>vc_</code> followed by 256 random bits, 46 characters in total.</li>
+<li>A key is returned <strong>only once</strong>, in the response that creates or replaces it. Afterwards, the back office, the REST API and backups contain only the hint and the hash. A lost key cannot be recovered; replace it.</li>
+</ul>
 <h2 id="create-api-key">Create API key<a class="headerlink" href="#create-api-key" title="Permanent link">&para;</a></h2>
-<p>To create a new API key:</p>
-<ol>
-<li>Open Platform and click <strong>Security</strong> in the main menu. </li>
-<li>In the next blade, click <strong>Users</strong>.</li>
-<li>In the next blade, select the desired user. </li>
-<li>In the next blade, click on the <strong>Api key</strong> widget. </li>
-<li>
-<p>Click <strong>Generate</strong> in the toolbar. The Api key appears in the corresponding field:</p>
-<p><img alt="API Key widget" src="../media/api-key-widget.png" />
-1. Click <strong>OK</strong> to save the changes.</p>
-</li>
-</ol>
+<p>To create a key in the back office, follow <a href="/platform/user-guide/latest/security/api-key/">Manage API keys</a>.</p>
+<p>To create a key through the REST API, send:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>POST /api/platform/security/users/apikeys
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>{ &quot;userId&quot;: &quot;&lt;user id&gt;&quot;, &quot;isActive&quot;: true }
+</code></pre></div>
+<p>The response contains the new key in <code>apiKey</code>. Store it in a secret store at once; it is not returned again.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Each API key must be associated with a user account, as all requests with an API key will be authorized on behalf of the user that API key is associated with.</p>
+<p>Each API key belongs to a user account. Requests with the key are authorized on behalf of that user. Only an administrator can manage the API keys of another administrator.</p>
 </div>
-<h2 id="use-api-key">Use API Key<a class="headerlink" href="#use-api-key" title="Permanent link">&para;</a></h2>
-<p>You can include the API key into a REST API call as a query parameter with the following format (replace <strong>API_KEY</strong> with the key string of your API key):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>GET https://{platform_host}/api/some_resource?api_key=API_KEY
-</code></pre></div>
-<p>Alternatively, you can use the <code>api_key</code> header to provide your key:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GET http://{platform_host}/api/some_resource 
+<h2 id="use-api-key">Use API key<a class="headerlink" href="#use-api-key" title="Permanent link">&para;</a></h2>
+<p>Send the key in the <code>api_key</code> header:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>GET https://{platform_host}/api/some_resource
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>api_key: API_KEY
 </code></pre></div>
+<p>You can also send the key as a query parameter:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>GET https://{platform_host}/api/some_resource?api_key=API_KEY
+</code></pre></div>
+<p>Prefer the header: URLs are often written to access and proxy logs. To accept keys in the header only, set <code>ApiKeyAuthentication:AllowQueryString</code> to <code>false</code> in the <a href="../../../../Configuration-Reference/appsettingsjson/">appsettings.json</a> file; the default is <code>true</code>.</p>
+<h2 id="manage-api-keys-through-rest-api">Manage API keys through REST API<a class="headerlink" href="#manage-api-keys-through-rest-api" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Permission</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/platform/security/users/{userId}/apikeys</code></td>
+<td></td>
+<td>The user's keys; <code>apiKey</code> holds the hint, never the key or the hash.</td>
+</tr>
+<tr>
+<td><code>POST /api/platform/security/users/apikeys</code></td>
+<td><code>platform:security:update</code></td>
+<td>Creates a key, or updates the key whose <code>id</code> is sent. Returns the saved key; <code>apiKey</code> holds the key only if this request set it.</td>
+</tr>
+<tr>
+<td><code>PUT /api/platform/security/users/apikeys</code></td>
+<td><code>platform:security:update</code></td>
+<td>Same as POST.</td>
+</tr>
+<tr>
+<td><code>POST /api/platform/security/users/apikeys/{keyId}/regenerate</code></td>
+<td><code>platform:security:update</code></td>
+<td>Replaces the key. The previous key stops working at once; the new key is returned once.</td>
+</tr>
+<tr>
+<td><code>DELETE /api/platform/security/users/apikeys?ids=…</code></td>
+<td><code>platform:security:delete</code></td>
+<td>Deletes the keys that exist. Returns 200 with no body.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Switch a key off or on:</strong> send its <code>id</code> and <code>isActive</code>, with no <code>apiKey</code> or with the hint you received. The stored key is kept; switching it on again restores the same key.</li>
+<li><strong>Choose your own key value:</strong> send <code>apiKey</code> with 32 to 128 visible ASCII characters (a GUID is accepted). Leading and trailing spaces are trimmed. A value that looks like a hint (contains <code>…</code>), contains other characters, or is already used by another key is refused.</li>
+<li><strong>Key id:</strong> create a key without <code>id</code>, and the Platform assigns it. An <code>id</code> that no key has returns 404, and nothing is created.</li>
+</ul>
+<p>Errors are returned as <code>application/problem+json</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://tools.ietf.org/html/rfc9110#section-15.5.1&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;The API key request is not valid.&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="nt">&quot;status&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="nt">&quot;detail&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;The API key must be 32 to 128 characters long. ...&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="nt">&quot;instance&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;/api/platform/security/users/apikeys&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;same as detail&gt;&quot;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid value (masked, length, characters), value already in use, invalid <code>id</code>, a key moved to another user, unknown owner.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>No permission, or a non-administrator manages an administrator's key.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>The key <code>id</code> does not exist, for example, the key was deleted in another session.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="upgrade-existing-installation">Upgrade existing installation<a class="headerlink" href="#upgrade-existing-installation" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Back up the database.</strong> The <code>AddUserApiKeyHash</code> migration hashes every existing key and removes its stored value. An older Platform version finds no keys afterwards.</li>
+<li><strong>Existing keys keep working.</strong> Integrations keep sending the same key value.</li>
+<li><strong>Rolling deploys:</strong> instances still on the old version reject API keys from the moment the migration runs until they are replaced. Use a <code>Recreate</code> rollout or a short maintenance window if API key clients must not see 401 for those minutes.</li>
+<li><strong>Backups:</strong> a backup made before the upgrade restores correctly, including keys shorter than 32 characters. A backup made after the upgrade contains only hashes and hints.</li>
+<li><strong>Recommended:</strong> rotate keys generated by older versions of the back office, and set <code>AllowQueryString</code> to <code>false</code> once all clients send the header.</li>
+</ul>
+<h2 id="changes-for-custom-code">Changes for custom code<a class="headerlink" href="#changes-for-custom-code" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>UserApiKey.ApiKey</code> read from <code>IUserApiKeyService</code> or <code>IUserApiKeySearchService</code> is <code>null</code>. Take the key from the response that creates it, and use <code>ApiKeyHint</code> for display.</li>
+<li><code>SaveApiKeysAsync</code> throws <code>ApiKeyConflictException</code> when a value is already used by another key.</li>
+<li>New extension points: <code>IApiKeyHasher</code> (SHA-256 by default) and <code>IApiKeyGenerator</code>. A project with its own <code>IApiKeyHasher</code> must reissue its keys, because the migration hashes with SHA-256.</li>
+<li>Raw SQL that reads <code>UserApiKey.ApiKey</code> must use <code>ApiKeyHash</code> (the SHA-256 of the key, lowercase hex) instead.</li>
+</ul>
 <p><br>
 <br></p>
 <hr />
