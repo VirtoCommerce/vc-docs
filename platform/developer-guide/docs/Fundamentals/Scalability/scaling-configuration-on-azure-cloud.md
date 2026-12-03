@@ -75,6 +75,9 @@ The following example shows how to configure scaling for push notifications usin
 ...
 ```
 
+!!! note
+    **HubUrl** passes a Platform [API key](../Security/authentication/api-key-authentication.md) in the query string, so keep the `ApiKeyAuthentication:AllowQueryString` setting `true` (the default) on these instances. Use the key of a dedicated service account.
+
 ## Configure hangfire server to process background jobs in another process
 
 To ensure overall application reliability, it is important to process all background tasks on a separate Platform instance (process). This separation prevents background processing from consuming excessive CPU or other resources, which could otherwise degrade the main application's performance. We strongly recommend using a dedicated Platform instance for processing background jobs.
