@@ -25,7 +25,7 @@
       <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.5.27">
     
     
-<title>Security - Generating API Key - Platform User Docs</title>
+<title>Security - Managing API Keys - Platform User Docs</title>
 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.6543a935.min.css">
@@ -94,7 +94,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div data-md-component="skip">
       
         
-        <a href="#generate-api-key" class="md-skip">
+        <a href="#manage-api-keys" class="md-skip">
           Skip to content
         </a>
       
@@ -11738,14 +11738,95 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <!-- Render table of contents, if not empty -->
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          Managing API Keys
+        </label>
+      
       <a
         href="./"
         class="md-nav__link md-nav__link--active"
       >
-        Generating API Key
+        Managing API Keys
       </a>
 
       <!-- Show table of contents -->
+      
+        <!-- Table of contents -->
+<nav class="md-nav md-nav--secondary" aria-label="">
+    
+
+    <!--
+      Hack: check whether the content contains a h1 headline. If it does, the
+      top-level anchor must be skipped, since it would be redundant to the link
+      to the current page that is located just above the anchor. Therefore we
+      directly continue with the children of the anchor.
+    -->
+    
+    
+    
+    
+
+    <!-- Render item list -->
+    
+    <label class="md-nav__title" for="__toc">
+        <span class="md-nav__icon md-icon"></span>
+        
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#generate-api-key" class="md-nav__link">
+        Generate API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#deactivate-or-activate-api-key" class="md-nav__link">
+        Deactivate or activate API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#replace-api-key" class="md-nav__link">
+        Replace API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#delete-api-key" class="md-nav__link">
+        Delete API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#use-api-key" class="md-nav__link">
+        Use API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+    </ul>
+    
+</nav>
       
     </li>
 
@@ -14915,6 +14996,64 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     <!-- Render item list -->
     
+    <label class="md-nav__title" for="__toc">
+        <span class="md-nav__icon md-icon"></span>
+        
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#generate-api-key" class="md-nav__link">
+        Generate API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#deactivate-or-activate-api-key" class="md-nav__link">
+        Deactivate or activate API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#replace-api-key" class="md-nav__link">
+        Replace API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#delete-api-key" class="md-nav__link">
+        Delete API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+        <!-- Table of contents item -->
+<li class="md-nav__item">
+    <a href="#use-api-key" class="md-nav__link">
+        Use API key
+    </a>
+
+    <!-- Render nested item list -->
+    
+</li>
+        
+    </ul>
+    
 </nav>
                   </div>
                 </div>
@@ -14934,7 +15073,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- mkdocs-git-revision-date-localized-plugin -->
         
         Last update:
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 24, 2025 05:59:09 UTC">November 24, 2025</span>
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 11:27:33 UTC">December 3, 2026</span>
         
 
         <!-- mkdocs-git-revision-date-plugin -->
@@ -14954,29 +15093,78 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 
 <!-- Markdown content -->
-<h1 id="generate-api-key">Generate API Key<a class="headerlink" href="#generate-api-key" title="Permanent link">&para;</a></h1>
-<p>To generate an API key for API authentication of a user you have created: </p>
+<h1 id="manage-api-keys">Manage API Keys<a class="headerlink" href="#manage-api-keys" title="Permanent link">&para;</a></h1>
+<p>An API key lets an external system, such as an ERP, PIM or integration script, call the Platform REST API on behalf of a user. Each call runs with the permissions of the key's owner.</p>
+<p>The Platform does not store API keys. It keeps only a hash of each key and a short hint, such as <code>vc_K…9xow</code>. A new key is generated by the Platform and shown <strong>only once</strong>, when it is created or replaced. Afterwards, only the hint is displayed.</p>
+<p>To manage API keys, you need the <code>platform:security:update</code> permission; to delete them, <code>platform:security:delete</code>. Only an administrator can manage the API keys of another administrator.</p>
+<h2 id="generate-api-key">Generate API key<a class="headerlink" href="#generate-api-key" title="Permanent link">&para;</a></h2>
+<p>To generate an API key for a user:</p>
 <ol>
 <li>Click <strong>Security</strong> in the main menu.</li>
 <li>In the next blade, click <strong>Users</strong> to open the <strong>Users</strong> blade.</li>
-<li>Select the required user. </li>
+<li>Select the required user.</li>
 <li>
-<p>In the <strong>User information</strong> blade, click on the <strong>API key</strong> widget.</p>
-<p><img alt="path" src="../media/api-path.png" style="display: block; margin: 0 auto;" /></p>
+<p>In the user information blade, click the <strong>API key</strong> widget.</p>
+<p><img alt="API key path" src="../media/api-key-path.png" style="display: block; margin: 0 auto;" /></p>
 </li>
 <li>
-<p>In the <strong>Api key</strong> blade, click <strong>Generate</strong> in the toolbar. The new API key appears.</p>
-</li>
-<li>Switch the <strong>Is active</strong> option to on to activate the key. If you deactivate your API key, the system will not allow API calls using the old key. If you deactivate and then reactivate your API key, the system will not allow the old key and will generate a new API key instead.</li>
-<li>
-<p>Click <strong>OK</strong> to save the changes.</p>
-<p><img alt="path" src="../media/api-path-2.png" style="display: block; margin: 0 auto;" width="350" /></p>
+<p>The <strong>API key</strong> blade opens. The key field reads <strong>Generated on save</strong>. Click <strong>OK</strong>.</p>
+<p><img alt="New API key blade" src="../media/api-key-new.png" style="display: block; margin: 0 auto;" width="400" /></p>
 </li>
 <li>
-<p>Click <strong>Save</strong> in the <strong>User information</strong> blade.</p>
+<p>The new key appears in the <strong>New API key</strong> field. Click <img alt="Copy" src="../media/copy-icon.png" width="20" /> to copy it.</p>
+<p><img alt="New API key shown once" src="../media/api-key-copy.png" style="display: block; margin: 0 auto;" width="450" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Save the key now</p>
+<p>Store the key in a secure place, such as a password manager or the secret settings of the system that will use it. The key is shown only this once: after you close the blade, nobody, including administrators, can view it again. The back office, the REST API and backups keep only its hash and hint. If the key is lost, <a href="#replace-api-key">generate a new one</a> and update the clients that use it.</p>
+</div>
 </li>
 </ol>
-<p>The API key has been generated.</p>
+<p>The API key has been generated. When you open the <strong>API key</strong> widget again, only the key hint is displayed:</p>
+<p><img alt="API key hint" src="../media/api-key-hint.png" style="display: block; margin: 0 auto;" width="450" /></p>
+<h2 id="deactivate-or-activate-api-key">Deactivate or activate API key<a class="headerlink" href="#deactivate-or-activate-api-key" title="Permanent link">&para;</a></h2>
+<p>To stop a key from working without deleting it:</p>
+<ol>
+<li>Open the <strong>API key</strong> blade of the user.</li>
+<li>
+<p>Switch the <strong>is active</strong> toggle off.</p>
+<p><img alt="Deactivate API key" src="../media/api-key-toggle.png" style="display: block; margin: 0 auto;" width="450" /></p>
+</li>
+<li>
+<p>Click <strong>OK</strong> to save the changes.</p>
+</li>
+</ol>
+<p>API calls with this key are rejected. To allow them again, switch the toggle on and click <strong>OK</strong>. The same key works again; no new key is generated.</p>
+<h2 id="replace-api-key">Replace API key<a class="headerlink" href="#replace-api-key" title="Permanent link">&para;</a></h2>
+<p>If a key may have been exposed, or you lost it, replace it with a new one:</p>
+<ol>
+<li>Open the <strong>API key</strong> blade of the user.</li>
+<li>Click <strong>Generate</strong> in the toolbar.</li>
+<li>
+<p>Click <strong>Yes</strong> in the confirmation dialog.</p>
+<p><img alt="Generate a new API key" src="../media/api-key-generate.png" style="display: block; margin: 0 auto;" /></p>
+</li>
+<li>
+<p>Copy the new key from the <strong>New API key</strong> field and save it, as described in <a href="#generate-api-key">Generate API key</a>.</p>
+</li>
+</ol>
+<p>The previous key stops working at once. Update every client that used it.</p>
+<h2 id="delete-api-key">Delete API key<a class="headerlink" href="#delete-api-key" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open the <strong>API key</strong> blade of the user.</li>
+<li>Click <strong>Delete</strong> in the toolbar.</li>
+<li>
+<p>In the confirmation dialog, check the key hint, type <strong>yes</strong>, and click <strong>Confirm</strong>.</p>
+<p><img alt="Delete API key" src="../media/api-key-delete.png" style="display: block; margin: 0 auto;" /></p>
+</li>
+</ol>
+<p>The API key has been deleted. API calls with this key are rejected.</p>
+<h2 id="use-api-key">Use API key<a class="headerlink" href="#use-api-key" title="Permanent link">&para;</a></h2>
+<p>Send the key in the <code>api_key</code> header of each API request. The key can also be sent in the <code>api_key</code> query string parameter unless this is disabled with the <code>ApiKeyAuthentication:AllowQueryString</code> setting. Prefer the header: URLs are often written to access and proxy logs.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>API keys created before the upgrade to Platform 3.1039.22 keep working with the same value: the upgrade stores their hashes instead of the keys. Back up the database before upgrading.</p>
+</div>
 <p><br>
 <br></p>
 <hr />
