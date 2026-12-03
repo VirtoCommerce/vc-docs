@@ -49,6 +49,8 @@ The Platform automatically preserves the account of the administrator who initia
 
 All other users in the backup file have their credentials replaced with the values stored in the backup. After the restore, they may need to use the password they had at the moment the backup was created.
 
+API keys keep working after the restore, including keys from a backup made before the upgrade to Platform 3.1076.20, which are stored as hashes when restored.
+
 <br>
 <br>
 ********

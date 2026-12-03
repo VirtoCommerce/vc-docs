@@ -86,7 +86,7 @@ On every secondary environment to be compared:
 
 * Create **Environments compare** role with **environments-compare:read** permission.
 * Create an account assigned to the **EnvironmentsCompare** role.
-* Create API keys for user.
+* Create an [API key](/platform/user-guide/latest/security/api-key/) for the account. The key is shown only once: copy it to the **ApiKey** setting of the main environment.
 
 ## Configure comparison scope
 
