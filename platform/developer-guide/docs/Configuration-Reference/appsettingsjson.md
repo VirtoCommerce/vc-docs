@@ -596,6 +596,22 @@ This node configures AI-based document processing services and file upload setti
 ```
 
 
+### ApiKeyAuthentication
+
+This optional node configures [API key authentication](../Fundamentals/Security/authentication/api-key-authentication.md).
+
+| Node             | Default or sample value | Description |
+| ---------------- | ----------------------- | ----------- |
+| AllowQueryString | true                    | Accept an API key in the `api_key` query string parameter. Set to `false` to accept keys only in the `api_key` header. |
+
+**Example**
+
+```json title="appsettings.json"
+"ApiKeyAuthentication": {
+    "AllowQueryString": false
+}
+```
+
 ### Assets
 
 This **required** node defines how the Virto Commerce Platform manages assets (files), including storage location, access configuration, and provider-specific settings.
@@ -940,6 +956,8 @@ This configuration node defines authorization settings for the system.
 | CookieExpireTimeSpan | "01:00:00" | The time span specifying the lifetime of the application authentication cookie.<br>The default is 60 minutes. |
 | CookieSlidingExpiration | true<br>false | A boolean setting that renews the cookie lifetime on user activity, up to the bounded maximum.<br>If set to **true**, the lifetime is extended while the user stays active; if set to **false**, the cookie expires at a fixed time. |
 | Resources | ["https://your-app.example.com/some/endpoint"] | An array of URIs declared as OAuth-protected resources, so an OAuth client can be scoped to one of them. Append to this array rather than replacing it when more than one module declares a resource, for example the UCP module's MCP endpoint. |
+| OAuthLoginPath | "/oauth/authorize" | The local path of the front-end page that signs the user in during an OAuth authorization request, for example the storefront's sign-in page. The Platform redirects to this path on the host the request arrived on. Used on every host that **OAuthLoginPaths** does not list.<br>If not set (the default), the built-in Platform login page is used. |
+| OAuthLoginPaths | [ { "Host": "admin.example.com" } ] | A list of hosts with their own sign-in page, for a Platform that serves several front-ends, such as a storefront on its own host and the back office on the Platform host.<br>Each item has a **Host** and an optional **Path**. A host without a **Path** uses the built-in Platform login page. Hosts are matched ignoring case and the port.<br>Available from Platform 3.1096.0. |
 
 **Example**
 
@@ -954,8 +972,19 @@ This configuration node defines authorization settings for the system.
   "SecurityStampValidationInterval": "00:05:00",
   "CookieExpireTimeSpan": "01:00:00",
   "CookieSlidingExpiration": true,
-  "Resources": ["https://your-app.example.com/some/endpoint"]
+  "Resources": ["https://your-app.example.com/some/endpoint"],
+  "OAuthLoginPath": "/oauth/authorize",
+  "OAuthLoginPaths": [ { "Host": "admin.example.com" } ]
 }
+```
+
+In this example, an OAuth sign-in that starts on the storefront host goes to the storefront page `/oauth/authorize`, while a sign-in on `admin.example.com`, for example an AI agent connecting to the back-office MCP endpoint `/admin/mcp`, uses the built-in Platform login page.
+
+To set the list with environment variables, use one index per host:
+
+```
+Authorization__OAuthLoginPaths__0__Host=admin.example.com
+Authorization__OAuthLoginPaths__0__Path=/signin
 ```
 
 ### BackgroundJobs
