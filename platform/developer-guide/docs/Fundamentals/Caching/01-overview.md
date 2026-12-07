@@ -161,6 +161,23 @@ For a request that touches multiple named caches, the request's own Activity car
 
 ![Readmore](media/readmore.png){: width="25"} [Export cache metrics with the OpenTelemetry module](../../Extensibility/opentelemetry.md)
 
+## Change polling API
+
+Client applications that keep their own cache can poll the Platform to find out when to invalidate it:
+
+* `POST api/changes/changed-entities` takes a list of entity names and a date in `modifiedSince`, and returns the names that changed since that date.
+* `GET api/changes/lastmodifieddate` returns the last modification date of the Platform data.
+
+Starting with Platform 3.1105.0, both endpoints require the `platform:changes:read` permission. An anonymous request gets `401`, and a signed-in user without the permission gets `403`. Administrators have the permission, as they have every permission.
+
+Grant `platform:changes:read` to the role of every client that polls these endpoints, for example:
+
+* The API account of the legacy .NET storefront.
+* Users of the vc-shell, News and Sales Rep apps, whose generated API clients call these endpoints.
+
+!!! note
+    Starting with the same version, the Platform stores a date only for entity names that it resets, for example on entity saves or `POST api/changes/changed-entities/reset`. Any other name returns the date of the last region or cache reset, or the Platform start time if there was none. After more than 10,000 distinct names are reset between region resets, the date of every name moves forward once, so polling clients refresh everything once.
+
 ## Scaling
 
 Running multiple Platform instances, each with its own local cache, and which in turn must be consistent with the cache of other instances, can be challenging. Without solving this problem, each instance of the application will have inconsistent data, which will definitely frustrate Virto Commerce customers.

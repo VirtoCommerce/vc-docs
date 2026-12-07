@@ -46,10 +46,22 @@ Virto Commerce Platform authenticates and authorizes the app rather than a user.
 
 Instead, Virto Commerce apps use the Client Credentials Flow (defined in [OAuth 2.0 RFC 6749, section 4.4](https://tools.ietf.org/html/rfc6749#section-4.4)), which enables passing along their Client ID and Client Secret for authentication to get a token.
 
-To create a new OAuth app, you can use Platform Manager. Navigate to **More --> Security --> OAuth Application** and click **Add** in the screen toolbar.
+To create a new OAuth app for this flow:
+
+1. Sign in to the back office as an administrator.
+1. Open **More --> Security --> OAuth Application** and click **Add** in the screen toolbar.
+1. In **Grant types**, select **Client credentials**.
+1. Save the application.
+
+Starting with Platform 3.1100.0, a new OAuth app saved without grant types no longer gets the client credentials grant. It gets only the authorization code and refresh token grants. A script that creates a server-to-server client through `POST api/platform/oauthapps` must send the `gt:client_credentials` permission. Applications created before this version keep their permissions.
 
 !!! warning
-	In the current version, all OAuth clients will have admin permissions, with no permissions or scope assignments supported. To create API apps that have limited permissions or scopes to resources, use Password Flow instead (see below). Moving forward, we intend to use roles and permissions as custom scopes to limit access to resources according to the permissions (scopes) granted to an application.
+	A token issued through the client credentials flow acts as an administrator without a user, with no permissions or scope assignments supported. This applies only to OAuth apps with the client credentials grant. To create API apps that have limited permissions or scopes to resources, use Password Flow instead (see above).
+
+!!! note "Who can save client credentials apps"
+	Starting with Platform 3.1106.0, only an administrator can create or change an OAuth app with the client credentials grant. This includes adding the grant to an app, removing it, and any other change to an app that has it. Other users get `403` with a message that explains the rule. Deleting an app still needs only the `platform:security:oauth_applications:delete` permission.
+
+	Saving a new OAuth app also needs the `platform:security:oauth_applications:create` permission. Changing an existing app needs only `platform:security:oauth_applications:update`. A script that creates apps with only the update permission now gets `403`.
 
 To obtain an access token through the client credentials flow, issue the following request to the authentication service, providing your `client_id` and `client_secret` via post request body:
 
