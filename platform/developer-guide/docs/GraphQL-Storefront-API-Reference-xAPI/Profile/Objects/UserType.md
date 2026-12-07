@@ -26,7 +26,7 @@ This type represents a user with its corresponding information.
 | `photoUrl`  ==String==                | The URL of the user's photo.                                             	|
 | `roles` [ ==[RoleType]== ](RoleType.md)| The roles assigned to the user.                                          |
 | `permissions`  ==[String]==           | The permissions granted to the user.                                     	|
-| `securityStamp`  ==String!==           | The security stamp of the user.                                         	|
+| `securityStamp`  ==String==            | Deprecated. Starting with Profile Experience API 3.1027.0, always returns `null`. The field is kept so that existing queries remain valid. |
 | `storeId`  ==String==                 | The Id of the associated store.                                          	|
 | `twoFactorEnabled`  ==Boolean!==       | Indicates whether two-factor authentication is enabled for the user.     |
 | `userName`  ==String==                | The username of the user.                                                	|

@@ -2,6 +2,11 @@
 
 This mutation updates items in a wishlist.
 
+Starting with XCart 3.1049.0, an item with a `quantity` of zero or less is removed from the wishlist. Before, the mutation saved the item with this quantity, including `0`.
+
+!!! note
+    A client that sends `quantity: 0` to keep an item in the wishlist without a quantity will now find the item removed.
+
 ## Arguments
 
 The `InputUpdateWishlistItemsType!` represents the input for updating items in a wishlist.
