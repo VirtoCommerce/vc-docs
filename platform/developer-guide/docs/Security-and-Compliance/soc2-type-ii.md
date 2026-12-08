@@ -21,7 +21,7 @@ The SOC 2 Type II report provides independent evidence that:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../../Back-End-Architecture/atomic-architecture">← Atomic architecture</a>
-    <a href="../../CLI-tools/overview">CLI tools overview →</a>
+    <a href="../security-changes-2026-11">Security changes in November 2026 →</a>
 </div>
 
 

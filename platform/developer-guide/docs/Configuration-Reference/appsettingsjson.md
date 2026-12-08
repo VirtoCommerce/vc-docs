@@ -26,6 +26,7 @@ These **required** settings represent connection strings for VC Platform and mod
 | ConnectionStrings.VirtoCommerce.Password | virto                                       | The password associated with the specified **UserID** for authenticating the connection to the SQL Server database. |
 | ConnectionStrings.VirtoCommerce.ConnectTimeout | 30                                    | Specifies the number of seconds to wait before timing out when trying to establish a connection to the SQL Server. A value of 30 seconds is commonly used. |
 | ConnectionStrings.VirtoCommerce.TrustServerCertificate | true                          | When set to **true**, this option allows the connection to proceed without validating the SQL Server's SSL certificate. This is often used in development environments where a trusted certificate might not be available. |
+| ConnectionStrings:VirtoCommerce.Auth    |                                              | Optional. The connection string of a separate security (authorization) database that holds the Identity and OpenIddict tables, such as **AspNetUsers**. The key name is **VirtoCommerce.Auth**, next to **VirtoCommerce** in the **ConnectionStrings** section.<br>If not set, the **VirtoCommerce** connection string is used. See [Security database connection string](#security-database-connection-string).<br>Available from Platform 3.1099.0. |
 
 
 **Example**
@@ -38,6 +39,30 @@ These **required** settings represent connection strings for VC Platform and mod
 The example above authenticates with a **UserID** and **Password**. On Azure SQL, the connection string can instead point to a managed identity, with no password stored anywhere.
 
 ![Readmore](media/readmore.png){: width="20"} [Configure Microsoft Entra-only authentication for Azure SQL](../Fundamentals/Persistence/DB-Agnostic/azure-sql-entra-only-authentication.md)
+
+#### Security database connection string
+
+Starting with Platform 3.1099.0, the security database can have its own connection string, **VirtoCommerce.Auth**. The Platform reads it as a standard connection string, so you can set it in the **ConnectionStrings** section of **appsettings.json**, with the `ConnectionStrings__VirtoCommerce.Auth` environment variable, or with the prefixed connection string settings of Azure App Service (`SQLAZURECONNSTR_`, `CUSTOMCONNSTR_`).
+
+The Platform resolves the security database connection string in this order:
+
+1. `ConnectionStrings:VirtoCommerce.Auth`.
+1. `Auth:ConnectionString`. This key still works but is obsolete.
+1. `ConnectionStrings:VirtoCommerce`.
+
+A value that is present but empty falls through to the next source.
+
+**Example**
+
+```json title="appsettings.json"
+"ConnectionStrings": {
+    "VirtoCommerce": "Data Source=(local);Initial Catalog=VirtoCommerce3.net8;Persist Security Info=True;User ID=virto;Password=virto;Connect Timeout=30;TrustServerCertificate=True;",
+    "VirtoCommerce.Auth": "Data Source=(local);Initial Catalog=VirtoCommerceAuth;Persist Security Info=True;User ID=virto;Password=virto;Connect Timeout=30;TrustServerCertificate=True;"
+}
+```
+
+!!! note
+    In module code, open the security database with the `GetAuthConnectionString()` extension method of `IConfiguration` (namespace `VirtoCommerce.Platform.Security.Extensions`) instead of reading `Auth:ConnectionString`. The method uses the same resolution order as the Platform. The `Auth:ConnectionString` key is marked obsolete with the `VC0016` diagnostic.
 
 ###  VirtoCommerce
 
@@ -695,6 +720,7 @@ This setting determines Platform authentication parameters.
 | PublicCertPath         | "./certificates/virtocommerce.crt"   | The file path to the public certificate used for token validation.       |
 | PrivateKeyPath         | "./certificates/virtocommerce.pfx"   | The file path to the private key used for token signing.                 |
 | PrivateKeyPassword     | "virto"                              | The password for accessing the private key (if protected by a password). |
+| ConnectionString       |                                      | Obsolete. The connection string of a separate security database. Starting with Platform 3.1099.0, use [ConnectionStrings:VirtoCommerce.Auth](#security-database-connection-string) instead, which takes precedence when both are set. |
 
 
 **Example**
@@ -724,7 +750,7 @@ This node enables authentication with username and password.
 
 | Node      | Default or sample value   | Description  |
 | ----------| ------------------------  | ------------ |
-| Enabled   | true<br> false            | Always enabled by default. Setting to **false** will disable logging in with username and password. |
+| Enabled   | true<br> false            | Always enabled by default. Setting to **false** will disable logging in with username and password.<br>Starting with Platform 3.1104.0, with **false** only administrators can authenticate API requests with Basic authentication, as on the token endpoint. |
 | Priority  | 0                         | Configures the priority of the password login popup on the _Login_ page. The lowest value means the highest priority.|
 | DetailedErrors | false<br> true | Reports a lockout as its own error at the token endpoint instead of a generic one. The MFA and OTP modules read this setting too, for the same reason. |
 
@@ -1443,6 +1469,7 @@ This configuration node configures the ASP.NET Core Identity system.
 | User:RemindPasswordExpiryInDay            | 7                   | The number of days before the password expiration date when the system will start reminding users to change their password. |
 | Lockout                                   |                     | Configuration settings related to account lockout.                                                          |
 | Lockout:DefaultLockoutTimeSpan            | "0:15:0"            | The default duration for which an account is locked out after the specified number of unsuccessful login attempts.  |
+| Lockout:MaxFailedAccessAttempts           | 5                   | The number of failed sign-in attempts after which an account is locked out. Failures at the token endpoint, at `api/platform/security/login`, and, starting with Platform 3.1104.0, with Basic authentication count toward this limit. See [Lockout after failed sign-in attempts](../Fundamentals/Security/passwords-management.md#managing-lockout-rules-after-failed-login-attempts). |
 
 
 **Example**
@@ -1461,7 +1488,8 @@ This configuration node configures the ASP.NET Core Identity system.
       "RemindPasswordExpiryInDay": 7
     },
     "Lockout": {
-      "DefaultLockoutTimeSpan": "0:15:0"
+      "DefaultLockoutTimeSpan": "0:15:0",
+      "MaxFailedAccessAttempts": 5
     }
 ```
 <!--security-end-->

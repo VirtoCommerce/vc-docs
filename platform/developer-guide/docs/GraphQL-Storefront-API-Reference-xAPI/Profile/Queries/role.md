@@ -2,6 +2,8 @@
 
 This connection allows you to get role by its name.
 
+Starting with Profile Experience API 3.1027.0, the caller must have the `platform:security:read` permission, the same as for the REST roles endpoint. The permission is checked before the role is loaded, so a caller without it cannot find out whether a role exists.
+
 ## Arguments
 
 | Argument                           	| Description                                                                                              	|
