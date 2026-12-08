@@ -32,7 +32,7 @@ jobs:
 
       - name: Build and push
         id: build
-        uses: VirtoCommerce/.github/actions/update-virtocommerce-docs-versioned@v3.1000.1
+        uses: VirtoCommerce/.github/actions/update-virtocommerce-docs-versioned@752aeda2d4130489b43a950a1d9665e252d22ea4 # main after VirtoCommerce/.github#179 (apk upgrade)
         with:
           githubToken: ${{ secrets.REPO_TOKEN }}
           # Pin the build to the commit that triggered this run, not to the
