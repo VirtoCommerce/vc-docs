@@ -135,6 +135,11 @@ nav:
                       - Settings: sanity/settings.md
                 - Contentful:
                       - Overview: contentful/overview.md
+          - AI:
+                - Overview: ai/overview.md
+                - Connecting to Virto OZ: ai/connecting-virto-oz.md
+                - Using Virto OZ: ai/using-virto-oz.md
+                - Settings: ai/settings.md
           - AI Smart Capture:
                 - Overview: ai-doc-processing/overview.md
                 - Enabling AI Smart Capture: ai-doc-processing/enabling-ai-doc-processing.md

@@ -60,8 +60,38 @@ This configuration node defines the system settings of the VC Platform.
 | GraphQL                       | ![Read more](media/readmore.png){: width="20"} [GraphQL](#graphql) | Specifies which authentication types are not allowed when accessing GraphQL endpoints. |
 | GraphQLPlayground             | ![Read more](media/readmore.png){: width="20"} [GraphQLPlayground](#graphqlplayground) | Controls whether the GraphQL Playground is enabled, allowing access to the GraphQL UI and schemas. |
 | PlatformUI                    | ![Read more](media/readmore.png){: width="20"} [PlatformUI](#platformui)| Manages the Platform's user interface.                                            |
+| AI                            | ![Read more](media/readmore.png){: width="20"} [AI](#ai) | Sets the Virto OZ addresses that the AI module uses. |
 
 
+
+#### AI
+
+This node sets the Virto OZ addresses that the **AI** module uses. The module reads the node at start, so a change requires a Platform restart.
+
+| Node                 | Default or sample value           | Description |
+| -------------------- | --------------------------------- | ----------- |
+| VirtoOzUrl           | https://virtooz.govirto.com       | The Virto OZ base URL. The back-office chat is served from it, and the Virto OZ sign-in return address is built on it. Must be an absolute HTTPS URL without a query or fragment. Any other value stops the Platform at start. |
+| VirtoOzManagementUrl | https://virtooz-admin.govirto.com | The Virto OZ Management base URL. The Platform registers with Virto OZ through it. Must be an absolute HTTPS URL. Any other value stops the Platform at start. |
+| ChatbotUrl           |                                   | Deprecated. Use **VirtoOzUrl** instead. Read only when **VirtoOzUrl** is empty. |
+
+Both addresses default to the Virto OZ service, which every Platform connects to, test and staging ones included. Change them only to connect the Platform to another Virto OZ installation.
+
+The module stores the subscription key encrypted with the Platform's ASP.NET Core Data Protection keys. Keep these keys across deployments, in Redis with persistence on or in a kept key folder. Otherwise, the subscription key has to be saved again after every redeployment.
+
+**Example**
+
+```json title="appsettings.json"
+{
+  "VirtoCommerce": {
+    "AI": {
+      "VirtoOzUrl": "https://virtooz.govirto.com",
+      "VirtoOzManagementUrl": "https://virtooz-admin.govirto.com"
+    }
+  }
+}
+```
+
+![Readmore](media/readmore.png){: width="25"} [Connect the Platform to Virto OZ](/platform/user-guide/latest/ai/connecting-virto-oz)
 
 #### Application Insights
 
