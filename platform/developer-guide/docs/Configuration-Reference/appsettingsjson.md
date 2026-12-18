@@ -210,7 +210,9 @@ This node configures query complexity validation for GraphQL in the Virto Commer
 | ObjectFieldImpact | 1 | The complexity score assigned to each object field. |
 | ListImpactMultiplier | 20 | The multiplier applied to the complexity score of list fields, representing the average number of items returned. |
 
-**Example**
+**Recommended values for production**
+
+The values below were measured against the GraphQL operations of the Virto Commerce Frontend (vc-frontend) and checked with the storefront: catalog, search, product, cart and checkout, account, company and lists pages work without rejected requests.
 
 ```json title="appsettings.json"
 {
@@ -218,16 +220,20 @@ This node configures query complexity validation for GraphQL in the Virto Commer
     "GraphQLComplexityValidation": {
       "Enable": true,
       "IgnoreIntrospection": true,
-      "MaxDepth": 2,
-      "MaxComplexity": 1000,
-      "ScalarFieldImpact": 1,
-      "ObjectFieldImpact": 1,
-      "ListImpactMultiplier": 20
+      "MaxDepth": 15,
+      "MaxComplexity": 1000000,
+      "ListImpactMultiplier": 5
     }
   }
 }
 ```
 
+* **MaxDepth 15.** The deepest storefront operation has depth 8.
+* **ListImpactMultiplier 5.** A list field with a `first` argument is counted by that argument. A list field without it (for example, the line items of a cart) is counted as 5 items. With the default of 20, ordinary storefront operations reach about 150,000, because nested lists multiply at each level.
+* **MaxComplexity 1,000,000.** With the multiplier of 5, storefront operations stay under 26,000 at a page size of 100. The exception is the wish lists query, which requests all lists of a user (`first: 9999`) and reaches about 560,000.
+* **IgnoreIntrospection true.** Tools that read the schema keep working. Turn the GraphQL Playground off in production (see [GraphQLPlayground](#graphqlplayground)).
+
+A rejected request gets the `COMPLEXITY` error code with the computed value, for example *Query is too complex to execute. Complexity is 1200000; maximum allowed on this endpoint is 1000000.* Before you enable the limits, run the queries of your custom storefront, integrations and back-office apps against a test installation with these settings. If a query you need is rejected, reduce its page size or nesting, or raise the limit.
 
 #### GraphQLPlayground
 
