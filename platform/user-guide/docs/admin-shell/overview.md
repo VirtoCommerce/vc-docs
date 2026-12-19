@@ -15,7 +15,39 @@ The **Admin Shell** is a new Vue-based back office for the Virto Commerce Platfo
 * Coexists with the AngularJS back office. 
 * A screen not yet migrated to Admin Shell keeps working inside it through an embedded frame, so switching back offices doesn't hide any feature.
 * Automatically switches between right-to-left and left-to-right layout for Arabic, Hebrew, Persian, and Urdu interface languages.
+* Shows a notice on every screen when a module fails to start.
+* Highlights the menu section of the screen that is open.
+* Lets administrators [run background jobs](background-jobs.md) and follow their progress.
 
+## Modules that failed to start
+
+Starting with Admin Shell 3.1101.0, a module that fails to start no longer goes unnoticed. Users with the **platform:module:access** permission see a notice above the screens and the search bar on every screen, classic screens included. The notice gives the number of failed modules and the error of the first one. A failed module takes its screens and API with it, so these features are unavailable until the module is fixed.
+
+![Failed modules notice](media/failed-modules-notice.png){: style="display: block; margin: 0 auto;" }
+
+The notice has three buttons:
+
+* The copy button copies the ID, version, and full error of every failed module. Paste them into a support request.
+* **Show failed modules** opens **Modules** > **Failed**.
+* **✕** hides the notice until the page reloads. After a reload, in another tab, or after a new sign-in, the notice shows again.
+
+The **Failed** view is the first item under **Modules**. It appears only while a module has failed to start, with a counter. The failures are also counted on the **Modules** menu item and on **Settings** in the main menu, together with available updates.
+
+![Failed modules view](media/failed-modules-view.png){: style="display: block; margin: 0 auto;" }
+
+## Menu highlights open section
+
+The main menu highlights the section of the screen that is open, not the section that was clicked last. This also works for a classic screen opened from a link, for example a link to the classic order list: the menu highlights **Orders**.
+
+![Menu highlights open section](media/menu-highlights-open-section.png){: style="display: block; margin: 0 auto;" }
+
+## Accessible search results
+
+Each result of the **Search or jump to** search (++ctrl+k++) has an accessible name made of its title, description, badge, and details. The **Show all** link states what it shows. Screen reader users can tell the results apart.
+
+## Sign-in types from modules
+
+The **Sign-in type** filter of the [sign-in log](../security/sign-in-log.md) lists the sign-in types of installed modules: passkey, one-time code (OTP), and **Two-step verification (MFA)**. Each type appears only while its module is installed. Sign-in types show translated names in the filter, the column, and the record details.
 
 <br>
 <br>

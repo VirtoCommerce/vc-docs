@@ -19,5 +19,5 @@ The modifications have been applied.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../preview-as-user">← Preview pages as user</a>
-    <a href="../../pages/overview">Pages module overview →</a>
+    <a href="../../site-builder/overview">Site Builder overview →</a>
 </div>

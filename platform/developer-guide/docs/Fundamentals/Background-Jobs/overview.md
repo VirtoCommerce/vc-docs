@@ -17,6 +17,7 @@ Consumer modules reference only `VirtoCommerce.Platform.Core`, so they never dep
 * **Engine-agnostic API**: Define a payload and a handler, then enqueue through `IBackgroundJob`.
 * **Pluggable engines**: Hangfire (SQL), RabbitMQ, and In-Memory, selected by a single configuration key.
 * **Fire-and-forget with optional progress**: Stream live progress to the Admin UI over SignalR.
+* **Manual run from Admin Shell**: Start a [triggerable job](extensibility.md#triggerable-jobs) from the **Background jobs** page and follow its attempts and outcome.
 * **Map and Reduce**: Fan work out into parallel map tasks, then run a single reduce, with checkpoint and resume.
 * **Recurring jobs**: Cron-based or setting-driven schedules with fleet-safe, exactly-once firing.
 * **Retry and dead-letter**: Bounded retries with a dead-letter queue for inspection.

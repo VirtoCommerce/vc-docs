@@ -21,6 +21,10 @@ A role without **order:read_prices** still gets full access to orders, but price
 
 ![Readmore](media/readmore.png){: width="25"} [Restrict order prices](order-price-restriction.md)
 
+In Admin Shell with Orders module 3.1022.0 and higher, a role with only **order:access** and **order:read** opens orders read-only, without errors. Add **store:read** to let the role see the store dropdown and filter the order list by store. Without it, the order shows its store as text.
+
+![Readmore](media/readmore.png){: width="25"} [Orders in Admin Shell](main-objects.md#read-only-access)
+
 ## Assign users to proceed orders
 
 To assign order procession to specific users: 

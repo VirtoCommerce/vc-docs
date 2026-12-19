@@ -49,7 +49,24 @@ The widget shows your updated status.
 !!! note
     Your email must be confirmed before you can turn multi-factor authentication on. If an administrator set your account to **Required**, or your organization requires the code, the switch is unavailable and you cannot turn it off yourself.
 
+### Two-factor authentication on by default
 
+Your store can turn on two-factor authentication for every new account. In this case, the widget already shows **On** after you register, and you enter a code from your email at every sign-in:
+
+![Two-factor authentication on for a new account](../media/two-factor-on-by-default.png){: style="display: block; margin: 0 auto;" }
+
+If your store lets you choose, you can still turn it off:
+
+1. Click **Turn off**.
+1. Enter the code sent to your email.
+1. Click **Confirm**.
+
+![Code to turn off two-factor authentication](../media/two-factor-turn-off-code.png){: style="display: block; margin: 0 auto;" }
+
+The widget shows that two-factor authentication is off, and the next sign-in needs only your password.
+
+!!! warning
+    The code is sent to the email you entered at registration. If you mistype your email, you cannot sign in. Contact your store administrator to correct it.
 
 <br>
 <br>

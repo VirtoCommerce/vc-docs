@@ -8,7 +8,7 @@ Managing user accounts includes:
 
 ## Create new users and assign roles to them
 
-After installing Virto Commerce Platform, a single user with administrator rights will be automatically created. Following this, you will need to create additional users and assign roles to them based on your company's requirements. Only users with administrator rights possess the permission to manage users and roles.
+After installing Virto Commerce Platform, a single user with administrator rights will be automatically created. Following this, you will need to create additional users and assign roles to them based on your company's requirements. Administrators can manage all users and roles. Other users need the [user management permissions](roles-and-permissions.md#user-management-permissions), which can be limited to specific roles and account types.
 
 To create new users and assign roles to them:
 
@@ -63,7 +63,21 @@ To assign roles to users:
 
 The role has been assigned to the user.
 
+### Only assignable roles are shown
 
+Starting with Platform 3.1111.0 (Stable 16: 3.1076.27), the **Assign roles** blade and the new user wizard list only the roles you are allowed to assign to this user. The list depends on the scopes of your `platform:security:update:role` permission and on the user's account type. **Remove** is unavailable for roles you are not allowed to remove. Administrators see every role.
+
+For example, a support user limited to **Order Desk** and **Catalog Viewer** for Customer accounts sees only these two roles:
+
+![Only assignable roles in the Assign roles blade](media/assignable-roles-classic.png){: style="display: block; margin: 0 auto;" }
+
+[Admin Shell](../admin-shell/overview.md) shows the same list in the **Roles** field of the user:
+
+![Only assignable roles in the Roles field](media/assignable-roles-admin-shell.png){: style="display: block; margin: 0 auto;" }
+
+The **Account type** field is read-only without the `platform:security:update:accounttype` permission, and the **Is administrator** switch is shown only to administrators and to users with `platform:security:update:administrator`. If you open an account you are not allowed to manage, a banner explains why and the fields are read-only.
+
+![Readmore](media/readmore.png){: width="25"} [User management permissions](roles-and-permissions.md#user-management-permissions)
 
 <br>
 <br>

@@ -15,6 +15,7 @@ The diagram below shows the MFA module dependencies:
 * Require the code from everyone, from no one, or leave the choice to users and organizations. Set the mode per Platform and per store.
 * In a store that leaves the choice to customers, a customer and an organization maintainer turn the code on and off for themselves in the Frontend, under [Security](/storefront/user-guide/latest/account/security#multi-factor-authentication) or [Company Info](/storefront/user-guide/latest/account/company-info#multi-factor-authentication).
 * An administrator can require the code for specific users or organizations, from a widget on their account or organization.
+* New users can get MFA turned on from their first sign-in, with a [default mode for new users](enabling-mfa.md#turn-on-mfa-for-new-users-by-default) set for the Platform or per store.
 * A recovery switch in the [Platform configuration](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#multifactorauthentication) lets a locked-out administrator sign in again without the code.
 * External sign-in (Google, Microsoft Entra ID, etc.) and OTP sign-in are not affected. MFA applies to password sign-ins only.
 
