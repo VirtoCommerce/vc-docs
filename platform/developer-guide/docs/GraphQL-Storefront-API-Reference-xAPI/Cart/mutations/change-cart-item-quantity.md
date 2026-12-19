@@ -2,6 +2,8 @@
 
 This mutation changes the cart item quantity.
 
+A `quantity` of zero or less removes the line item from the cart. Starting with XCart 3.1049.0, this also applies to negative values. Before, a negative quantity was saved to the line item and only produced a validation error.
+
 ## Arguments
 
 The `InputChangeCartItemQuantityType` represents the input object type used for changing the quantity of a specific item in a cart. 
@@ -16,7 +18,7 @@ The `InputChangeCartItemQuantityType` represents the input object type used for 
 | `cultureName` ==String==| The culture or locale name for the cart.                                                |
 | `cartType` ==String==   | The type or category of the cart.                                                       |
 | `lineItemId` ==String== | The Id of the specific item within the cart for which the quantity is being changed.    |
-| `quantity` ==Int!==     | The new quantity value to be set for the item.                                          |
+| `quantity` ==Int!==     | The new quantity value to be set for the item. Zero or less removes the item.          |
 
 ## Possible returns
 

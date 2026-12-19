@@ -83,7 +83,8 @@ The `Lockout` node helps protect accounts from brute-force attacks.
 
 | Setting                            | Meaning                                                                                 |
 | ---------------------------------- | --------------------------------------------------------------------------------------- |
-| **Lockout:DefaultLockoutTimeSpan** | The time a user must wait before trying to log in again after too many failed attempts. |
+| **Lockout:DefaultLockoutTimeSpan** | The time a user must wait before trying to log in again after too many failed attempts. The default is 15 minutes. |
+| **Lockout:MaxFailedAccessAttempts** | The number of failed attempts after which the account is locked. The default is 5. |
 
 
 If you want more protection, increase the lockout duration.
@@ -93,9 +94,23 @@ If users complain about being locked too often, reduce it.
 
 ```json title="appsettings.json"
 "Lockout": {
-  "DefaultLockoutTimeSpan": "0:30:0"
+  "DefaultLockoutTimeSpan": "0:30:0",
+  "MaxFailedAccessAttempts": 5
 }
 ```
+
+### Lockout with Basic authentication
+
+Starting with Platform 3.1104.0, lockout also applies to Basic authentication (the `Authorization: Basic` header, accepted on every API endpoint). Before this version, failed Basic attempts were not counted, so a password could be guessed without limit. Now Basic authentication works the same way as the `/connect/token` and `/api/platform/security/login` endpoints:
+
+* Each wrong password counts toward `Lockout:MaxFailedAccessAttempts`. A locked user is refused.
+* An unknown user, a wrong password and a locked account all return the same "Invalid user name or password." message.
+* A failed attempt takes at least 150 ms, so the response time does not reveal whether the user name exists. Successful requests are not delayed.
+* Each failed attempt is written to the [sign-in log](/platform/user-guide/latest/security/sign-in-log) with the sign-in type `Password` and the provider `BasicAuthentication`, when the sign-in log is enabled. Successful attempts are not recorded, because Basic authentication sends the password with every request.
+* When `PasswordLogin:Enabled` is `false`, only administrators can authenticate with Basic authentication.
+
+!!! warning
+    An integration that keeps sending an outdated password over Basic authentication locks its own service account for `Lockout:DefaultLockoutTimeSpan`. Move such integrations to [API keys](authentication/api-key-authentication.md).
 
 
 
