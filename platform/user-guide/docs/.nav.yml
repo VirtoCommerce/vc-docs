@@ -16,6 +16,7 @@ nav:
           - Admin Shell:
                 - Overview: admin-shell/overview.md
                 - Installing and Using Admin Shell: admin-shell/installing-admin-shell.md
+                - Running Background Jobs: admin-shell/background-jobs.md
           - <b>Catalog</b>:
                 - Overview: catalog/overview.md
                 - Managing Catalogs:
@@ -126,6 +127,16 @@ nav:
                       - Configure Content Blocks in Designer: page-builder/configure-content-block.md
                       - Preview as User: page-builder/preview-as-user.md
                       - Settings: page-builder/settings.md
+                - Site Builder:
+                      - Overview: site-builder/overview.md
+                      - Switching from Page Builder: site-builder/switch-from-page-builder.md
+                      - Staying on Page Builder: site-builder/stay-on-page-builder.md
+                      - Designer: site-builder/designer.md
+                      - Editing a Page Together: site-builder/collaborative-editing.md
+                      - Theme: site-builder/theme.md
+                      - Plugin Sections: site-builder/plugin-sections.md
+                      - Designer Language: site-builder/designer-language.md
+                      - AI Agents: site-builder/ai-agents.md
                 - Pages:
                       - Overview: pages/overview.md
                       - Enabling Virto Pages: pages/enabling-pages.md

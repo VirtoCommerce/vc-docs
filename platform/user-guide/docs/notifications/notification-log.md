@@ -18,6 +18,14 @@ Try our interactive demo to explore key features in action:
 
 Starting with Notifications module 3.1022.0, the log no longer shows the text of sent emails and SMS messages. Rendered notifications often contain secrets, such as password reset links, sign-in codes and invitation links. The module stores this content encrypted in a separate place and deletes it after successful delivery. In the log, the message body shows `[REDACTED] content-ref:{message ID}` instead.
 
+The notification details show the sender, recipient, sending attempts, and subject, without the message text:
+
+![Notification details without message content](media/notification-info-without-content.png){: style="display: block; margin: 0 auto;" }
+
+In Admin Shell, the **Notification activity** list shows the same information:
+
+![Notification activity in Admin Shell](media/notification-activity-admin-shell.png){: style="display: block; margin: 0 auto;" }
+
 The log still shows that a message was sent: its type, recipient, status, dates and error. Because of this change:
 
 * The **Search in body** filter and the message body preview are no longer available in the log. The template preview with sample data works as before.
@@ -30,7 +38,6 @@ You can change these periods in the [notification settings](settings.md#content-
     Messages created before the upgrade keep their content, including reset links and codes, in the log until you redact them. After the messages pending at the upgrade have been delivered, ask your administrator to run the redaction script for your database from the [Notifications module documentation](https://github.com/VirtoCommerce/vc-module-notification#message-content-isolation). The script replaces the old content with `[REDACTED]`. A redacted message cannot be resent.
 
     To keep log entries for longer than 396 days, change the journal retention settings before upgrading.
-
 
 <br>
 <br>

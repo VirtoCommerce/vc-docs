@@ -28,5 +28,5 @@ Try our interactive demo to explore key features in action:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../overview">← Admin Shell module overview</a>
-    <a href="../../catalog/overview">Catalog module overview →</a>
+    <a href="../background-jobs">Running background jobs →</a>
 </div>

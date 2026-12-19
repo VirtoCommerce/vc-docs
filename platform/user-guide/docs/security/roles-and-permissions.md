@@ -7,6 +7,7 @@ Managing roles includes:
 * [Understanding role scopes.](roles-and-permissions.md#role-scopes)
 * [Creating new roles and assigning permissions.](roles-and-permissions.md#create-new-role)
 * [Editing roles.](roles-and-permissions.md#edit-roles)
+* [Granting user management permissions.](roles-and-permissions.md#user-management-permissions)
 
 ## Role scopes
 
@@ -47,6 +48,71 @@ To edit a role:
 1. Click **Save** in the toolbar to save the changes.
 
 The role has been modified.
+
+## User management permissions
+
+Starting with Platform 3.1111.0 (Stable 16: 3.1076.27), user and role management has its own permissions. You can let a team, for example support, assign only the roles you choose, and only to users of the account types you choose. The same team cannot change role permissions, account types or administrator accounts.
+
+| Permission | Allows | Scopes |
+| --- | --- | --- |
+| `platform:security:roles:create` | Creating roles. | |
+| `platform:security:roles:update` | Changing the name, description and permissions of a role. | |
+| `platform:security:roles:delete` | Deleting roles. | |
+| `platform:security:update:role` | Assigning roles to users and removing them. | **Only these roles**, **Only for users of these account types** |
+| `platform:security:update:accounttype` | Changing the account type of a user and creating users of any account type. | |
+| `platform:security:update:administrator` | Turning the administrator flag on or off, giving or taking the Administrator account type, and changing, locking, unlocking or deleting an administrator account. | |
+
+The existing `platform:security:create`, `platform:security:update` and `platform:security:delete` permissions still create, edit and delete users, but no longer cover the actions above. Administrators are not affected by these checks.
+
+### Limit role assignment with scopes
+
+The `platform:security:update:role` permission supports two scopes:
+
+* **Only these roles**: the user can assign and remove only the selected roles.
+* **Only for users of these account types**: the user can assign roles only to users of the selected account types, for example Customer.
+
+Without a scope, the permission allows any role for any account type. When you set both scopes, both must match. For example, **Order Desk** in the first scope and **Customer** in the second allows assigning Order Desk to Customer accounts only.
+
+![Scopes of the update role permission](media/update-role-scopes.png){: style="display: block; margin: 0 auto;" }
+
+If a user has several roles with this permission, each role is checked on its own. Scopes from different roles are not combined.
+
+### Set up a support role
+
+To create a role that lets a support team manage customer accounts with a limited set of roles:
+
+1. [Create a role](#create-new-role-and-assign-permissions), for example **Support**.
+1. Assign the following permissions to the role:
+
+    * `platform:security:access` and `platform:security:read` to open the **Security** module and view users.
+    * `platform:security:create` and `platform:security:update` to create and edit users.
+    * `platform:security:update:role` to assign roles.
+
+1. Click **platform:security:update:role. Assigned scopes**.
+1. In **Only these roles**, select the roles that support can assign, for example **Order Desk** and **Catalog Viewer**.
+1. In **Only for users of these account types**, select **Customer**.
+1. Click **OK**, then **Save** in the toolbar.
+1. [Assign the role](managing-users.md#assign-roles-to-users) to the support users.
+
+The support users can now assign only the selected roles to Customer accounts. They do not see the **Administrator** switch, cannot change the account type, and cannot edit the role itself.
+
+!!! note
+    A new user gets the account type the creator selects only if the creator has `platform:security:update:accounttype` or a `platform:security:update:role` that allows that account type. Otherwise, the new user gets the default account type. Add the default account type to the scope, or grant `platform:security:update:accounttype`, to let support create users of both types.
+
+### Accounts that cannot be managed
+
+A user can change another account only if they could assign every role the account has, for that account's type. An administrator account requires `platform:security:update:administrator`. This keeps a support user from taking over an account with more access than they can grant, for example a security manager.
+
+If an account cannot be managed, its fields are read-only, and a banner above the form explains which permission or role blocks the change. The **Save**, **Reset**, **Change password**, **Lock** and **Unlock** actions are unavailable.
+
+![Account the user cannot manage](media/account-cannot-be-managed.png){: style="display: block; margin: 0 auto;" }
+
+The same rule protects roles. A role that carries user management permissions can be assigned, removed or edited only by a user who holds those permissions at least as widely. Without the `platform:security:roles:update` permission, a role opens read-only.
+
+!!! warning
+    After the upgrade, custom roles, API keys and OAuth clients that assigned roles, changed account types, edited roles or changed administrator accounts with `platform:security:update`, `platform:security:create` or `platform:security:delete` get an HTTP 403 error. Grant them the new permissions listed above. A role with only `platform:security:update` still manages accounts that have no roles.
+
+    The role names `__administrator`, `__manager` and `__customer` are reserved in any letter case. A custom role stored under one of these names stops granting the system role. Rename such roles before you upgrade.
 
 ## Granular catalog entity permissions
 
@@ -131,7 +197,6 @@ A role that holds both linking permissions, like the administrator, sees no chan
 
 !!! warning
     Linking previously required `catalog:categories:update` or `catalog:products:update`. It now requires the new `catalog:categories:link` and `catalog:products:link` permissions. Grant the matching link permission to any existing role that relied on the update permissions for linking, otherwise linking returns HTTP 403 for that role. Reaching the mapping picker through **Add --> Link** also requires a create permission (`catalog:create`, `catalog:categories:create`, or `catalog:products:create`).
-
 
 <br>
 <br>

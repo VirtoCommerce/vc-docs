@@ -20,6 +20,9 @@ To require the code for every Backoffice sign-in, and for every password sign-in
 
 Backoffice and storeless sign-ins now require a one-time code sent by email, in addition to the password.
 
+!!! note
+    Starting with Platform 3.1108.0, a Platform that runs in Production mode has this setting on by default, unless an administrator saved another value. Email sending must work, and administrators need real email addresses. See [Production and Development modes](/platform/developer-guide/latest/Getting-Started/production-and-development-modes).
+
 ## Configure MFA for your store
 
 To set a store's own mode:
@@ -70,6 +73,49 @@ In an **AdminManaged** or **CustomerChoice** store, an administrator sets the mo
 For example, after selecting **Required**, the [Frontend](/storefront/user-guide/latest/account/security#multi-factor-authentication) shows two-factor authentication as enabled for the user:
 
 ![MFA enabled on the Frontend](media/mfa-enabled-frontend.png){: style="display: block; margin: 0 auto;" }
+
+## Turn on MFA for new users by default
+
+You can give every new user an MFA mode when their account is created, so customers are protected from their first sign-in. The mode is set at registration, invitation, or creation in the Backoffice or through the API. Existing users are not affected, and an administrator can change a new user's mode later, like any [user mode](#assign-mfa-mode-to-users-in-admin-managed-and-customer-choice-stores).
+
+Before configuring the default mode, make sure you have:
+
+* [MFA module, version 3.1012.0 or higher.](https://github.com/VirtoCommerce/vc-module-mfa/releases/tag/3.1012.0)
+
+To set the default mode for all new users:
+
+1. Click **Settings** in the main menu.
+1. In the search field of the next blade, type **Default MFA mode for new users**.
+1. Select one of the following modes:
+
+    | Mode | Description |
+    | --- | --- |
+    | Off | No mode is set. The default. |
+    | Enabled | In a **CustomerChoice** store, the user enters the code at sign-in and can turn it off on the [Frontend](/storefront/user-guide/latest/account/security#multi-factor-authentication). |
+    | Required | In an **AdminManaged** or **CustomerChoice** store, the user enters the code at sign-in and cannot turn it off. |
+
+1. Click **Save** in the toolbar.
+
+To set a different default for one store:
+
+1. Click **Stores** in the main menu.
+1. In the next blade, select your store.
+1. In the next blade, click the **Settings** widget.
+1. In the search field of the next blade, type **Default MFA mode for new users**.
+1. Select **Use global setting**, **Off**, **Enabled** or **Required**. **Off** sets no mode, even when the global setting is on.
+1. Click **OK**, then **Save** in the toolbar.
+
+New users of the store now get the selected mode. For example, a customer who registers in a **CustomerChoice** store with the **Enabled** default is asked for a code at the first sign-in, and sees two-factor authentication turned on in their account:
+
+![MFA on for a new user](media/new-user-mfa-on-frontend.png){: style="display: block; margin: 0 auto;" }
+
+The user's mode matters only where the store reads it. Stores in the **Use global setting**, **Enabled** or **Disabled** mode, and the Backoffice sign-in, ignore it.
+
+!!! warning
+    Email verification does not have to be on: the sign-in code confirms the email. A user who mistypes their email at registration cannot sign in, because the code goes to the wrong address. An administrator can correct the email in the Backoffice.
+
+!!! note
+    MFA module versions 3.1009.0 to 3.1011.0 had a store setting, **Enable MFA for new users by default**, which set the **Enabled** mode for new users of a **CustomerChoice** store. Version 3.1012.0 replaces it with **Default MFA mode for new users** and does not migrate the value. After the upgrade, select **Enabled** in the store's **Default MFA mode for new users** for every store where the old setting was on.
 
 ## Recover locked-out administrator
 

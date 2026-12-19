@@ -173,6 +173,8 @@ To run the Platform by CLI:
 
 The Platform is now up and running.
 
+![Readmore](media/readmore.png){: width="25"} [Production and Development modes: defaults that depend on ASPNETCORE_ENVIRONMENT](../production-and-development-modes.md)
+
 ### Perform initial sign-in
 
 To access the Platform and perform initial sign-in:
