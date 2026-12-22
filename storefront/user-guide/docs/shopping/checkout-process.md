@@ -13,7 +13,7 @@ To complete your order:
     * View the items you have ordered grouped by vendor.
     * Change the quantity of items ordered.
     * Delete items in bulk or individually.
-    * Check items in bulk and individually.
+    * Check the items to order now, in bulk or individually. Unchecked items stay in the cart for a later order.
     * Request for a quote.
     * Clear the cart.
     * View the gifts you can receive as part of a loyalty program. The gifts appear automatically and are preselected.
@@ -92,6 +92,8 @@ To complete your order:
         === "Pay with points"
 
             **Pay with points** allows you to pay for the order with loyalty points earned from previous activity.
+
+    * Enter your purchase order number, if the field is enabled for your store. The number is saved with the order.
 
     !!! note
         For **Authorize.net** and **Skyflow**, the credit card form is shown directly on the checkout page as soon as you select the payment method, so you can enter your card details on the same page.
