@@ -20,8 +20,12 @@ With the Sales Rep module, you can:
 * **Show customers to reps**: Let reps see the customers they serve, each with the rep's latest order for that customer.
 * **Show a customer card**: Display the organization, primary contact, and account type.
 * **List and filter orders**: Show the orders a rep created for their customers.
-* **Contact a customer**: Send a push notification or an email to the members of a customer organization.
+* **Contact customers**: Let reps send a push notification or an email to the members of one or several customer organizations. Sending to several customers at once requires version 3.1028.0 or higher.
+* **Call a customer**: Let reps call a customer from the customer list or profile. Requires version 3.1024.0 or higher.
+* **Show sales statistics**: Compare the sales, orders, and average order value of a rep's customers with last year. The **Reporting** page requires version 3.1026.0 or higher, and the statistics on the customer profile require 3.1029.0 or higher.
 * **Toggle the Frontend UI**: Enable or disable the Frontend Sales Rep UI per store.
+
+![Readmore](media/readmore.png){: width="25"} [Using the Sales Rep Hub on the Frontend](/storefront/user-guide/latest/account/sales-rep-hub)
 
 The diagram below illustrates the dependencies of the Sales Rep module:
 

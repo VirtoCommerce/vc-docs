@@ -5,6 +5,8 @@ New releases are published every two weeks on the [GitHub repository releases pa
 !!! note
     It is strongly recommended to update with every release to reduce the risk of merge conflicts and integration issues.
 
+Before you update, read the [upgrade notes](upgrade-notes.md). They list the changes that can break a customized Frontend.
+
 ## Update from original repository (upstream)
 
 To fetch and merge changes from the original repository into your current project:
@@ -79,5 +81,5 @@ If you need a specific version instead of a branch:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../deployment">← Deployment</a>
-    <a href="../customization/visual-theme-customization">Theme customization →</a>
+    <a href="../upgrade-notes">Upgrade notes →</a>
 </div>

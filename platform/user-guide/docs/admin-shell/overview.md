@@ -11,12 +11,14 @@ The **Admin Shell** is a new Vue-based back office for the Virto Commerce Platfo
 
 ## Key features
 
-* A dozen-plus modules already have their own Admin Shell screens.
+* More than 50 modules have their own Admin Shell screens.
 * Coexists with the AngularJS back office. 
 * A screen not yet migrated to Admin Shell keeps working inside it through an embedded frame, so switching back offices doesn't hide any feature.
 * Automatically switches between right-to-left and left-to-right layout for Arabic, Hebrew, Persian, and Urdu interface languages.
 * Shows a notice on every screen when a module fails to start.
 * Highlights the menu section of the screen that is open.
+* Offers one [search bar with filters and saved views](searching-and-filtering.md) in the lists of many modules.
+* Lets administrators [customize the dashboard](dashboard-editor.md) for everyone and for each role.
 * Lets administrators [run background jobs](background-jobs.md) and follow their progress.
 
 ## Modules that failed to start
@@ -54,6 +56,6 @@ The **Sign-in type** filter of the [sign-in log](../security/sign-in-log.md) lis
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../platform-overview">← Modules overview</a>
+    <a href="../../platform-overview">← Modules overview</a>
     <a href="../installing-admin-shell">Installing and using Admin Shell →</a>
 </div>

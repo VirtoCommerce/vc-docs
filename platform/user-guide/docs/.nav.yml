@@ -16,6 +16,8 @@ nav:
           - Admin Shell:
                 - Overview: admin-shell/overview.md
                 - Installing and Using Admin Shell: admin-shell/installing-admin-shell.md
+                - Searching and Filtering Lists: admin-shell/searching-and-filtering.md
+                - Customizing Dashboard: admin-shell/dashboard-editor.md
                 - Running Background Jobs: admin-shell/background-jobs.md
           - <b>Catalog</b>:
                 - Overview: catalog/overview.md
@@ -24,6 +26,7 @@ nav:
                       - Importing Catalogs: catalog/import-catalog.md
                       - Importing Products, Prices, and Stock to Catalog: catalog/import-products-to-catalog.md
                       - Exporting Catalogs: catalog/export-catalog.md
+                      - Translating Products in Excel: catalog/translate-products-in-excel.md
                 - Managing Categories: catalog/managing-categories.md
                 - Managing Brands Page: catalog/managing-brands-page.md
                 - Products Management Options:
@@ -137,6 +140,7 @@ nav:
                       - Plugin Sections: site-builder/plugin-sections.md
                       - Designer Language: site-builder/designer-language.md
                       - AI Agents: site-builder/ai-agents.md
+                      - Custom Sections: site-builder/custom-sections.md
                 - Pages:
                       - Overview: pages/overview.md
                       - Enabling Virto Pages: pages/enabling-pages.md
@@ -146,6 +150,13 @@ nav:
                       - Settings: sanity/settings.md
                 - Contentful:
                       - Overview: contentful/overview.md
+          - AI Agents (MCP):
+                - Overview: mcp/overview.md
+                - Connecting AI Agent: mcp/connect-an-agent.md
+                - Agent Approvals: mcp/agent-approvals.md
+                - Managing Connected Agents: mcp/connected-agents.md
+                - Store Admin Toolset: mcp/store-admin-toolset.md
+                - Catalog Toolset: mcp/catalog-toolset.md
           - AI Smart Capture:
                 - Overview: ai-doc-processing/overview.md
                 - Enabling AI Smart Capture: ai-doc-processing/enabling-ai-doc-processing.md
@@ -271,10 +282,18 @@ nav:
                 - Mapping CSV files: price-export-import/mapping-csv-files.md
                 - Exporting Price Lists: price-export-import/exporting-price-lists.md
                 - Importing Price Lists: price-export-import/importing-price-lists.md
+          - Product Comparison:
+                - Overview: product-comparison/overview.md
+                - Installing and Configuring Product Comparison: product-comparison/settings.md
           - Product Snapshot: 
                 - Overview: product-snapshot/overview.md
                 - Viewing Product Snapshots: product-snapshot/viewing-products-snapshot.md
                 - Enabling Product Snapshots: product-snapshot/enabling-products-snapshot.md
+          - Punchout:
+                - Overview: punchout/overview.md
+                - Configuring Punchout: punchout/configuring-punchout.md
+                - Mapping Users and Organizations: punchout/mapping-users-and-organizations.md
+                - Purchase Orders: punchout/managing-purchase-orders.md
           - Push Messages:
                 - Overview: push-messages/overview.md
                 - Managing Push Messages: push-messages/manage-push-messages.md
@@ -338,6 +357,7 @@ nav:
                       - Order Manager: security/order-manager.md
                       - Category Manager: security/category-manager.md
                 - Managing API Keys: security/api-key.md
+                - Managing OAuth Applications: security/oauth-applications.md
                 - Logging in on Behalf of User: security/login-on-behalf.md
                 - Managing Active Sessions: security/active-sessions.md
                 - Sign-in Log: security/sign-in-log.md

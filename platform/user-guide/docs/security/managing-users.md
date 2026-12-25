@@ -2,7 +2,7 @@
 
 Managing user accounts includes:
 
-* [Creating new users.](managing-users.md#create-new-user)
+* [Creating new users.](managing-users.md#create-new-users-and-assign-roles-to-them)
 * [Editing user accounts.](managing-users.md#edit-user-account)
 * [Assigning roles to the users.](managing-users.md#assign-roles-to-users)
 
@@ -40,13 +40,13 @@ To edit a user:
 The modifications have been saved.
 
 !!! note
-    The **Email confirmed** and **Lockout enabled** switches on this blade matter for [MFA](../mfa/overview.md): a user without a confirmed email or with lockout disabled cannot complete a sign-in that requires a code.
+    When [MFA](../mfa/overview.md) requires a code at sign-in, the code is sent to the user's email, confirmed or not, and entering it confirms the email. A user [with lockout disabled](../mfa/enabling-mfa.md#users-with-lockout-disabled) cannot complete such a sign-in.
 
 ![Readmore](media/readmore.png){: width="25"} [Login on behalf](login-on-behalf.md)
 
 ![Readmore](media/readmore.png){: width="25"} [API keys](api-key.md)
 
-![Readmore](media/readmore.png){: width="25"} [Requiring MFA for a user](../mfa/enabling-mfa.md#require-mfa-for-a-user-or-organization)
+![Readmore](media/readmore.png){: width="25"} [Requiring MFA for a user](../mfa/enabling-mfa.md#assign-mfa-mode-to-users-in-admin-managed-and-customer-choice-stores)
 
 ## Assign roles to users
 

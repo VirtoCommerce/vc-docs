@@ -30,6 +30,6 @@ With the snapshot module, users get:
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../price-export-import/overview">← Price Export-Import module overview</a>
+    <a href="../../product-comparison/settings">← Installing and configuring Product Comparison</a>
     <a href="../viewing-products-snapshot">Using products snapshot →</a>
 </div>

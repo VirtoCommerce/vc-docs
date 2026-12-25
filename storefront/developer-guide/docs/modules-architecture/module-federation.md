@@ -1,6 +1,9 @@
 # Module Federation
 
-Module Federation lets a backend module ship its own Frontend UI as a separate build, loaded by the Frontend at runtime instead of being compiled into its bundle. The Sales Rep Hub is the first module shipped this way, replacing the module that used to live directly in **client-app/modules/sales-rep**.
+Module Federation lets a backend module ship its own Frontend UI as a separate build, loaded by the Frontend at runtime instead of being compiled into its bundle. The following features are shipped this way:
+
+* The Sales Rep Hub, which replaced the module in **client-app/modules/sales-rep**.
+* Product comparison, starting with Frontend version 2.63.0. The [Product Comparison module](/platform/user-guide/latest/product-comparison/overview) replaced the comparison built into the Frontend.
 
 Choose a plugin over an in-repo module when the feature ships on a backend module's own release cadence, not the Frontend's.
 
@@ -31,14 +34,26 @@ A plugin describes itself to the Frontend in two layers:
 
 A declared route shows a loader inside its parent page while the plugin is still loading, instead of a 404. Declared menu entries and slots render immediately, before the plugin code arrives.
 
+## Extension points for product actions
+
+Frontend version 2.63.0 (`@vc-frontend/core` 0.2.15) added the following extension points. The Product Comparison plugin uses them, and they are available to any plugin:
+
+| Extension point | Purpose |
+| --- | --- |
+| `productActions` | Adds an icon button next to **Add to list** on the catalog card, the related product card, and the product page. The button receives `product`. On the product page, it also receives `configurationSections`, the options selected in the configurator. |
+| `count` of a `headerMenu` contribution | Shows a number on a header link. `mobileMenu` already supported it. |
+| `registerProductConfigurationSource(param, resolve)` | Registers a URL parameter. When the product page opens with this parameter, `resolve(value, productId)` returns the configuration to preselect. If it returns `undefined`, the page keeps the default options. |
+
 ## Enable Module Federation
 
 Module Federation is controlled by `module_federation_enabled` in **client-app/config/settings_data.json**, a build-time theme setting rather than a Store-level toggle. Only a literal `true` turns it on.
 
 It ships on by default from theme version 2.60. It requires Platform 3.1078.0 and higher, with the **VirtoCommerce.XFrontend** module 3.1005.0 and higher.
 
+Your ingress or proxy must also route `/modules` on the Frontend address to the Platform, so that the Frontend can load the plugin files.
+
 !!! note
-    The Sales Rep Hub has no fallback. Disable Module Federation or remove the plugin, and the Hub disappears entirely.
+    The Sales Rep Hub and product comparison have no fallback. If you disable Module Federation or remove the plugin, the feature disappears from the Frontend.
 
 ## Build plugin
 

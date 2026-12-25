@@ -85,5 +85,5 @@ Send the key in the `api_key` header of each API request. The key can also be se
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../category-manager">← Category manager</a>
-    <a href="../login-on-behalf">Login on behalf of user →</a>
+    <a href="../oauth-applications">Managing OAuth applications →</a>
 </div>

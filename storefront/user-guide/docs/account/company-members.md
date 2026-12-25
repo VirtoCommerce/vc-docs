@@ -133,11 +133,15 @@ Try our interactive demo to explore key features in action:
 
 ## Switch between your companies
 
-If you belong to more than one company, open your account menu and look under **Organizations**. Every company you belong to is listed, with your current one marked:
+If you belong to more than one company, switch between them from the header:
 
-![Multiple organizations](../media/storefront-multiple-organizations.png){: style="display: block; margin: 0 auto;" }
+1. Click the briefcase icon in the header. On a mobile device, open the mobile menu instead.
+1. Select the company to work in.
 
-Select a different company from this list to work in it. Only companies you currently have access to appear here.
+Your current company is marked and comes first. If the list is long, use the search field to find a company by name. A company that is locked for you has a lock icon and cannot be selected.
+
+!!! note
+    The organizations icon appears in Frontend version 2.63.0 and higher, and only if you belong to more than one company. In earlier versions, the list is in the account menu.
 
 ## Accept or decline invitation
 
@@ -145,7 +149,7 @@ When someone invites you into their company, open **Account** → **Dashboard**.
 
 ![Accept/decline invitation](../media/accept-decline-invitations.png)
 
-Accepting adds that company to your list under **Organizations**. Declining removes the invitation without affecting any company you already belong to.
+Accepting adds that company to your **Organizations** list. Declining removes the invitation without affecting any company you already belong to.
 
 <br>
 <br>

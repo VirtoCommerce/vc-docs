@@ -5,3 +5,4 @@ nav:
   - PageBuilder
   - Sanity Setup: sanity-setup.md
   - Contentful Setup: contentful-setup.md
+  - Site Builder Custom Section Types: SiteBuilder/custom-section-types.md

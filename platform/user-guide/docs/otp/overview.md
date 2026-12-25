@@ -9,7 +9,8 @@ The **OTP** module lets a customer sign in to the Frontend with a one-time passc
 
 ## Key features
 
-* Turned on and configured independently for each store.
+* Turned on or off for each store in its [authentication types](enabling-otp.md#turn-otp-sign-in-on-or-off-for-a-store), next to the password and other sign-in methods.
+* Can be [turned off for all stores](enabling-otp.md#turn-otp-sign-in-off-for-all-stores) with one Platform setting.
 * The one-time code is delivered through the Notifications module, over an already-configured notification channel.
 
 The diagram below shows the OTP module dependencies:

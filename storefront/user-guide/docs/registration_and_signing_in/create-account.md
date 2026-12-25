@@ -1,10 +1,13 @@
 # Create Account
 
-To work with the Frontend Application, you need to create a new account:
+To work with the Frontend, you need to create a new account:
 
-1. Open the Frontend Application and click **Sign up now** in the top right corner.
+1. Open the Frontend and click **Sign in** in the header.
 
-    ![Sign-up](../media/sign-up.png){: style="display: block; margin: 0 auto;" }
+1. On the sign-in page, click **Sign up** under the password form. If the page asks only for your email, click **Sign in with a password instead** first.
+
+    !!! note
+        In Frontend versions before 2.64.0, you can also click **Sign up now** in the top right corner.
 
 1. Fill in the registration form. All fields are mandatory. Follow the tips for creating a strong password.
 

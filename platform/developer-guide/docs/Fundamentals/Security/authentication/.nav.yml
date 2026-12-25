@@ -7,3 +7,4 @@ nav:
       - API Key Authentication: api-key-authentication.md
   - OpenId Connect: oidc.md
   - Virto as Identity Provider: virto-as-identity-provider.md
+  - OAuth Sign-in and Consent: oauth-sign-in-and-consent.md
