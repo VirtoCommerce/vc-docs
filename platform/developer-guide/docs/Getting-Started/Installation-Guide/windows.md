@@ -40,6 +40,17 @@ The Platform can be installed:
 
 1. Unpack the downloaded file to the local directory **/vc-platform-3**. After that you will have the directory with Platform precompiled files. 
 
+1. Add the back office and the background job engine. The archive contains the Platform only. Platform 3.1092.0 and higher has no built-in back office, and the **Modules** screen cannot install modules without a background job engine:
+
+    1. Download the latest **VirtoCommerce.AdminAngularJs_3.x.x.zip** file that supports your Platform version from the [releases of the Admin AngularJS module](https://github.com/VirtoCommerce/vc-module-admin-angular-js/releases).
+    1. Unpack it to the **modules/VirtoCommerce.AdminAngularJs** folder inside the Platform folder.
+    1. Download the latest **VirtoCommerce.BackgroundJobs_3.x.x.zip** file that supports your Platform version from the [releases of the Background Jobs module](https://github.com/VirtoCommerce/vc-module-background-jobs/releases).
+    1. Unpack it to the **modules/VirtoCommerce.BackgroundJobs** folder inside the Platform folder.
+
+    After the first sign-in, install the other modules from the **Modules** screen. To install the Platform and all default modules with one command, [use Virto Commerce CLI](#use-virto-commerce-cli) instead.
+
+    ![Readmore](media/readmore.png){: width="25"} [Choosing the admin UI](../choosing-admin-ui.md)
+
 Now, you have the directory with the precompiled files of the Virto Commerce Platform.
 
 ### Use Virto Commerce CLI
@@ -186,7 +197,10 @@ To access the Platform and perform initial sign-in:
     * Login: admin
     * Password: store
 
-1. The installation wizard starts downloading default modules and sample data:
+    !!! note
+        If you see the **No admin UI is installed on this instance** message instead of the sign-in page, [install an admin UI module](../choosing-admin-ui.md#restore-a-missing-back-office).
+
+1. The installation wizard starts. If the Platform has no modules, the wizard downloads the default ones. On Platform 3.1092.0 and higher, this step is skipped because the back office is itself a module:
 
 	![Installation wizard screen](media/02-module-auto-installation-screen.png){: style="display: block; margin: 0 auto;" }
 	
@@ -202,6 +216,6 @@ Your Platform is ready to go.
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../installation-deployment-options">← Installation and deployment options</a>
+    <a href="../../choosing-admin-ui">← Choosing the admin UI</a>
     <a href="../linux">Installation on Linux →</a>
 </div>

@@ -90,26 +90,17 @@ This configuration node defines the system settings of the VC Platform.
 
 #### Application Insights
 
-This node adds and customizes the Application Insights section.
+This node adds and customizes the Application Insights section. It describes the Application Insights module 3.1007.0 and higher. For the keys that no longer have an effect, see [Upgrade to Application Insights SDK 3.x](../Fundamentals/Logging/application-insights.md#upgrade-to-application-insights-sdk-3x).
 
 <!--AppInsights1-start-->
 
 | Node                                         | Default or sample value                                   | Description                                                      |
 | ---------------------------------------------| ----------------------------------------------------------| -----------------------------------------------------------------|
-| SamplingOptions.Processor                                 | adaptive <br> fixed-rate | This setting lets you choose between two sampling methods:<br>**Adaptive sampling**: automatically adjusts the volume of telemetry sent from the SDK in your ASP.NET/ASP.NET Core app, and from Azure Functions. Learn more about [configuring this option](https://learn.microsoft.com/en-us/azure/azure-monitor/app/sampling?tabs=net-core-new#configuring-adaptive-sampling-for-aspnet-applications).<br>**Fixed-rate sampling**: reduces the volume of telemetry sent from both your ASP.NET/ASP.NET Core app and Azure functions. Unlike adaptive sampling, it reduces telemetry at a fixed rate controlled by SamplingPercentage setting. |
-| SamplingOptions.Adaptive.MaxTelemetryItemsPerSecond       | 5                        | Maximum telemetry items per second allowed in adaptive sampling. |
-| SamplingOptions.Adaptive.InitialSamplingPercentage        | 100                      | Initial sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.MinSamplingPercentage            | 0.1                      | Minimum sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.MaxSamplingPercentage            | 100                      | Maximum sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.EvaluationInterval               | 00:00:15                 | Interval between sampling evaluations in adaptive sampling.|
-| SamplingOptions.Adaptive.SamplingPercentageDecreaseTimeout | 00:02:00                | Timeout before decreasing sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.SamplingPercentageIncreaseTimeout | 00:15:00                | Timeout before increasing sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.MovingAverageRatio               | 0.25                     | Ratio used for moving average calculations in adaptive sampling.|
-| SamplingOptions.Fixed.SamplingPercentage                  | 100                      | Fixed sampling percentage used for telemetry in Application Insights.|
-| SamplingOptions.IncludedTypes                             | Dependency<br>Event<br>Exception<br>PageView<br>Request<br>Trace     | A semi-colon delimited list of types that you do want to subject to sampling. The specified types will be sampled. All telemetry of the other types will always be transmitted. All types are included by default.|
-| SamplingOptions.ExcludedTypes                             | Dependency<br>Event<br>Exception<br>PageView<br>Request<br>Trace       | A semi-colon delimited list of types that you do not want to be sampled. All telemetry of the specified types is transmitted. The types that aren't specified will be sampled. Empty by default |
-| EnableSqlCommandTextInstrumentation                       | true                     | Controls Application Insights telemetry processor thats excludes dependency SQL queries. Any SQL command name or statement that contains a string from **QueryIgnoreSubstrings** options will be ignored.|
-| IgnoreSqlTelemetryOptions.QueryIgnoreSubstrings           | [HangFire]., sp_getapplock, sp_releaseapplock | Specifies substrings to ignore in SQL telemetry to avoid collecting irrelevant data, particularly related to Hangfire's internal operations.     |
+| SamplingOptions.Processor                                 | Adaptive <br> Fixed      | The sampling method:<br>**Adaptive**: limits the number of traces sent per second.<br>**Fixed**: sends a fixed share of telemetry.<br>Learn more about [sampling](https://learn.microsoft.com/en-us/azure/azure-monitor/app/sampling). |
+| SamplingOptions.Adaptive.MaxTelemetryItemsPerSecond       | 5                        | Maximum number of traces sent per second in adaptive sampling. |
+| SamplingOptions.Fixed.SamplingPercentage                  | 100                      | Percentage of telemetry sent in fixed sampling, from 0 to 100.|
+| EnableProfiler                                            | false                    | Enables Application Insights Profiler, which collects performance traces of the application.|
+| IgnoreSqlTelemetryOptions.QueryIgnoreSubstrings           | [HangFire]., sp_getapplock, sp_releaseapplock | Excludes SQL Server dependencies whose query text contains any of these strings, for example, internal Hangfire queries. |
 
 <!--AppInsights1-end-->
 
@@ -121,7 +112,7 @@ To configure telemetry:
 <!--AppInsights2-start-->
 
 
-1. Use current active telemetry configuration which is already initialized in most application types like ASP.NET Core:
+1. Set the connection string of your Application Insights resource. You can also set it in the **APPLICATIONINSIGHTS_CONNECTION_STRING** environment variable:
     ```json title="appsettings.json"
     {
       "ApplicationInsights": {
@@ -138,22 +129,13 @@ To configure telemetry:
           "SamplingOptions": {
             "Processor": "Adaptive",
             "Adaptive": {
-              "MaxTelemetryItemsPerSecond": "5",
-              "InitialSamplingPercentage": "100",
-              "MinSamplingPercentage": "0.1",
-              "MaxSamplingPercentage": "100",
-              "EvaluationInterval": "00:00:15",
-              "SamplingPercentageDecreaseTimeout": "00:02:00",
-              "SamplingPercentageIncreaseTimeout": "00:15:00",
-              "MovingAverageRatio": "0.25"
+              "MaxTelemetryItemsPerSecond": "5"
             },
             "Fixed": {
               "SamplingPercentage": 90
-            },
-            "IncludedTypes": "Dependency;Event;Exception;PageView;Request;Trace",
-            "ExcludedTypes": ""
+            }
           },
-          "EnableSqlCommandTextInstrumentation": true,
+          "EnableProfiler": false,
           "IgnoreSqlTelemetryOptions": {
             "QueryIgnoreSubstrings": [
               "[HangFire].",
@@ -357,7 +339,8 @@ This node manages the Platform's user interface settings, including environment-
 
 |Node                           | Default or sample value  | Description                                                                                        |
 |-------------------------------|--------------------------|----------------------------------------------------------------------------------------------------|
-| Enable                        | true                                                      | Determines whether the Platform's user interface is enabled.                            |
+| Enable                        | true                                                      | Determines whether admin UIs are enabled. Set to `false` for an [instance without a UI](../Getting-Started/choosing-admin-ui.md#run-a-node-without-a-ui). |
+| RootApp                       | platform <br> admin-shell <br> none                       | Available from Platform 3.1092.0. The app ID of the admin UI that opens at the site root. If empty (default), the installed admin UI with the highest priority opens. `none` leaves the site root without an admin UI. See [Choosing the admin UI](../Getting-Started/choosing-admin-ui.md#choose-what-opens-at-the-site-root). |
 | EnvironmentBanner.Name	      |                                                           |	Optional custom name shown in the environment banner (e.g., **Staging**, **QA**, **Test environment**). |
 | EnvironmentBanner.ThemePreset |prod <br> dev <br> test <br> staging <br> demo <br> default| Defines the color theme of the environment banner. Useful for visually identifying the environment type .|
 
@@ -366,6 +349,7 @@ This node manages the Platform's user interface settings, including environment-
   "VirtoCommerce": {
     "PlatformUI": {
       "Enable": true,
+      "RootApp": "",
       "EnvironmentBanner": {
         "Enable": true,
         "Name": "",
@@ -2638,7 +2622,7 @@ This node configures security-related HTTP headers in the Virto Commerce Platfor
 | Node           | Default or sample value | Description                                                                                                       |
 |----------------|-------------------------|-------------------------------------------------------------------------------------------------------------------|
 | FrameOptions   | "Deny"                  | Specifies the `X-Frame-Options` header configuration. Allowed values are `Deny` (default), `SameOrigin`, or a custom URI.|
-| FrameAncestors | "None"                  | Configures the `FrameAncestors` directive within the `Content-Security-Policy` header. Allowed values are `None` (default), `Self`, or a custom URI. |
+| FrameAncestors | "Self"                  | Configures the `frame-ancestors` directive within the `Content-Security-Policy` header. Allowed values are `None`, `Self`, or a custom URI. The **appsettings.json** file of the Platform sets `Self`. If the key is missing, `None` is used. |
 
 `FrameOptions` and `FrameAncestors` are the only configurable security headers. Other `Content-Security-Policy` directives, for example, `script-src`, `default-src`, or `connect-src`, are not exposed here; set them at the reverse proxy or CDN if you need them.
 
@@ -2646,11 +2630,9 @@ This node configures security-related HTTP headers in the Virto Commerce Platfor
 
 ```json title="appsettings.json"
 {
-  "VirtoCommerce": {
-    "SecurityHeaders": {
-      "FrameOptions": "Deny",
-      "FrameAncestors": "None"
-    }
+  "SecurityHeaders": {
+    "FrameOptions": "Deny",
+    "FrameAncestors": "Self"
   }
 }
 ```
@@ -2805,36 +2787,29 @@ The Intent Search module uses Weaviate as its vector database for semantic searc
 This node configures the UCP protocol adapter.
 
 <!--ucp-start-->
-This configuration node configures the UCP protocol adapter. It sets the default store context, the public UCP URLs, and the checkout handoff behavior.
+This configuration node configures the UCP protocol adapter. Starting with UCP 3.1011.0, the store, its URL, and its settings replace most of the keys. Except for `PublicOrigin`, the obsolete keys work as a fallback, and the Platform logs a warning at startup for each one.
 
 | Node | Default or sample value | Description |
 | ------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------- |
-| DefaultStoreId | "store-acme" | Virto Commerce Store ID used when the client does not pass `store_id`. Use the exact Store ID, not the display name. |
-| DefaultCurrency | "USD" | Default currency code for catalog, cart, and checkout operations. |
-| DefaultCultureName | "en-US" | Default culture, for example `en-US`. |
-| UcpBaseUrl | "https://store.example.com/ucp/v1" | Public base URL of the UCP API published in the discovery profile. |
-| StorefrontOrigin | "https://store.example.com" | Fallback Frontend origin for hosted checkout URLs in environments without Store URLs. |
-| HandoffUrlTemplate | "https://store.example.com/checkout?ucp_session={token}" | Explicit override for the hosted checkout handoff URL. `{token}` is replaced with the `ucp_session` token. |
-| HandoffTokenTtlMinutes | 15 | Absolute expiration of temporary checkout handoff sessions in the distributed cache. |
-| AnonymousCatalog | true | Allows anonymous catalog search and product detail requests. |
-| Observability.InputCaptureMode | "ErrorsOnly" | Controls when request and response payloads are attached to traces. `ErrorsOnly` captures input only for failed operations. |
-| Observability.EnableApplicationInsightsCompatibilityBridge | false | Emits UCP dependency telemetry in the legacy Application Insights shape in addition to OpenTelemetry. Keep disabled for plain OpenTelemetry setups to avoid duplicate UCP dependencies. |
+| DefaultStoreId | "store-acme" | Obsolete starting with UCP 3.1011.0. The store is found by the host of the request. For other hosts, use `VirtoCommerce:Stores:DefaultStore`. |
+| DefaultCurrency | "USD" | Obsolete starting with UCP 3.1011.0. The default currency of the store is used. |
+| DefaultCultureName | "en-US" | Obsolete starting with UCP 3.1011.0. The default language of the store is used. |
+| UcpBaseUrl | "https://store.example.com/ucp/v1" | Obsolete starting with UCP 3.1011.0. The URL of the store is used. |
+| StorefrontOrigin | "https://store.example.com" | Obsolete starting with UCP 3.1011.0. The URL of the store is used. |
+| PublicOrigin | "https://store.example.com" | Obsolete starting with UCP 3.1011.0. Use the URL of the store or `MCP:Scopes:ucp:PublicOrigin`. Until you remove the key, it overrides the URL of every store in the discovery profile and in the token audience. |
+| HandoffUrlTemplate | "https://store.example.com/checkout?ucp_session={token}" | Obsolete starting with UCP 3.1011.0. Use the `UCP.CheckoutUrlTemplate` store setting. |
+| HandoffTokenTtlMinutes | 15 | Obsolete starting with UCP 3.1011.0. Use the `UCP.CheckoutLinkLifetimeMinutes` store setting. |
+| AnonymousCatalog | true | If set to **false**, the MCP endpoint asks buyers to sign in from the first request, even if the store allows anonymous users. It does not restrict the REST API.<br>The default is **true**. |
+| Observability.InputCaptureMode | "ErrorsOnly" | Defines when selected input values of an operation are written to logs and traces: `ErrorsOnly` (default), `Always`, or `None`. |
+| Observability.EnableApplicationInsightsCompatibilityBridge | false | Removed in UCP 3.1011.0. |
 
 **Example**
 
 ```json title="appsettings.json"
 "UCP": {
-  "DefaultStoreId": "store-acme",
-  "DefaultCurrency": "USD",
-  "DefaultCultureName": "en-US",
-  "UcpBaseUrl": "https://store.example.com/ucp/v1",
-  "StorefrontOrigin": "https://store.example.com",
-  "HandoffUrlTemplate": "https://store.example.com/checkout?ucp_session={token}",
-  "HandoffTokenTtlMinutes": 15,
   "AnonymousCatalog": true,
   "Observability": {
-    "InputCaptureMode": "ErrorsOnly",
-    "EnableApplicationInsightsCompatibilityBridge": false
+    "InputCaptureMode": "ErrorsOnly"
   }
 }
 ```

@@ -14,16 +14,13 @@ Expected status:
 
 ## Installation notes
 
-For local Platform testing, install the following module id:
-
-```text
-VirtoCommerce.UCP
-```
+For local Platform testing, install `VirtoCommerce.UCP` with its [dependencies](overview.md#dependencies), including `VirtoCommerce.MCP`.
 
 Recommended smoke checks after installation:
 
-1. The module list contains `VirtoCommerce.UCP`.
-1. `GET /.well-known/ucp` returns the UCP profile.
+1. The module list contains `VirtoCommerce.UCP` and `VirtoCommerce.MCP`.
+1. `GET /.well-known/ucp` returns the UCP profile with the address of the MCP endpoint.
+1. `tools/list` on `/ucp/mcp` returns the [tools](mcp-server.md#tools).
 1. `POST /ucp/v1/catalog/search` returns catalog results for the configured store.
 1. `GET /ucp/v1/catalog/products/{id}` returns product details or `product_not_found`.
 1. `POST /ucp/v1/carts` creates an xCart-backed cart.
@@ -34,7 +31,7 @@ Recommended smoke checks after installation:
 1. `POST /ucp/v1/internal/handoff/restore` restores the temporary handoff session.
 1. `GET /ucp/v1/geography/countries/resolve?query=KZ` returns the platform country id for checkout address normalization.
 1. `GET /ucp/v1/geography/countries/{countryId}/regions` returns regions when they exist in the platform dictionary.
-1. After Frontend checkout, `GET /ucp/v1/orders?cart_id={cartId}&buyer_id={buyerId}` returns the order tracking snapshot.
+1. After Frontend checkout, `GET /ucp/v1/orders?cart_id={cartId}&placed_after={issuedAt}&buyer_id={buyerId}` returns the order tracking snapshot.
 
 
 <br>
@@ -42,6 +39,6 @@ Recommended smoke checks after installation:
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../mcp-server">← MCP server</a>
+    <a href="../upgrading">← Upgrading</a>
     <a href="../../Testing/testing">Testing →</a>
 </div>

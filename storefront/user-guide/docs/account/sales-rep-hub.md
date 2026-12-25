@@ -1,6 +1,11 @@
 # Sales Rep Hub
 
-The **Sales Rep Hub** is the workspace for sales representatives. It opens from the **Sales Rep Hub** section of the account menu and is available only to users who are sales reps. It gives a rep an overview of their assigned customers and orders, and access to shared sales materials.
+The **Sales Rep Hub** is the workspace for sales representatives. It opens from the **Sales Rep Hub** icon in the header, from the mobile menu, or from the **Sales Rep Hub** section of the account menu, and is available only to users who are sales reps. It gives a rep an overview of their assigned customers and orders, and access to shared sales materials.
+
+![Sales Rep Hub icon in the header](../media/sales-rep-header-icon.png){: style="display: block; margin: 0 auto;" }
+
+!!! note
+    The header icon requires the Sales Rep module 3.1017.0 or higher. If a rep does not see it right after signing in, they need to refresh the page.
 
 ## Dashboard
 
@@ -122,6 +127,24 @@ Sales reps can manage their tasks directly from the Sales Rep dashboard and trac
   </div>
 </div>
 
+The page opens with the tasks due today. To see the tasks for all dates, close the **Due today** chip or click **Reset filters**.
+
+The calendar under **Due dates** marks the days with upcoming, overdue, and completed tasks. Click a day to see only its tasks. Click it again to see all dates.
+
+### Find tasks
+
+To narrow down the task list, use the search box and the filters next to it:
+
+* **Status**: Upcoming, overdue, or completed tasks.
+* **Customers**: Tasks of one or several customers. Type in the list to find a customer.
+* **Priorities**: From **Lowest** to **Highest**.
+
+The filters work together. Each selected value is shown as a chip above the list. Close a chip to remove its filter, or click **Reset filters** to remove all of them.
+
+When you create or edit a task, you can select its **Customer** and **Priority**. Both are also shown as columns in the task list.
+
+!!! note
+    The customer and priority columns and filters require the Frontend 2.62.0 or higher, the Sales Rep module 3.1020.0 or higher, and the Task Management module 3.1007.0 or higher. The customer list shows up to 1,000 customers.
 
 ## Document library
 

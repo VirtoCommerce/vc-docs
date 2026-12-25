@@ -6,7 +6,7 @@ VC Platform supports two logging libraries out of the box:
 
     ![Readmore](media/readmore.png){: width="25"} [Serilog overview](https://serilog.net/)
 
-* MS Azure Application Insights (as a separated module). 
+* MS Azure Application Insights (as a separated module). Starting with version 3.1007.0, the module is built on OpenTelemetry. See [how to upgrade](application-insights.md#upgrade-to-application-insights-sdk-3x).
 
     ![Readmore](media/readmore.png){: width="25"} [App Insights overview](https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview)
 
