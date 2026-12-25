@@ -22,7 +22,7 @@ To let agents connect, install the module, set the public origin, and open the e
 1. Restart the Platform.
 1. Grant users the permissions of their tools. Grant `mcp:approve` to other people than those who ask for changes.
 
-Agents that do not register themselves also need an [OAuth application](https://docs.virtocommerce.org/platform/user-guide/security/oauth-applications/#register-ai-agent).
+Agents that do not register themselves also need an [OAuth application](/platform/user-guide/latest/security/oauth-applications/#register-ai-agent).
 
 ## Application configuration
 
@@ -44,6 +44,15 @@ Without `AllowSelfRegisteredClients`, the default of the scope applies: on for `
 Closing a scope does not disconnect the agents already connected to it. Disconnect them in [Connected agents](https://docs.virtocommerce.org/platform/user-guide/mcp/connected-agents/#disconnect-agent).
 
 ![Read more](media/readmore.png){: width="20"} [Clients that register themselves](../Security/authentication/oauth-sign-in-and-consent.md#clients-that-register-themselves)
+
+## Buyer scope
+
+The `ucp` scope of the UCP module differs from other scopes:
+
+* Its public origin is the URL of the store, not `MCP:PublicOrigin`. To set a fixed origin, use `MCP:Scopes:ucp:PublicOrigin`.
+* If `MCP:Scopes:ucp:Enabled` is `false`, the REST API of UCP is switched off too.
+
+![Read more](media/readmore.png){: width="20"} [UCP configuration](../UCP/configuration.md#mcp-scope-settings)
 
 ## Browser clients
 

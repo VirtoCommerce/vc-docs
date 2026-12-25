@@ -6,11 +6,11 @@ Install the Admin Shell module the same way as [other modules](/platform/user-gu
 
 Before configuring the module, make sure you have:
 
-* [Virto Commerce Platform, version 3.1093.0 or higher](https://github.com/VirtoCommerce/vc-platform/releases/tag/3.1093.0). On an older Platform version, Admin Shell installs but can't take over the back office.
+* [Virto Commerce Platform, version 3.1092.0 or higher](https://github.com/VirtoCommerce/vc-platform/releases/tag/3.1092.0). Admin Shell can open at the site root starting with version 3.1092.0. Later versions of Admin Shell require later Platform versions.
 
 ## Use Admin Shell
 
-Once installed, Admin Shell opens at **/apps/admin-shell/** alongside the existing AngularJS back office. An administrator can also set it as the back office that opens by default at the site root. Ask your development team to configure this for your environment.
+Once installed, Admin Shell opens at **/apps/admin-shell/** alongside the existing AngularJS back office. An administrator can also set it as the back office that opens by default at the site root. Ask your development team to configure this for your environment, as described in [Choosing the admin UI](/platform/developer-guide/latest/Getting-Started/choosing-admin-ui#choose-what-opens-at-the-site-root).
 
 Try our interactive demo to explore key features in action:
 

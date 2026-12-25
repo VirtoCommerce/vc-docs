@@ -75,6 +75,9 @@ The Platform auto-installs the module bundles listed in the `ExternalModules:Aut
 !!! warning
     Do not let multiple instances perform the first install concurrently against the same modules volume; they can race and corrupt the modules directory. For the initial deploy, run a single instance, or pre-seed the volume, then scale out after the install finishes.
 
+!!! warning
+    In Platform 3.1092.0 and higher, the page that starts this installation belongs to the **VirtoCommerce.AdminAngularJs** module. On an empty modules volume, the site root shows the **No admin UI is installed on this instance** message, and the installation does not start. Copy all required modules, including an admin UI module, to the volume or to your image before the first start. See [Choosing the admin UI](../../Getting-Started/choosing-admin-ui.md).
+
 To use immutable, pre-baked modules instead, build your own image `FROM virtocommerce/platform:latest` with modules copied into the discovery path, set `ExternalModules:AutoInstallModuleBundles` to an empty array, and mount the modules volume read-only.
 
 ## Elastic Beanstalk

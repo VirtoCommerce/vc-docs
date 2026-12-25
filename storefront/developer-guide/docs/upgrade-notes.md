@@ -1,6 +1,6 @@
 # Upgrade Notes
 
-This page lists what to change in a customized Frontend (a fork of [vc-frontend](https://github.com/VirtoCommerce/vc-frontend)) when you upgrade to versions 2.62.0 and 2.63.0. For later versions, see the breaking changes in the [GitHub releases](https://github.com/VirtoCommerce/vc-frontend/releases).
+This page lists what to change in a customized Frontend (a fork of [vc-frontend](https://github.com/VirtoCommerce/vc-frontend)) when you upgrade to versions 2.61.0, 2.62.0, and 2.63.0. For later versions, see the breaking changes in the [GitHub releases](https://github.com/VirtoCommerce/vc-frontend/releases).
 
 If you skip a version, apply the notes of every version in between.
 
@@ -140,6 +140,20 @@ The dashboard with sample data is replaced by a dashboard with live data. If you
 
 * The locale keys `last_orders_card`, `monthly_report_card`, `orders_status_card`, and `bulk_order_card` in `pages.account.dashboard`.
 * The image **client-app/assets/images/spend-chart.svg**.
+
+## Version 2.61.0
+
+This version removes the built-in Sales Rep Hub. The hub and the buyers' **Sales reps** page now come only from the plugin of the Sales Rep module. The theme setting `sales_rep_builtin_enabled` is removed.
+
+Before you upgrade the Frontend:
+
+1. Install the [Sales Rep module](/platform/user-guide/latest/sales-rep/enabling-sales-rep), version 3.1014.0 to 3.1017.0. Versions 3.1018.0 and higher require the Frontend 2.62.0 or higher: the Frontend 2.61.0 skips their plugin, and the hub does not appear.
+1. Make sure `module_federation_enabled` is `true` in **client-app/config/settings_data.json**. If you turned it off for version 2.60.0, turn it on again.
+1. Route `/modules` on the Frontend address to the Platform in your ingress or proxy.
+
+Without these steps, the Sales Rep Hub and the **Sales reps** page disappear after the upgrade.
+
+![Readmore](media/readmore.png){: width="25"} [Module Federation](modules-architecture/module-federation.md)
 
 <br>
 <br>

@@ -24,7 +24,7 @@ $installSCript = Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Virto
 Open `http://localhost:8090` and sign in with `admin` / `store` to access the Platform admin.
 
 !!! note
-    This is the classic AngularJS back office. A new Vue-based back office called [Admin Shell](/platform/user-guide/latest/admin-shell/overview) is also available in preview; install it like any other module.
+    This is the classic AngularJS back office. A new Vue-based back office called [Admin Shell](/platform/user-guide/latest/admin-shell/overview) is also available in preview; install it like any other module. To choose which one opens at the site root, see [Choosing the admin UI](choosing-admin-ui.md).
 
 <br>
 ![Read more](media/readmore.png){: width="20"} [Local install with start-local. Prerequisites, lifecycle commands, customization, and troubleshooting](Installation-Guide/start-local.md)
