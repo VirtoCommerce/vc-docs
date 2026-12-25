@@ -12,6 +12,6 @@ Virto Commerce Frontend is designed to be flexible and extensible. As a develope
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../update">← Update</a>
+    <a href="../../upgrade-notes">← Upgrade notes</a>
     <a href="../customization-overview">Customization →</a>
 </div>

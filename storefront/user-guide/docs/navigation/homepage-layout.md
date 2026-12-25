@@ -12,15 +12,14 @@ The homepage can be visually divided into 3 parts:
 
 From the top menu, you can:
 
-* Access your account profile.
-* Select language and currency to display prices in.
+* Open your [account menu](../account/overview.md#account-menu).
+* [Select currency, language, and light or dark appearance.](#preferences)
+* [Switch between your companies](../account/company-members.md#switch-between-your-companies), if you belong to more than one.
 * Search for products by their name or SKU, and more.
 * Quickly access comparison and shopping lists.
 * View the list of orders.
 * Read notifications.
 * Quickly navigate through the catalog via the mega menu. You can navigate the menu using keyboard arrow keys. The mega menu can be hidden from anonymous users.
-
-![top menu](../media/top-menu.png)
 
 ![Readmore](../media/readmore.png){: width="25"} [Bulk orders](../shopping/bulk-orders.md)
 
@@ -29,6 +28,20 @@ From the top menu, you can:
 ![Raedmore](../media/readmore.png){: width="25"} [Managing mega menu](/platform/user-guide/latest/content/managing-linklists#manage-mega-menu)
 
 
+
+### Preferences
+
+In Frontend version 2.64.0 and higher, currency, language, and appearance are in one menu on desktop. To open it, click the button that shows the current currency and language, for example **USD · EN**:
+
+![Preferences menu](../media/preferences-menu.png){: style="display: block; margin: 0 auto;" }
+
+The menu shows only the settings the store lets you choose:
+
+* **Currency**: Appears when the store has more than one currency.
+* **Appearance**: Switches between **Light**, **Dark**, and **System**, which follows your device settings. Appears when the store's theme supports dark mode.
+* **Language**: Appears when the store has more than one language.
+
+On a mobile device, these settings are in the mobile menu.
 
 ## Catalogs, subcatalogs, facets
 

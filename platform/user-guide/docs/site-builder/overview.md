@@ -27,6 +27,7 @@ Site Builder provides:
 * **Version history.** Review earlier versions of a page or the theme and restore one. Version history needs the platform connected to GitHub.
 * **Multilanguage.** Keep a page in several languages. The designer itself follows the Admin Shell language. See [Designer language](designer-language.md).
 * **AI agents.** Let an AI agent edit pages, sections, templates, and the theme through MCP tools, with a person approving what goes live. See [AI agents](ai-agents.md).
+* **Custom sections.** Have an AI agent build a new section type for your store without a new version of the Frontend. See [Custom sections](custom-sections.md).
 
 For the designer layout and the everyday tasks, see [Designer](designer.md).
 

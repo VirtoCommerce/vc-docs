@@ -39,15 +39,33 @@ The **Two-factor authentication** widget shows whether your account needs a one-
 
 If your store lets you choose:
 
-* Click **Turn on** to enable two-factor authentication, 
-* Click **Turn off** to disable the change with the one-time code emailed to you.
+* Click **Turn on** to enable two-factor authentication, then enter the one-time code emailed to you.
+* Click **Turn off** to disable it, then enter the one-time code emailed to you.
 
 The widget shows your updated status.
 
 ![Two-factor authentication](../media/two-factor-authentication.png){: style="display: block; margin: 0 auto;" }
 
 !!! note
-    Your email must be confirmed before you can turn multi-factor authentication on. If an administrator set your account to **Required**, or your organization requires the code, the switch is unavailable and you cannot turn it off yourself.
+    Your email does not have to be confirmed before you turn two-factor authentication on: entering the code confirms it. This requires the MFA module, version 3.1006.0 or higher.
+
+!!! note
+    If an administrator set your account to **Required**, or your organization requires the code, the switch is unavailable and you cannot turn it off yourself.
+
+### Turn on is unavailable
+
+Starting with Frontend version 2.66.0, the widget explains why you cannot turn two-factor authentication on:
+
+| Message | Reason |
+| --- | --- |
+| We can't send a code to this account. Contact your administrator. | No code can be sent to your account, for example because it has no email. |
+| Two-factor authentication isn't available for your account, so you can't change it here. Contact your administrator. | Account lockout is disabled for your account, so it cannot use codes. |
+
+In the second case, the widget has no **Turn on** button:
+
+![Two-factor authentication not available](../media/two-factor-lockout-disabled.png){: style="display: block; margin: 0 auto;" }
+
+![Readmore](../media/readmore.png){: width="20"} [Users with lockout disabled](/platform/user-guide/latest/mfa/enabling-mfa#users-with-lockout-disabled)
 
 ### Two-factor authentication on by default
 

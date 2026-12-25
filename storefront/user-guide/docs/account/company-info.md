@@ -20,16 +20,19 @@ The **Company info** section contains the following widgets:
     !!! info
         The favorite address will automatically appear at the top of the address list in the **Company Info** section and during checkout.
 
-* **Multi-factor authentication** (for maintainers) to require a one-time email code, in addition to the password, for everyone in your company:
+* **Two-factor authentication for the company** (for maintainers) to require a one-time email code, in addition to the password, for everyone in your company:
 
-    1. Open the **Multi-factor authentication** widget.
-    1. Turn the code on or off for your organization, if your store lets you choose.
+    1. Find the **Two-factor authentication for the company** widget.
+    1. Click **Turn on** or **Turn off**, if your store lets you choose.
     1. Confirm the change with the one-time code emailed to you.
 
     The widget now shows your company's updated status.
 
     !!! note
-        While your organization requires the code, a member's own **Multi-factor authentication** switch in [their account](security.md#multi-factor-authentication) has no effect, and they cannot turn it off themselves.
+        While your organization requires the code, a member cannot change **Two-factor authentication** in [their account](security.md#multi-factor-authentication).
+
+    !!! note
+        If account lockout is disabled for your own account, you cannot change this setting for the company. Starting with Frontend version 2.66.0, the widget shows a message about it. Contact your administrator.
 
 <br>
 <br>

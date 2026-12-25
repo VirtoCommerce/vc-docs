@@ -990,6 +990,14 @@ This configuration node defines authorization settings for the system.
 | Resources | ["https://your-app.example.com/some/endpoint"] | An array of URIs declared as OAuth-protected resources, so an OAuth client can be scoped to one of them. Append to this array rather than replacing it when more than one module declares a resource, for example the UCP module's MCP endpoint. |
 | OAuthLoginPath | "/oauth/authorize" | The local path of the front-end page that signs the user in during an OAuth authorization request, for example the storefront's sign-in page. The Platform redirects to this path on the host the request arrived on. Used on every host that **OAuthLoginPaths** does not list.<br>If not set (the default), the built-in Platform login page is used. |
 | OAuthLoginPaths | [ { "Host": "admin.example.com" } ] | A list of hosts with their own sign-in page, for a Platform that serves several front-ends, such as a storefront on its own host and the back office on the Platform host.<br>Each item has a **Host** and an optional **Path**. A host without a **Path** uses the built-in Platform login page. Hosts are matched ignoring case and the port.<br>Available from Platform 3.1096.0. |
+| ClientRegistration:ClientIdMetadataDocuments:Enabled | true<br>false | Lets an OAuth client, such as an AI agent, register itself with a client ID metadata document. The client ID is the HTTPS URL of the document.<br>The default is **true**. Available from Platform 3.1100.0, as are the other **ClientRegistration** settings. |
+| ClientRegistration:ClientIdMetadataDocuments:AllowedHosts | ["claude.ai", "*.example.com"] | Hosts whose metadata documents are accepted. If empty (the default), any public host is accepted. |
+| ClientRegistration:ClientIdMetadataDocuments:MaxCacheLifetime | "01:00:00" | The longest time a valid document is cached. |
+| ClientRegistration:ClientIdMetadataDocuments:MinCacheLifetime | "00:05:00" | The shortest time a valid document is cached. |
+| ClientRegistration:ClientIdMetadataDocuments:Timeout | "00:00:05" | The time limit for fetching a document. |
+| ClientRegistration:ClientIdMetadataDocuments:MaxDocumentSize | 5120 | The largest accepted size of a document, in bytes. |
+| ClientRegistration:ClientIdMetadataDocuments:AllowLoopbackInDevelopment | true<br>false | Lets the Platform fetch documents from localhost. Works only in the Development environment. The default is **false**. |
+| ClientRegistration:DynamicRegistration:Enabled | true<br>false | Turns on dynamic client registration (RFC 7591) at **/connect/register**. Anyone can register a client this way.<br>The default is **false**. |
 
 **Example**
 
@@ -1006,7 +1014,16 @@ This configuration node defines authorization settings for the system.
   "CookieSlidingExpiration": true,
   "Resources": ["https://your-app.example.com/some/endpoint"],
   "OAuthLoginPath": "/oauth/authorize",
-  "OAuthLoginPaths": [ { "Host": "admin.example.com" } ]
+  "OAuthLoginPaths": [ { "Host": "admin.example.com" } ],
+  "ClientRegistration": {
+    "ClientIdMetadataDocuments": {
+      "Enabled": true,
+      "AllowedHosts": [ "claude.ai" ]
+    },
+    "DynamicRegistration": {
+      "Enabled": false
+    }
+  }
 }
 ```
 
@@ -1018,6 +1035,8 @@ To set the list with environment variables, use one index per host:
 Authorization__OAuthLoginPaths__0__Host=admin.example.com
 Authorization__OAuthLoginPaths__0__Path=/signin
 ```
+
+![Readmore](media/readmore.png){: width="25"} [OAuth sign-in and consent](../Fundamentals/Security/authentication/oauth-sign-in-and-consent.md)
 
 ### BackgroundJobs
 
@@ -1543,6 +1562,43 @@ This node configures the appearance and behavior of the login page.
 ```
 
 
+### MCP
+
+This node configures the MCP endpoints that AI agents connect to.
+
+<!--mcp-start-->
+The settings are read from the `MCP` section:
+
+| Node | Default or sample value | Description |
+| ---- | ----------------------- | ----------- |
+| PublicOrigin | "https://admin.example.com" | The public origin of the Platform. It is used in the OAuth metadata and compared with the audience of access tokens.<br>Required outside the Development environment, unless the scope has its own origin. |
+| MaxRequestBodySize | 1048576 | The largest size of an MCP request, in bytes. A larger request gets `413`. If set to **0**, the size is not limited. |
+| ValidateAgentTokensOnAllEndpoints | true<br>false | Checks the token of an agent in the token store on every endpoint of the Platform. When an agent is disconnected, it loses access to the REST API and GraphQL at once, not only to MCP.<br>The default is **true**. |
+| AllowedOrigins | [] | Origins of web pages that may call every scope, for example, a web-based MCP client. |
+| Scopes:{scope}:Enabled | true<br>false | If set to **false**, the scope has no endpoint.<br>The default is **true**. |
+| Scopes:{scope}:PublicOrigin | "https://store.example.com" | The public origin of one scope. |
+| Scopes:{scope}:Hosts | ["store.example.com"] | Hosts that serve the scope at **/mcp**. Add `https://{host}/mcp` to `Authorization:Resources`. |
+| Scopes:{scope}:AllowedOrigins | [] | Origins of web pages that may call this scope only. |
+| Scopes:{scope}:AllowSelfRegisteredClients | true<br>false | Defines whether agents that register themselves may connect to the scope.<br>If not set, the default of the scope applies: **true** for `admin`, **false** for other scopes unless their module turns it on. |
+
+**Example**
+
+```json title="appsettings.json"
+"MCP": {
+  "PublicOrigin": "https://admin.example.com",
+  "Scopes": {
+    "admin": {
+      "AllowSelfRegisteredClients": false
+    }
+  }
+}
+```
+
+In this example, only the agents registered by an administrator can connect to **/admin/mcp**.
+<!--mcp-end-->
+
+![Readmore](media/readmore.png){: width="25"} [MCP module](../Fundamentals/MCP/overview.md)
+
 ### MultiFactorAuthentication
 
 This node configures the second sign-in factor the [MFA module](/platform/user-guide/latest/mfa/overview) emails to a user after their password. Like **Sanity**, it sits at the configuration root rather than under `VirtoCommerce`.
@@ -2006,31 +2062,33 @@ This node configures the push notification settings for the Virto Commerce Push 
 
 ### PushNotifications
 
-This node configures the push notification service settings for scalability in the Virto Commerce Platform.
+This node configures the push notifications of the Virto Commerce Platform: how they are exchanged between Platform instances and how long their history is kept. It sits at the configuration root, not under `VirtoCommerce`.
+
+Starting with Platform 3.1114.0, the scaling mode follows the configured services. See [Scale push notifications](../Fundamentals/Scalability/scaling-configuration-on-azure-cloud.md#scale-push-notifications). This change is not included in Stable 16.
 
 | Node               | Default or sample value                                   | Description                                                                         |
 |--------------------|-----------------------------------------------------------|-------------------------------------------------------------------------------------|
-| ScalabilityMode    | "None"                                                    | Specifies the scalability mode for notifications. Possible values are `RedisBackplane`, `AzureSignalRService`, or `None`. |
-| HubUrl             | "https://localhost:5001/pushNotificationHub"              | The URL for connecting to the Platform's SignalR `/pushNotificationHub` as a client. This is used for syncing local notifications with other Platform instances.  |
+| ScalabilityMode    | "None"                                                    | Specifies the scalability mode for notifications. Possible values are `RedisBackplane`, `AzureSignalRService`, or `None`. Obsolete and ignored starting with Platform 3.1114.0. |
+| HubUrl             | "https://localhost:5001/pushNotificationHub"              | The URL for connecting to the Platform's SignalR `/pushNotificationHub` as a client. This is used for syncing local notifications with other Platform instances. Obsolete and ignored starting with Platform 3.1114.0. |
+| MaxNotificationsPerUser | 100 | The maximum number of notifications kept for one user. The least recently saved ones are removed first. `0` keeps all. Available starting with Platform 3.1114.0. |
+| RetentionPeriod | "7.00:00:00" | How long a notification is kept after it was last saved. `00:00:00` keeps notifications without a time limit. Available starting with Platform 3.1114.0. |
 | ForceWebSockets    | false                                                     | Forces the use of WebSockets for notification exchange. The host environment must support WebSockets.    |
-| AzureSignalRService.ConnectionString | "Endpoint=https://{app name}.service.signalr.net;AccessKey={access key};Version=1.0;" | The connection string for Azure SignalR Service, specifying the endpoint and access key. |
-| RedisBackplane.ChannelName          | "VirtoCommerceChannel"                   | The name of the channel for Redis backplane, used for scaling notifications across instances.    |
+| AzureSignalRService.ConnectionString | "Endpoint=https://{app name}.service.signalr.net;AccessKey={access key};Version=1.0;" | The connection string for Azure SignalR Service, specifying the endpoint and access key. Starting with Platform 3.1114.0, setting it turns Azure SignalR Service on. |
+| RedisBackplane.ChannelName          | "VirtoCommerceChannel"                   | The name of the channel for Redis backplane, used for scaling notifications across instances. Starting with Platform 3.1114.0, it is also the prefix of the notification history keys in Redis. Environments that share one Redis must use different names. |
 
 **Example**
 
 ```json title="appsettings.json"
 {
-  "VirtoCommerce": {
-    "PushNotifications": {
-      "ScalabilityMode": "None",
-      "HubUrl": "https://localhost:5001/pushNotificationHub",
-      "ForceWebSockets": false,
-      "AzureSignalRService": {
-        "ConnectionString": "Endpoint=https://{app name}.service.signalr.net;AccessKey={access key};Version=1.0;"
-      },
-      "RedisBackplane": {
-        "ChannelName": "VirtoCommerceChannel"
-      }
+  "PushNotifications": {
+    "MaxNotificationsPerUser": 100,
+    "RetentionPeriod": "7.00:00:00",
+    "ForceWebSockets": false,
+    "AzureSignalRService": {
+      "ConnectionString": ""
+    },
+    "RedisBackplane": {
+      "ChannelName": "VirtoCommerceChannel"
     }
   }
 }

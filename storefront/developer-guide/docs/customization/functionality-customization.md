@@ -57,11 +57,11 @@ The [menu.json](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app
 
 | Section                    | Purpose                                                                                                                        |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `header.desktop.main`      | Defines the main menu items for the desktop view. Each item can include an ID, route, title, icon, and priority for ordering.  |
-| `header.desktop.account`   | Defines the **My Account** dropdown for desktop, including links like Dashboard, Profile, Orders, Lists, and Saved Credit Cards. |
+| `header.desktop.main`      | Defines the main menu items for the desktop view. Each item can include an ID, route, title, icon, and priority for ordering. The `organizations`, `preferences`, and `account` items have no route: they are [header controls](#header-controls).  |
+| `header.desktop.purchasing`, `header.desktop.marketing`, `header.desktop.user` | Define the **Purchasing**, **Marketing**, and **User** sections of the account menu for desktop, including links like Dashboard, Orders, Lists, and Profile. |
 | `header.desktop.corporate` | Defines the corporate menu for desktop users, such as Company Info and Company Members.                                        |
-| `header.mobile.main`       | Defines the main menu items for mobile devices, including catalog, compare, bulk order, cart, and contact links.               |
-| `header.mobile.account`    | Defines the mobile **My Account** menu with nested items similar to desktop.                                                     |
+| `header.mobile.main`       | Defines the main menu items for mobile devices, including catalog, bulk order, cart, and contact links.               |
+| `header.mobile.purchasing`, `header.mobile.marketing`, `header.mobile.user` | Define the same sections for the mobile menu. |
 | `header.mobile.corporate`  | Defines the mobile corporate menu items.                                                                                       |
 | `footer`                   | Defines footer navigation items (empty in this example, but can be populated similarly).                                       |
 
@@ -78,13 +78,6 @@ The [menu.json](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app
           },
           ...
         },
-        {
-          "id": "compare",
-          "route": {
-            "name": "CompareProducts"
-          },
-        },
-        ...
         {
           "id": "lists",
           "route": {
@@ -113,6 +106,21 @@ The [menu.json](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app
 
 </div>
 
+
+### Header controls
+
+The following items of `header.desktop.main` open a menu instead of a page. You can change their order with `priority`, or remove them:
+
+| Item ID | Control | Frontend version |
+| --- | --- | --- |
+| `organizations` | Organization switcher. Appears only for users who belong to more than one organization. | 2.63.0 and higher |
+| `preferences` | Currency, appearance, and language. Appears only when there is something to choose. | 2.64.0 and higher |
+| `account` | Account menu, or the **Sign in** button for guests. | 2.64.0 and higher |
+
+!!! warning
+    If your project has its own **menu.json**, add these items when you upgrade. Without them, the desktop header has no organization switcher, no currency, appearance, and language selection, and no account menu or **Sign in** button.
+
+The **Compare** link is not in **menu.json**. Starting with version 2.63.0, the [Product Comparison module](/platform/user-guide/latest/product-comparison/overview) adds it.
 
 ## product-default.json
 
@@ -193,7 +201,7 @@ The [settings_data.json](https://github.com/VirtoCommerce/vc-frontend/blob/dev/c
 | Setting / Group                | Purpose                                                                                                        |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | **`current`**                  | Specifies the currently active settings profile (e.g., `"default"`).                                           |
-| **Product browsing and display** | <ul><li>`details_browser_target`: Defines how product detail links open (`_blank`, `_self`).</li><li>`product_compare_enabled` and `product_compare_limit`: Enables product comparison and sets the max number of items to compare.</li><li>`product_filters_sorting` and `product_filters_sorting_direction`: Controls if product filters can be sorted, and in which order.</li><li>`product_quantity_control`: Defines the UI for quantity selection (e.g., `"stepper"`).</li><li>`range_filter_type`: Configures filter type (e.g., `"slider"`).</li></ul> |
+| **Product browsing and display** | <ul><li>`details_browser_target`: Defines how product detail links open (`_blank`, `_self`).</li><li>`product_filters_sorting` and `product_filters_sorting_direction`: Controls if product filters can be sorted, and in which order.</li><li>`product_quantity_control`: Defines the UI for quantity selection (e.g., `"stepper"`).</li><li>`range_filter_type`: Configures filter type (e.g., `"slider"`).</li></ul> |
 | **Vendors and categories**       | <ul><li>`vendor_enabled`: Enables vendor info display.</li><li>`vendor_rating_enabled`: Shows vendor ratings.</li><li>`categories_limit`: Restricts number of categories shown.</li><li>`wishlists_limit`: Sets max number of wishlists a user can create.</li></ul>                                                                 |
 | **Search**                     | <ul><li>`search_max_chars`: Max characters allowed in search queries.</li><li>`search_static_content_suggestions_enabled`: Enables static content suggestions in search results.</li><li>`search_product_phrase_suggestions_enabled`: Toggles product phrase suggestions.</li></ul>                                                   |
 | **Checkout**                   | <ul><li>`checkout_multistep_enabled`: Toggles multistep checkout flow.</li><li>`checkout_comment_enabled`: Allows buyers to leave comments during checkout.</li><li>`checkout_purchase_order_enabled`: Enables purchase order number field.</li><li>`checkout_coupon_enabled`: Allows coupon code usage.</li><li>`checkout_gifts_enabled`: Enables gift options.</li></ul> |
@@ -207,29 +215,8 @@ The [settings_data.json](https://github.com/VirtoCommerce/vc-frontend/blob/dev/c
 
 
 
-**Example. Enabling products comparison**
-
-<div class="grid" markdown>
-
-```json
-...
-"settings": {
-    "details_browser_target": "_blank",
-
-    "files_enabled": true,
-
-    "push_messages_enabled": true,
-
-    "product_compare_enabled": true,
-    "product_compare_limit": 5,
-    "product_filters_sorting": false,
-...
-```
-
-![Related products](media/product-comparison.png){: style="display: block; margin: 0 auto;" }
-
-
-</div>
+!!! note
+    Frontend version 2.63.0 removed `product_compare_enabled` and `product_compare_limit`. Use the [store settings of the Product Comparison module](/platform/user-guide/latest/product-comparison/settings#store-settings) instead.
 
 <br>
 <br>

@@ -128,6 +128,6 @@ The module also declares `VirtoCommerce.OpenTelemetry` `3.1001.0` as an optional
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../Background-Jobs/overview">← Background Jobs</a>
+    <a href="../../MCP/building-toolsets">← Building MCP toolsets</a>
     <a href="../quickstart">Quickstart →</a>
 </div>
