@@ -52,6 +52,14 @@ The **Bulk order** pad opens. You will see the following placement options:
 
 Now you can [add products to cart](products-purchase-options.md) or [request a quote](submit-quotes.md).
 
+## Order from bill of materials
+
+You can use the **Bulk order** pad to order every component of a bill of materials at once:
+
+1. Upload the bill of materials in the **From file** tab, or paste its SKUs and quantities in the **Copy & paste** tab.
+1. Add all the components to the cart.
+1. Check out or request a quote from the cart.
+
 <br>
 <br>
 ********
