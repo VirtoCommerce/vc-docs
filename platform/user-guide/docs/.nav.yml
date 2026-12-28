@@ -62,12 +62,14 @@ nav:
                 - Overview: inventory/overview.md
                 - Managing Inventory: inventory/managing-inventory.md
                 - Managing Fulfillment Centers: inventory/managing-fulfillment-centers.md
+                - Which Location Fulfills Order: inventory/which-location-fulfills-order.md
                 - Settings: inventory/settings.md
           - <b>Orders</b>:
                 - Overview: order-management/overview.md
                 - Order Information: order-management/main-objects.md
                 - Order Processing Scenarios:
                       - Managing Documents: order-management/managing-documents.md
+                      - Shipping from Several Warehouses: order-management/shipping-from-several-warehouses.md
                       - Tracking Order Changes: order-management/tracking-order-changes.md
                       - Managing Returns: order-management/managing-returns.md
                       - Sending Order Information to AvaTax: order-management/sending-order-information-to-avatax.md
@@ -79,6 +81,7 @@ nav:
           - <b>Contacts</b>:
                 - Overview: contacts/overview.md
                 - Managing Companies and Contacts: contacts/managing-contacts.md
+                - Company Hierarchies: contacts/company-hierarchies.md
                 - Managing Organization-Scoped Roles: contacts/managing-organization-roles.md
                 - Managing Organization Membership Status: contacts/managing-organization-membership-status.md
                 - Filtering Options: contacts/filtering-options.md

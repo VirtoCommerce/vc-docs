@@ -29,6 +29,9 @@ With the Contracts module, you can:
 * [Manage contracts.](creating-and-terminating-contracts.md)
 * [Manage contract prices.](managing-contract-prices.md)
 * [Manage contract customers.](managing-contract-customers.md)
+* Attach files to a contract, such as a signed agreement.
+* Add your own fields to a contract with dynamic properties.
+* Read contracts and these fields through GraphQL.
 
 ## Understanding how contracts work
 

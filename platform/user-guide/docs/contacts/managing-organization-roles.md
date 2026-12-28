@@ -126,6 +126,6 @@ The xAPI applies the same whitelist. When an organization member invites a user 
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../managing-contacts">← Managing companies and contacts</a>
+    <a href="../company-hierarchies">← Company hierarchies</a>
     <a href="../filtering-options">Filtering options →</a>
 </div>

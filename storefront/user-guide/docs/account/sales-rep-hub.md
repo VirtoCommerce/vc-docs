@@ -111,6 +111,10 @@ The **Summary** tab shows the last login, the total number of visits, the last s
 !!! note
     The **Customer activity** widget needs the Google Ecommerce Analytics module connected to the store. Without it, the profile still shows the order and cart data above, but has no **Customer activity** widget, and **All activity** opens the customer's profile instead of their activity feed.
 
+### Order for several customers
+
+Each sales rep is assigned the customer companies they serve and sees them under **My customers**. To order for a customer, the rep [switches to that company](company-members.md#switch-between-your-companies). Each company has its own cart.
+
 ## Tasks
 
 Sales reps can manage their tasks directly from the Sales Rep dashboard and track daily activities and customer follow-ups in the **Tasks** section:
