@@ -111,5 +111,5 @@ Check the following before you upgrade a production installation to Platform 3.1
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../installation-deployment-options">← Installation and deployment options</a>
-    <a href="../Installation-Guide/windows">Installation on Windows →</a>
+    <a href="../choosing-admin-ui">Choosing the admin UI →</a>
 </div>

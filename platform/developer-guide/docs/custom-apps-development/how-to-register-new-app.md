@@ -72,3 +72,5 @@ To register a new app:
     ![image](media/rest-api.png)
 
 New app is ready to go.
+
+To serve the app as a back office that can open at the site root, declare it as an admin UI. See [Add your own admin UI](../Getting-Started/choosing-admin-ui.md#add-your-own-admin-ui).

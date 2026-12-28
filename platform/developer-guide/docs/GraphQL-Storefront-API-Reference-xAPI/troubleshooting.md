@@ -14,9 +14,11 @@ This section covers the errors you are most likely to hit when working with xAPI
 
 ## Inspecting requests in Application Insights
 
-By default, all GraphQL requests are sent via the HTTP `POST /graphql` endpoint, and all information about the request is included in the POST request body. As a result, the ability to see in [Application Insights](../Fundamentals/Logging/application-insights.md) which query or mutation was executed is lost.
+By default, all GraphQL requests are sent via the HTTP `POST /graphql` endpoint, and all information about the request is included in the POST request body. To show in [Application Insights](../Fundamentals/Logging/application-insights.md) which query or mutation was executed, the xAPI module records each request under its operation name, for example, `POST graphql/GetProduct`.
 
-By overriding the default GraphQL executor, you can send custom telemetry to Application Insights and see which mutation or query was executed and which errors, if any, were handled by GraphQL.
+Set `operationName` in every request. Requests without it are not sent to Application Insights. Errors that GraphQL handled are attached to the request as exceptions.
+
+Starting with version 3.1031.0, the xAPI module writes this data to the OpenTelemetry activity of the request, so other OpenTelemetry exporters receive it too. This version is required for the Application Insights module 3.1007.0 and higher.
 
 * The general list of requests can be seen in the **Performance** tab:
 
