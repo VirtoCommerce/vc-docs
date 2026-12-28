@@ -21,6 +21,10 @@ To create a new webhook:
 
 Your new webhook appears in the webhook list.
 
+With Webhooks module 3.1009.0 and higher, the following rules apply:
+
+* **URL**: Enter an absolute `http` or `https` address. The address must be public. To send notifications to an internal system, ask an administrator to [allow its host](settings.md#delivery-and-payload-options). Enter the final address, because redirects are not followed and count as a failed delivery.
+* **Additional fields**: Select the fields from the list. If you create webhooks through the API, use exact property names or dotted paths, for example `Address.City`. The names are case-sensitive, and each one can be used once. The `Id`, `ObjectType`, and `__Previous` fields are always sent, so you do not need to add them.
 
 !!! note
     You can create any reasonable number of webhooks you need to track all kinds of events.
@@ -35,6 +39,11 @@ To edit a webhook:
 1. Click **Save** in the toolbar to save the changes.
 
 The modifications have been applied.
+
+The saved password, Bearer token, or custom header value is shown as `********`. Leave it as is to keep the current value, or type a new value to replace it.
+
+!!! note
+    After you update the module to version 3.1009.0 or higher, check the webhooks that use JSONPath expressions as additional fields. Such webhooks are not sent until you replace the expressions with property names or dotted paths.
 
 ## Delete webhook
 

@@ -57,6 +57,24 @@ If you prefer no expiration, set `MaxPasswordAge` to `0`.
 ```
 
 
+## Set address for password reset links
+
+Starting with Platform 3.1116.0, you can set the public address used in the links of password reset emails:
+
+```json title="appsettings.json"
+"IdentityOptions": {
+  "Password": {
+    "ResetPasswordBaseUrl": "https://admin.example.com"
+  }
+}
+```
+
+Use an absolute `http` or `https` address. It can contain a path, for example `https://example.com/platform`, but not a query or a fragment. The Platform does not start if the address is not valid.
+
+If the value is empty, the Platform detects the address and writes a warning to the log. We recommend setting the address in every environment. If you cannot set it, configure [AllowedHosts](../../Configuration-Reference/appsettingsjson.md#allowedhosts).
+
+If the Platform runs behind a reverse proxy, also list the proxy in [ForwardedHeaders](../../Configuration-Reference/appsettingsjson.md#forwardedheaders).
+
 ## Enable or disable the unique email requirement
 
 By default, Virto Commerce requires every user account to use a unique email address. The check is controlled by `IdentityOptions:User:RequireUniqueEmail` in **appsettings.json**.
@@ -99,9 +117,23 @@ If users complain about being locked too often, reduce it.
 }
 ```
 
+Starting with Platform 3.1122.0, a successful password change resets the number of failed attempts.
+
+### Lockout and open sessions
+
+In Platform 3.1120.0 and higher, the effect of a lockout on open sessions depends on its cause:
+
+| Cause | Open sessions |
+| --- | --- |
+| An administrator locks the account. | All sessions of the user end. |
+| The daily job locks an inactive account. | All sessions of the user end. |
+| The user enters a wrong password too many times. | Open sessions continue. New sign-ins are refused until the lockout ends. |
+
+If your custom code locks users, see [Lock users from code](extensions/extending-usermanager-and-rolemanager.md#lock-users-from-code).
+
 ### Lockout with Basic authentication
 
-Starting with Platform 3.1104.0, lockout also applies to Basic authentication (the `Authorization: Basic` header, accepted on every API endpoint). Before this version, failed Basic attempts were not counted, so a password could be guessed without limit. Now Basic authentication works the same way as the `/connect/token` and `/api/platform/security/login` endpoints:
+Starting with Platform 3.1104.0, lockout also applies to Basic authentication (the `Authorization: Basic` header, accepted on every API endpoint). Basic authentication works the same way as the `/connect/token` and `/api/platform/security/login` endpoints:
 
 * Each wrong password counts toward `Lockout:MaxFailedAccessAttempts`. A locked user is refused.
 * An unknown user, a wrong password and a locked account all return the same "Invalid user name or password." message.
@@ -120,5 +152,5 @@ Starting with Platform 3.1104.0, lockout also applies to Basic authentication (t
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../security-in-depth">← Security-in-depth </a>
-    <a href="../configuration">Configuration →</a>
+    <a href="../secret-settings">Secret settings →</a>
 </div>

@@ -26,6 +26,6 @@ The diagram below illustrates which modules use SEO module:
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../security/overview">← Security module overview</a>
+    <a href="../../security-posture/settings">← Security Posture settings</a>
     <a href="../../catalog/managing-SEO">Managing SEO →</a>
 </div>

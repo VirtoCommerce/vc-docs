@@ -30,6 +30,20 @@ This subsection allows you to manage your team members:
 
 ![People](media/people.png)
 
+### Employee roles
+
+With Marketplace Vendor module 3.1003.0 and higher, each employee can have only the following vendor roles:
+
+| Role | Edit orders, change their status, and create shipments | Manage employees |
+| --- | --- | --- |
+| Vendor Owner | Yes | Yes |
+| Vendor Admin | Yes | Yes |
+| Vendor Agent | No | No |
+
+The **Vendor Owner** role is set when the vendor is created. It cannot be assigned to another employee or removed.
+
+If an employee can no longer perform an action after the update, ask the vendor owner or admin to check the role of the employee.
+
 ## Fulfillment centers
 
 This subsection is designed for managing the inventory aspects of your store:

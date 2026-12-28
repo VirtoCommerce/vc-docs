@@ -19,6 +19,7 @@ nav:
                 - Searching and Filtering Lists: admin-shell/searching-and-filtering.md
                 - Customizing Dashboard: admin-shell/dashboard-editor.md
                 - Running Background Jobs: admin-shell/background-jobs.md
+                - Viewing My Notifications: admin-shell/my-notifications.md
           - <b>Catalog</b>:
                 - Overview: catalog/overview.md
                 - Managing Catalogs:
@@ -353,6 +354,7 @@ nav:
           - Security:
                 - Overview: security/overview.md
                 - Managing User Accounts: security/managing-users.md
+                - Managing Sign-in Methods: security/sign-in-methods.md
                 - Roles and Permissions:
                       - Managing Roles and Permissions: security/roles-and-permissions.md
                       - Administrator: security/administrator.md
@@ -365,6 +367,13 @@ nav:
                 - Managing Active Sessions: security/active-sessions.md
                 - Sign-in Log: security/sign-in-log.md
                 - Settings: security/settings.md
+          - Security Posture:
+                - Overview: security-posture/overview.md
+                - Setting Up Security Posture: security-posture/set-up-security-posture.md
+                - Managing Findings and Approvals: security-posture/findings-and-approvals.md
+                - Security Guard: security-posture/security-guard.md
+                - Compliance and Rules: security-posture/compliance-and-rules.md
+                - Settings: security-posture/settings.md
           - SEO:
                 - Overview: seo/overview.md
                 - Managing SEO: catalog/managing-SEO.md
@@ -387,6 +396,7 @@ nav:
           - SQL Queries:
                 - Overview: sql-queries/overview.md
                 - Running Queries: sql-queries/running-queries.md
+                - Security and Upgrade: sql-queries/security-and-upgrade.md
           - Subscription:
                 - Overview: subscription/overview.md
                 - Enabling Subscriptions: subscription/enabling-subscriptions.md

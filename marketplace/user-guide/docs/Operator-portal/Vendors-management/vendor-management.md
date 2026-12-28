@@ -5,6 +5,8 @@ Operators can manage vendor information from:
 * [Operator portal.](vendor-management.md#manage-vendor-from-operator-portal)
 * [Vendor portal.](vendor-management.md#log-in-to-vendor-portal-on-vendor-behalf)
 
+If you have updated the Marketplace Vendor module, [check the vendor roles](vendor-management.md#check-vendor-roles-after-update).
+
 
 ## Manage vendor from Operator portal
 
@@ -31,6 +33,16 @@ To manage a vendor from the Operator portal:
 1. Click **Save** in the toolbar to save changes.
 
 Your modifications have been saved.
+
+## Check vendor roles after update
+
+Marketplace Vendor module 3.1003.0 changes the permissions of vendor users. After you update the module:
+
+1. Check the employees of each vendor. They can have only the **Vendor Owner**, **Vendor Admin**, and **Vendor Agent** [roles](../../Vendor-portal/my-store.md#employee-roles).
+1. If you customized the permissions of the vendor roles, check that they still include the required ones: **seller:order:edit** to edit orders and change their status, **seller:orders:shipments** to manage shipments, and **seller:users:manage** to manage employees.
+1. Check that the accounts of the integrations that use the vendor API have the permissions they need.
+
+When a vendor updates an order, only the quantity and price of the order items and the shipments are saved.
 
 ## Log in to Vendor portal on vendor behalf
 

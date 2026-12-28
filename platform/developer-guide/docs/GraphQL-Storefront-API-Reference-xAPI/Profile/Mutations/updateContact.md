@@ -8,6 +8,8 @@ Starting with Profile Experience API 3.1027.0:
 * To update another contact, a caller who is not an administrator needs the `xapi:my_organization:edit` permission, and the contact must be a member of the caller's current organization, taken from the `organization_id` claim of the access token. Otherwise, the mutation returns `Forbidden`.
 * The mutation does not change the contact's `organizations` or `groups`. Organization membership is managed through invitations, registration and the back office.
 
+The number of addresses in one request is limited to 100 by default. See [Input validation](../overview.md#input-validation).
+
 ## Arguments
 
 The `InputUpdateContactType!` represents the fields that can be updated for a contact.

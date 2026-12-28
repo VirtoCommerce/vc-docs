@@ -20,8 +20,9 @@ With the Webhooks module:
 * You can access previous values of selected fields.
 * The retry policy is configurable, with intervals that increase exponentially.
 * Error messages are available for viewing in case a webhook notification fails.
+* It sends notifications to public addresses and to the [internal hosts you allow](settings.md#delivery-and-payload-options).
 
-The diagram below illustrates the functionality of the Return module:
+The diagram below illustrates the functionality of the Webhooks module:
 
 ![Key entities](media/key-entities.png){: style="display: block; margin: 0 auto;" }
 

@@ -7,6 +7,8 @@ This mutation registers:
 
 When a company is created, the customer becomes its member and owner. In this case, the customer is assigned the role of **Organization maintainer**, whose name or Id must be specified in [appsettings.json](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson).
 
+The number of addresses in one request is limited to 100 by default. See [Input validation](../overview.md#input-validation).
+
 ## Arguments
 
 The `InputRequestRegistrationType!` represents the input object for requesting registration. It defines the fields required to initiate a registration process.

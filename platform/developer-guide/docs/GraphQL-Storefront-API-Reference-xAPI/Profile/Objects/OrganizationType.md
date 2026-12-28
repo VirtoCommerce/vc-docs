@@ -27,6 +27,17 @@ This type contains various fields providing information about the organization.
 | `contacts(...)` [ ==ContactConnection== ](ContactConnection.md)                                      	| A connection to a list of contacts associated with the organization. Supports filtering by role and status so only members holding an allowed role or status are returned.	|
 | `contactRoles(...)` [ ==[RoleType]== ](RoleType.md)                                                   | The distinct set of roles held by at least one member of the organization. Includes membership, organization, and global roles. Populates the role filter facet on the company members list.	|
 
+## Contacts without active membership
+
+The `contacts` list also contains people who were invited to the organization, rejected or removed. Starting with Profile Experience API 3.1033.0, only the following fields are filled for them:
+
+* `id` and `memberType`.
+* `status` and `statusInOrganization`.
+* `isLockedInOrganization` and `rolesInOrganization`.
+* `emails`.
+
+Other fields, including names, phones and addresses, are empty until the contact accepts the invitation. In a custom frontend, show the email or a placeholder instead of the name. Locked members are returned with all fields.
+
 <br>
 <br>
 ********

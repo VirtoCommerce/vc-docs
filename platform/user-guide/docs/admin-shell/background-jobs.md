@@ -10,6 +10,8 @@ The page is available with:
 * Platform 3.1114.0 and higher.
 * Admin Shell 3.1103.0 and higher. Update Admin Shell before the Background Jobs module. With an older Admin Shell installed, the Platform does not load the Background Jobs module.
 
+Background Jobs module 3.1057.0 and higher requires Admin Shell 3.1110.0 or higher.
+
 ## Permissions
 
 The page and its actions are controlled by the following permissions:
@@ -81,6 +83,7 @@ The history works as follows:
 * A user keeps the 100 most recently updated notifications. Each one is kept for 7 days after its last update. An administrator of the Platform can change both limits in [PushNotifications settings](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#pushnotifications).
 * When you close the bell, its entries are marked as read. They stay in the history. **Mark all as read** affects only your own notifications.
 * The **Alerts and Notifications** widget on the dashboard lists unread notifications only.
+* With Admin Shell 3.1109.0 and higher, the [My notifications](my-notifications.md) page lists the whole history.
 
 ## Cancel job
 
@@ -102,5 +105,5 @@ To make a job of your own module available on this page and report its progress,
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../dashboard-editor">← Customizing the dashboard</a>
-    <a href="../../catalog/overview">Catalog module overview →</a>
+    <a href="../my-notifications">Viewing my notifications →</a>
 </div>

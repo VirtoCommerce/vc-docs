@@ -207,7 +207,7 @@ The [settings_data.json](https://github.com/VirtoCommerce/vc-frontend/blob/dev/c
 | **Checkout**                   | <ul><li>`checkout_multistep_enabled`: Toggles multistep checkout flow.</li><li>`checkout_comment_enabled`: Allows buyers to leave comments during checkout.</li><li>`checkout_purchase_order_enabled`: Enables purchase order number field.</li><li>`checkout_coupon_enabled`: Allows coupon code usage.</li><li>`checkout_gifts_enabled`: Enables gift options.</li></ul> |
 | **Payments and security**        | <ul><li>`isCVVinSkyflowRequired`: Defines whether CVV is mandatory when storing cards in Skyflow.</li></ul> |
 | **Navigation and layout**        | <ul><li>`default_return_url`: Defines redirect URL after certain actions (e.g., login).</li><li>`catalog_pagination_mode`: Controls pagination style (`infinite_scroll`, etc.).</li><li>`desktop_menu_mode`: Defines menu layout (`horizontal`/`vertical`).</li></ul>|
-| **Branding and media**           | <ul><li>`logo_image`, `logo_inverted_image`, `favicon_image`: Customize Frontend branding.</li><li>`homepage_background_image`: Sets the homepage banner image.</li></ul>   |
+| **Branding and media**           | <ul><li>`logo_image`, `logo_inverted_image`, `favicon_image`: Customize Frontend branding. In version 2.65.0 and higher, `logo_inverted_image` appears on dark backgrounds, and `logo_image` on light ones.</li><li>`design`: Selects the [design of the Frontend](designs.md).</li><li>`homepage_background_image`: Sets the homepage banner image.</li></ul>   |
 | **Images and media handling**    | <ul><li>`image_thumbnails_enabled`: Enables thumbnail generation.</li><li>`image_thumbnails_original_fallback_enabled`: Falls back to original if thumbnail missing.</li><li>`image_thumbnails_suffixes`: Defines suffixes for different image sizes (`sm`, `md`, `lg`).</li><li>`image_carousel_in_product_card_enabled`: Enables image carousel inside product cards.</li></ul> |
 | **Messaging and files**          | <ul><li>`files_enabled`: Allows file uploads.</li><li>`push_messages_enabled`: Enables push notifications for Frontend.</li></ul> |
 | **Pricing and availability**     | <ul><li>`zero_price_product_enabled`: Determines if products with price `0` can be displayed/purchased.</li></ul> |
@@ -223,6 +223,6 @@ The [settings_data.json](https://github.com/VirtoCommerce/vc-frontend/blob/dev/c
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../visual-theme-customization">← Visual theme customization</a>
+    <a href="../designs">← Frontend designs</a>
     <a href="../accelerators-overview">Development accelerators →</a>
 </div>

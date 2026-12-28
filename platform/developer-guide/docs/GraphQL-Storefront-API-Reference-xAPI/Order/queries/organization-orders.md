@@ -6,7 +6,7 @@ This query is used to view all orders from your organization. The user can view 
 
 | Argument                      | Description                                                     |
 |-------------------------------|-----------------------------------------------------------------|
-| `filter`  ==String==          | Refines the search results for organization orders.             |
+| `filter`  ==String==          | Refines the search results for organization orders. Accepts filters and a search keyword. In the xOrder module, version 3.1022.0 or higher, the keyword is also searched in product names and SKUs. Orders placed before you installed this version are found by product only after you [rebuild the index](/platform/user-guide/latest/catalog/managing-search-index) of the **CustomerOrder** document type. To get the matching products, request [`matchedLineItemIds`](../objects/customer-order-type.md). |
 | `sort`  ==String==            | Specifies the order of the results based on certain criteria.   |
 | `cultureName`  ==String==     | A language to retrieve data in.                                 |
 | `organizationId`  ==String!== | The Id of the organization for which the orders are retrieved.  |

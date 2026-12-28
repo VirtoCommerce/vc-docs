@@ -37,6 +37,34 @@ Starting with Notifications module 3.1022.0, the rendered content of each messag
 !!! note
     The content cannot be stored unencrypted, and no setting returns the previous behavior. If you run several Platform instances, they must share the Data Protection key ring in Redis. Otherwise, a message rendered on one instance cannot be delivered by another and fails with "Content unavailable".
 
+## Email attachments
+
+Attachments are added to emails by the code of your solution. Notifications module 3.1027.0 and higher requires Platform 3.1113.0 or higher and controls where the attachments are read from:
+
+* Files in the asset storage of the Platform are read from the storage.
+* Other `http` and `https` files are downloaded from public hosts or from the internal hosts you allow. The download does not use a system proxy.
+* Local files are read only from the folders you allow.
+
+If your solution attaches local files or files from internal hosts, add them to the configuration before you update the module:
+
+```json title="appsettings.json"
+"Notifications": {
+  "Attachments": {
+    "MaxSize": 20971520,
+    "AllowedLocalPaths": [ "App_Data/Attachments" ],
+    "AllowedInternalHosts": [ "files.internal" ]
+  }
+}
+```
+
+| Option | Default value | Description |
+| --- | --- | --- |
+| MaxSize | 20971520 | The maximum size of one attachment, in bytes (20 MB). Set it to 0 to turn the limit off. |
+| AllowedLocalPaths | Empty | Folders that local files can be attached from. A relative path starts from the current folder of the Platform. Network folders are not supported. |
+| AllowedInternalHosts | Empty | Names or IP addresses of the internal hosts that files can be downloaded from. |
+
+An email with an attachment that is too large or not allowed is not sent. The [notification log](notification-log.md) shows it as failed. The same rules apply when you resend an email.
+
 <br>
 <br>
 ********

@@ -6,7 +6,7 @@ This query is used to retrieve a list of customer orders based on various criter
 
 | Argument                  | Description                                             |
 |---------------------------|---------------------------------------------------------|
-| `filter` ==String==       | Filters query results.                                  |
+| `filter` ==String==       | Filters query results. Accepts filters and a search keyword. In the xOrder module, version 3.1022.0 or higher, the keyword is also searched in product names and SKUs. Orders placed before you installed this version are found by product only after you [rebuild the index](/platform/user-guide/latest/catalog/managing-search-index) of the **CustomerOrder** document type. To get the matching products, request [`matchedLineItemIds`](../objects/customer-order-type.md). |
 | `sort` ==String==         | The sorting order for the retrieved orders.             |
 | `facet` ==String==        | Facets to apply to the query results, allowing for categorization or grouping based on specific attributes. |
 | `cultureName` ==String==  | A language to retrieve data in.                         |

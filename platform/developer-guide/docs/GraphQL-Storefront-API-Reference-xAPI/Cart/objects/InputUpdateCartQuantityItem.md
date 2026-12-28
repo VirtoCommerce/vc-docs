@@ -15,5 +15,5 @@ This type represents an item in the shopping cart for which the quantity needs t
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../ConfigurableProductOptionKeyInput">← ConfigurableProductOptionKeyInput</a>
-    <a href="../../mutations/add-item">AddItem mutation →</a>
+    <a href="../ProductsPricesSumType">ProductsPricesSumType →</a>
 </div>

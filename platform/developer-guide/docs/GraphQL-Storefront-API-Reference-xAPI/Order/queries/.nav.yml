@@ -7,3 +7,5 @@ nav:
   - shipmentStatuses: shipmentStatuses.md
   - paymentStatuses: paymentStatuses.md
   - orderLineItemStatuses: orderLineItemStatuses.md
+  - purchasedProducts: purchasedProducts.md
+  - organizationPurchasedProducts: organizationPurchasedProducts.md

@@ -68,5 +68,5 @@ This query allows you to retrieve information about the available order line ite
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../paymentStatuses">← PaymentStatuses query</a>
-    <a href="../../objects/customer-order-type">CustomerOrderType →</a>
+    <a href="../purchasedProducts">PurchasedProducts query →</a>
 </div>

@@ -63,6 +63,9 @@ Your changes have been applied.
 
 </div>
 
+!!! note
+    In Frontend 2.65.0 and higher, the header and the footer show the secondary logo on dark backgrounds and the main logo on light ones. Upload both logos in the same place, for the store or for the organization. A secondary logo without a main logo is not used.
+
 ## Customize main menu and footer
 
 The **Main menu link list** and **Footer link list** fields in the **White Labeling** blade assign a link list, created in the Content module, as the store's or the organization's own main menu and footer.
