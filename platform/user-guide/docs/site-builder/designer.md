@@ -118,6 +118,23 @@ To work with templates:
 
 To return to the page, select it under **Pages** in the switcher.
 
+### Delete template
+
+Starting with Site Builder 3.1004.0, you can delete the templates you added, but not the **Default** ones. To delete a template:
+
+1. Open the switcher and click the bin icon next to the template.
+1. Confirm the deletion.
+
+1. Click **Publish theme** to remove the template from the Frontend.
+
+Until you publish the theme, the Frontend keeps using the template. In the switcher, it is crossed out and marked **Deleted**. Click **Bring back** next to it to restore its published version. Changes to the template that were not published are lost.
+
+![Deleted template in switcher](media/template-deleted-bring-back.png){: style="display: block; margin: 0 auto;" }
+
+!!! note
+    * A template used by a template rule or a page is not deleted. The designer lists the rules and pages. Change them and try again. The exception is a template that the Frontend also has built in: it is deleted, and those rules and pages get the built-in one.
+    * A template that was never published is deleted permanently at once.
+
 ## Version history
 
 Version history keeps earlier versions of pages, templates, and the theme in a private GitHub repository of the site. It is available when the platform is connected to GitHub. If the toolbar shows **Enable history** instead of **Version history**, history is off for the site.

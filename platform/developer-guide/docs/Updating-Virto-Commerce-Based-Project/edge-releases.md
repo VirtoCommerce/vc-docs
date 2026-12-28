@@ -50,6 +50,9 @@ To update to the latest edge release:
     vc-build update -edge
     ```
 
+!!! warning
+    `vc-build update` does not add new modules, except for required dependencies. When you update to Platform 3.1092.0 or higher, add the **VirtoCommerce.AdminAngularJs** module. Otherwise, the back office is not available. See [Upgrade to Platform 3.1092.0 or higher](../Getting-Started/choosing-admin-ui.md#upgrade-to-platform-310920-or-higher).
+
 The edge release has been updated.
 
 <br>

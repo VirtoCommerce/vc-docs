@@ -85,7 +85,7 @@ The fulfillment center has been permanently removed.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../managing-inventory">← Managing inventory</a>
-    <a href="../settings">Inventory module settings →</a>
+    <a href="../which-location-fulfills-order">Which location fulfills order →</a>
 </div>
 
 

@@ -6,8 +6,13 @@ Install the MFA module the same way as [other modules](/platform/user-guide/late
 
 Before configuring the module, make sure you have:
 
-* [Virto Commerce Platform, version 3.1090.0 or higher.](https://github.com/VirtoCommerce/vc-platform/releases/tag/3.1090.0)
-* A confirmed email and enabled lockout for every user the module applies to. A user without a confirmed email or with lockout disabled cannot complete a sign-in that requires the code.
+* [Virto Commerce Platform, version 3.1097.0 or higher.](https://github.com/VirtoCommerce/vc-platform/releases/tag/3.1097.0)
+* [MFA module, version 3.1006.0 or higher.](https://github.com/VirtoCommerce/vc-module-mfa/releases/tag/3.1006.0)
+* An email for every user the module applies to. The email does not have to be confirmed: the code is sent to it anyway, and entering the code confirms it.
+* Lockout enabled for every user the module applies to. See [Users with lockout disabled](#users-with-lockout-disabled).
+
+!!! note
+    MFA module versions before 3.1006.0 send the code only to a confirmed email.
 
 ## Enable MFA globally
 
@@ -64,7 +69,7 @@ In an **AdminManaged** or **CustomerChoice** store, an administrator sets the mo
     The blade also lists every store, whether the sign-in needs the code there, and why.
 
     !!! note
-        A user's own mode has no effect while their organization's mode requires the code: the organization's requirement comes first, and the [Frontend](/storefront/user-guide/latest/account/company-info#multi-factor-authentication) hides the user's own switch. A user or organization mode only applies in a store set to AdminManaged or CustomerChoice; a store in any other mode, or a sign-in without a store, ignores it and follows its own mode or the global setting instead.
+        A user's own mode has no effect while their organization's mode requires the code: the organization's requirement comes first, and the [Frontend](/storefront/user-guide/latest/account/company-info) hides the user's own switch. A user or organization mode only applies in a store set to AdminManaged or CustomerChoice; a store in any other mode, or a sign-in without a store, ignores it and follows its own mode or the global setting instead.
 
 1. Click **Save** in the toolbar.
 
@@ -73,6 +78,14 @@ In an **AdminManaged** or **CustomerChoice** store, an administrator sets the mo
 For example, after selecting **Required**, the [Frontend](/storefront/user-guide/latest/account/security#multi-factor-authentication) shows two-factor authentication as enabled for the user:
 
 ![MFA enabled on the Frontend](media/mfa-enabled-frontend.png){: style="display: block; margin: 0 auto;" }
+
+### Users with lockout disabled
+
+A user with lockout disabled cannot complete a sign-in that requires the code. The user's **Multi-factor authentication** blade shows a warning, but you can still save any mode.
+
+New accounts have lockout enabled by default, and it cannot be changed in the Backoffice. If the blade shows the warning, ask your development team to enable lockout for the account before you require the code.
+
+On the Frontend, a user with lockout disabled cannot turn the code on or off for themselves or for their organization.
 
 ## Turn on MFA for new users by default
 
@@ -120,6 +133,9 @@ The user's mode matters only where the store reads it. Stores in the **Use globa
 ## Recover locked-out administrator
 
 If an administrator can no longer sign in because of MFA, ask your development team to set `MultiFactorAuthentication:DisableEnforcement` to `true` in the Platform configuration and restart the Platform. Once the account or the settings are fixed, ask them to remove the switch.
+
+!!! note
+    The switch does not help a user whose own `TwoFactorEnabled` flag is on: the Platform always requires the code from them. If such a user has a wrong email, another administrator must correct it.
 
 ![Readmore](media/readmore.png){: width="25"} [MFA settings reference](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#multifactorauthentication)
 

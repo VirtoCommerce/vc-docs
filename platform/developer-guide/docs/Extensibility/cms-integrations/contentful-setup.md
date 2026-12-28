@@ -192,5 +192,5 @@ To check whether webhooks are being delivered correctly, open **Contentful web a
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../sanity-setup">← Sanity setup</a>
-    <a href="../../../Operations/maintenance-tasks-for-sql">Operations. Maintenance tasks for SQL →</a>
+    <a href="../SiteBuilder/custom-section-types">Custom section types →</a>
 </div>

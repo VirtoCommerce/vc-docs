@@ -1,13 +1,29 @@
 # Replace AutoMapper with Explicit Mappers
 
-AutoMapper is being removed from the xAPI (GraphQL Experience API) layer following the security advisory [GHSA-rvv3-g6hj-g44x](https://github.com/advisories/GHSA-rvv3-g6hj-g44x), and replaced with explicit, hand-written mappers. The benefits are twofold: better performance, and a cleaner, more explicit data-transformation layer. If you need an AutoMapper replacement in your own modules, apply the same process described here.
+AutoMapper was removed from the xAPI (GraphQL Experience API) layer following the security advisory [GHSA-rvv3-g6hj-g44x](https://github.com/advisories/GHSA-rvv3-g6hj-g44x), and replaced with explicit, hand-written mappers. The benefits are twofold: better performance, and a cleaner, more explicit data-transformation layer. If you need an AutoMapper replacement in your own modules, apply the same process described here.
 
 ## Scope
 
 This applies to the GraphQL Experience API layer: **x-api**, **x-catalog**, **customer-review**, **x-order**, **xprofile**, and **x-cart**. It does not apply to `ToModel()` and `FromModel()` in the Data-Entity layer, which stay as they are.
 
-!!! note
-    Removing the AutoMapper package reference from a module is the step that closes the advisory. Module-level changes are prerequisites, but the exposure remains while `Xapi.Core` still ships AutoMapper transitively.
+## Before you upgrade to x-api 3.1032.0
+
+AutoMapper left the xAPI packages in two steps:
+
+| x-api version | What changed |
+|---|---|
+| 3.1028.0 | `VirtoCommerce.Xapi.Core` no longer references AutoMapper. The x-api module package still contained `AutoMapper.dll`, so modules built against older versions kept loading. |
+| 3.1032.0 | The x-api module package no longer contains `AutoMapper.dll`. |
+
+A custom module built against `VirtoCommerce.Xapi.Core` 3.1027.0 or earlier gets AutoMapper through that package and expects to find the assembly in the x-api module. Next to x-api 3.1032.0 or later, such a module fails to load. The platform does not block this combination during installation.
+
+Before you upgrade x-api:
+
+1. In each custom module that references `VirtoCommerce.Xapi.Core` or `VirtoCommerce.Xapi.Data`, update these packages to 3.1032.0 or later.
+1. Do one of the following:
+    * Replace the AutoMapper code as described below, and remove `AutoMapper.dll` from the **module.ignore** file.
+    * To keep AutoMapper for now, reference the package directly in the module, and make sure that `AutoMapper.dll` is not listed in **module.ignore**. The security advisory then still applies to your module.
+1. Release the module, then upgrade it together with x-api.
 
 ## Process
 
@@ -32,7 +48,7 @@ Follow these rules when writing the new mappers:
 1. Create destination objects with `AbstractTypeFactory<TDest>.TryCreateInstance()`, not `new TDest()`.
 1. Do not add a generic `IMapper<TSource, TDest>`. There are no real consumers for it.
 
-The following example is from the customer-review module, the first module migrated. See [PR 82](https://github.com/VirtoCommerce/vc-module-customer-review/pull/82) for the full reference implementation:
+The following example is from the customer-review module, the first module migrated:
 
 ```csharp title="CustomerReviewMapper.cs"
 public interface ICustomerReviewMapper
@@ -68,7 +84,7 @@ When you migrate a module:
 
 1. Check sibling modules for direct `.Map<TDest>(...)` calls against the same types before you delete a profile. The host-wide `IMapper` is shared across modules.
 1. Insert the new DI dependency in the same position `IMapper` used to occupy. Check the git history, and do not append it at the end.
-1. State two things explicitly in the pull request description: that this is a breaking change, since public constructors change, and the security-ticket status, which only closes once all dependent modules are updated.
+1. Tell the users of the module that this is a breaking change, since public constructors change.
 
 The module now resolves its mapper through the new facade instead of the shared `IMapper`.
 
@@ -83,18 +99,6 @@ Cover each mapper with the following tests:
 1. A parity check against the old AutoMapper profile: temporarily keep AutoMapper in the test project only, move the old profile there, run the same input through both the old and the new mapper, and compare the results, instead of hand-picking expected values.
 
 Green tests confirm the new mapper reproduces the old behavior.
-
-## Finish the removal in x-api
-
-For the **x-api** module specifically:
-
-1. Migrate its own mappings to explicit mappers.
-1. Run an `Obsolete` cycle on its public `IMapper` constructors.
-1. Remove the `AddAutoMapper` call from `AddSchema`.
-1. Remove the AutoMapper package reference.
-
-Only the last step removes [GHSA-rvv3-g6hj-g44x](https://github.com/advisories/GHSA-rvv3-g6hj-g44x) from the dependency graph, so complete the module-level pull requests first.
-
 
 <br>
 <br>

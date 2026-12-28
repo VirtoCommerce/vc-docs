@@ -19,7 +19,7 @@ The Cart module offers:
 * **Named lists**: Creation of wishlists for later use in placing orders.
 * **Grouping multiple carts**: Combine details from multiple carts into a final order.
 * **Anonymous carts**: Option to submit orders without creating an account.
-* **Stock reservation**: Products added to the cart are reserved in stock for checkout.
+* **Stock check**: Available stock is checked in the cart and again before the order is created.
 * **Multiple payment methods**: Flexibility to choose from various payment methods.
 * **Cart creation from order history**: Convenient reordering from previous purchase history.
 * **Soft delete**: Marking shopping carts as deleted without permanent removal.

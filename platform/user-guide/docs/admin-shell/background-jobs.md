@@ -66,6 +66,22 @@ You can close the blade at any time. The job keeps running, and its entry in the
 !!! note
     After a page reload, the bell loads the 10 most recent notifications, unread first. If you have 10 or more unread notifications, a running job may be missing from the bell until it reports its next update.
 
+## Notification history
+
+Each user has a private notification history in the bell. It requires Platform 3.1114.0 or higher and the **Background Jobs** module version 3.1056.0 or higher. This feature is not included in Stable 16.
+
+Notifications of a job go only to the user who started it. Other users, including administrators, do not see them.
+
+![Notification bell with finished job](media/notification-bell-history.png){: style="display: block; margin: 0 auto;" }
+
+The history works as follows:
+
+* A job has one entry. It is updated while the job runs and keeps the final outcome, including the error of a failed job.
+* The history survives a page reload. When the Platform uses Redis, the history also survives a restart and is the same on every Platform instance.
+* A user keeps the 100 most recently updated notifications. Each one is kept for 7 days after its last update. An administrator of the Platform can change both limits in [PushNotifications settings](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#pushnotifications).
+* When you close the bell, its entries are marked as read. They stay in the history. **Mark all as read** affects only your own notifications.
+* The **Alerts and Notifications** widget on the dashboard lists unread notifications only.
+
 ## Cancel job
 
 To stop a running or queued job, click **Cancel** in the toolbar of the progress blade. The status changes to **Canceled**, and the blade keeps the counts the job reached:
@@ -85,6 +101,6 @@ To make a job of your own module available on this page and report its progress,
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../installing-admin-shell">← Installing and using Admin Shell</a>
+    <a href="../dashboard-editor">← Customizing the dashboard</a>
     <a href="../../catalog/overview">Catalog module overview →</a>
 </div>

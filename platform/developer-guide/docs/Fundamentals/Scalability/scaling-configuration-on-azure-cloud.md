@@ -41,7 +41,21 @@ Use the Redis backplane for memory cache in **appsettings.json** for setting up 
 
 The push notification that is used in the manager is built on the [SignalR](https://docs.microsoft.com/en-us/aspnet/core/signalr/introduction?view=aspnetcore-6.0) library.
 
-In order to be able to see all push notifications on the manager, even those sent by different Platform instances, you can use the two scaling modes to configure your Platform to use **Redis Server Backplane** or **Azure SignalR** services. 
+To deliver push notifications sent by different Platform instances, configure the Platform to use the **Redis Server Backplane** or **Azure SignalR** service.
+
+Starting with Platform 3.1114.0, the scaling mode follows the configured services:
+
+| Configured | Live notifications between instances | Notification history |
+| --- | --- | --- |
+| `ConnectionStrings:RedisConnectionString` | Redis backplane | In Redis, shared by all instances and kept across restarts. |
+| `PushNotifications:AzureSignalRService:ConnectionString` and `ConnectionStrings:RedisConnectionString` | Azure SignalR Service | In Redis, shared by all instances and kept across restarts. |
+| `PushNotifications:AzureSignalRService:ConnectionString` only | Azure SignalR Service | In the memory of each instance. |
+| Neither | None, for a single instance only | In memory. |
+
+The `ScalabilityMode` and `HubUrl` settings are obsolete and ignored. Instances no longer connect to their own hub with an API key, so you can remove both settings from the configuration.
+
+!!! note
+    This change is not included in Stable 16. On Stable 16 and earlier Platform versions, see [Earlier Platform versions](#earlier-platform-versions).
 
 ![Readmore](media/readmore.png){: width="25"} [Set up a Redis backplane for ASP.NET Core SignalR scale-out](https://docs.microsoft.com/en-us/aspnet/core/signalr/redis-backplane?view=aspnetcore-3.1)
 
@@ -51,7 +65,52 @@ When SignalR is running on a server farm (multiple servers), **sticky sessions**
     **ARR Affinity** setting must be enabled for all Azure apps services where users work with Platform Manager UI.
 
 
-The following example shows how to configure scaling for push notifications using **Redis backplane** mode. 
+The following example shows how to configure scaling for push notifications using **Redis backplane** mode:
+
+```json title="appsettings.json"
+...
+"ConnectionStrings": {
+        ...
+        "RedisConnectionString": "vc.redis.cache.windows.net:6380,password={password}=,ssl=True,abortConnect=False"
+        ...
+    },
+...
+"PushNotifications": {
+        "RedisBackplane": {
+            "ChannelName": "VirtoCommerceChannel"
+        }
+    }
+...
+```
+
+!!! warning
+    Environments that share one Redis must use different `ChannelName` values. With the same name, they share live notifications and the history of users with the same user name.
+
+### Notification history
+
+Each user receives only their own notifications, live and in the history. This applies to administrators too. The history of a user holds up to 100 notifications, each for 7 days after it was last saved. A job that keeps reporting its progress stays in the history. To change the limits, use the `MaxNotificationsPerUser` and `RetentionPeriod` settings. See [PushNotifications](../../Configuration-Reference/appsettingsjson.md#pushnotifications).
+
+If Redis is unreachable, the failed write is logged, and the job that reports its progress keeps running.
+
+### Notifications for group of users
+
+A notification belongs to its creator, the user name passed to its constructor. If a module creates notifications for a group, for example, for all operators of a seller, it uses the group ID as the creator. To deliver them, the module registers an `IPushNotificationAudienceProvider`. For each user who connects, the provider returns the group IDs whose notifications this user receives:
+
+```csharp
+public interface IPushNotificationAudienceProvider
+{
+    Task<IEnumerable<string>> GetCreatorsAsync(ClaimsPrincipal user);
+}
+```
+
+Only the live `SendSystemEvents` messages reach the group. The notification history stays with the creator. A change of a user's groups applies after the user reconnects.
+
+!!! warning
+    Before Platform 3.1114.0, `SendSystemEvents` messages went to every connected user. A module that relied on this for group notifications must register a provider. Otherwise, nobody receives them.
+
+### Earlier Platform versions
+
+On Platform versions earlier than 3.1114.0, including Stable 16, set the scaling mode and the hub address explicitly. The notification history is kept in the memory of each instance.
 
 ```json title="appsettings.json"
 ...
@@ -154,8 +213,7 @@ To configure the Authoring App:
             }
             ...
     "PushNotifications": {
-            "ScalabilityMode": "RedisBackplane",     
-            "HubUrl": "https://{your-authoring-app}.azurewebsites.net/pushNotificationHub?api_key={your-vc-api-key}",      
+            //Platform versions earlier than 3.1114.0 also need "ScalabilityMode" and "HubUrl"
             "RedisBackplane": {
                 "ChannelName": "VirtoCommerceChannel"
             }
@@ -196,8 +254,10 @@ To configure the Commerce Service App:
             }
             ...
         "PushNotifications": {
-            //These instances aren't produced any push notifications and don't use for work directly through the Platform manager web interface. Therefore, we don't need to use scaling mode for push notifications 
-            "ScalabilityMode": "None"
+            //Use the same channel name as in the Authoring App. Platform versions earlier than 3.1114.0 use "ScalabilityMode": "None" here instead
+            "RedisBackplane": {
+                "ChannelName": "VirtoCommerceChannel"
+            }
         }
             ...
 

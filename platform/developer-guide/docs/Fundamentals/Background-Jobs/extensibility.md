@@ -90,7 +90,7 @@ The default implementation does nothing, so existing reporters and engines keep 
 
 * The engine can call `Complete` more than once for the same job, for example when it runs the job again. Your implementation must tolerate a repeated call.
 * A reporter that wraps another reporter, and is the one the engine completes, must override `Complete` and forward the call. Otherwise the outcome is lost.
-* To send the outcome to the admin UI, send its name as a string, not a number. The enum shape on the live SignalR channel depends on the `PushNotifications:ScalabilityMode` setting.
+* To send the outcome to the admin UI, send its name as a string, not a number. On Platform versions earlier than 3.1114.0, the enum shape on the live SignalR channel depends on the `PushNotifications:ScalabilityMode` setting.
 
 The Background Jobs module 3.1056.0 uses `Complete` to close the progress notification of every job with its outcome, on every engine.
 

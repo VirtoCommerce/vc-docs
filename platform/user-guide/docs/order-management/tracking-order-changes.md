@@ -14,7 +14,7 @@ To view the order changes history, including payment, shipment, and other modifi
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../managing-documents">← Managing documents</a>
+    <a href="../shipping-from-several-warehouses">← Shipping from several warehouses</a>
     <a href="../managing-returns">Managing returns →</a>
 </div>
 

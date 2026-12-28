@@ -23,7 +23,14 @@ With the Inventory module, you can:
 * [Track inventory and stock](managing-inventory.md).
 * [Manage fulfillment centers](managing-fulfillment-centers.md).
 * [Manage product availability](../catalog/setting-product-availability.md).
+* [Take stock for one order from several locations](which-location-fulfills-order.md).
 * [Customize your inventory module](settings.md).
+
+## Branch stock on Frontend
+
+You can keep stock per branch. Buyers filter the catalog by availability at the branches they select. On the product page, they can check each pickup location: available today or after a transfer.
+
+![Readmore](media/readmore.png){: width="25"} [Branch filter on the Frontend](/storefront/user-guide/latest/navigation/homepage-layout#catalog-items-details)
 
 
 

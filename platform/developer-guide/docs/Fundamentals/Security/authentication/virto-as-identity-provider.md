@@ -13,6 +13,8 @@ You can register Virto Commerce as an identity provider as follows:
 
 Your new app appears in the OAuth applications list.
 
+![Readmore](media/readmore.png){: width="25"} [OAuth application fields](https://docs.virtocommerce.org/platform/user-guide/security/oauth-applications/#fields)
+
 ## First-time login with Virto
 
 To log in using the Virto authentication provider for the first time:
@@ -21,11 +23,14 @@ To log in using the Virto authentication provider for the first time:
 
     ![Virto login](media/click-virto.png){: style="display: block; margin: 0 auto;" }
 
-1. Consent to providing access to the following information:
+1. The consent page shows which application asks for access, for which account, and what it will be able to do. For example:
 
-    * **OpenID**: A unique identifier associated with your identity, used to confirm who you are.
-    * **Profile**: Basic personal information such as your name and username, used to personalize your experience.
-    * **Email**: Your email address, often used for communication and account recovery.
+    * **Know who you are**: Your user ID, name, and username.
+    * **See your email address**: Your email address.
+
+1. Click **Allow**. If you click **Cancel**, nothing is shared with the application.
+
+    ![Readmore](media/readmore.png){: width="25"} [Consent page](oauth-sign-in-and-consent.md#consent-page)
 
 1. You will see an **Access denied** notification:
 
@@ -40,5 +45,5 @@ This message means that you are logged in, but you will not be able to perform u
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../oidc">← OpenID Connect </a>
-    <a href="../../authorization/overview">Authorization overview →</a>
+    <a href="../oauth-sign-in-and-consent">OAuth sign-in and consent →</a>
 </div>

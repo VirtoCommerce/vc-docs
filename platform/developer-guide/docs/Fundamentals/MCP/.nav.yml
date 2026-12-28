@@ -1,0 +1,5 @@
+title: MCP
+nav:
+  - Overview: overview.md
+  - Configuration: configuration.md
+  - Building Toolsets: building-toolsets.md

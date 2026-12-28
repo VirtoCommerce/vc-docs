@@ -112,7 +112,7 @@ The invoice PDF opens in a new window.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../main-objects">← Order information</a>
-    <a href="../tracking-order-changes">Tracking order changes →</a>
+    <a href="../shipping-from-several-warehouses">Shipping from several warehouses →</a>
 </div>
 
 
