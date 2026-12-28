@@ -5,6 +5,8 @@ With the new configurable product feature, you can offer products that adapt to 
 1. [Enable the configuration feature for the product.](#enable-configuration-feature)  
 1. [Define sections and options.](#add-sections-and-options)  
 
+You can also [show a section only when it applies](#show-sections-conditionally) and [sell kits and bundles](#sell-kits-and-bundles).
+
 ## Enable configuration feature
 
 To enable the configuration feature for any product:
@@ -146,6 +148,24 @@ On the Frontend, you can identify configurable products by the **Customize** but
 The added sections appear under the product description:
 
 ![Sections on frontend](media/configurable-products-on-frontend.png){: style="display: block; margin: 0 auto;" }
+
+## Show sections conditionally
+
+A section can depend on another section. It stays hidden until that section has a value, so buyers see only the choices that apply.
+
+To make a section conditional, select the section it depends on in the **Active when section has value** field. By default, a section is always active.
+
+If a conditional section is also required, buyers must fill it in only when it is shown.
+
+## Sell kits and bundles
+
+A kit is a configurable product whose sections list component products with quantities:
+
+* Each section can be required or optional.
+* Each section can have a default option.
+* Buyers swap components within a section.
+
+The kit price is the kit's own price plus the price of each selected component multiplied by its quantity. The component's tier price for that quantity applies.
 
 
 <br>
