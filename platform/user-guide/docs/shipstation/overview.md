@@ -11,7 +11,7 @@ The **ShipStation** module enables synchronizing customer orders with [ShipStati
 With the ShipStation module, you can:
 
 * Export orders specified by store.
-* Update order and shipping statuses when ShipStation takes an action.
+* Update order and shipping statuses when ShipStation takes an action, and save the tracking number to the shipment.
 
 The diagram below illustrates the functionality of the ShipStation module:
 

@@ -4,6 +4,7 @@ nav:
   - AI Assistance: ai-quick-start.md
   - System Requirements: system-requirements.md
   - Installation and Deployment Options: installation-deployment-options.md
+  - Production and Development Modes: production-and-development-modes.md
   - Installation-Guide
   - Post Installation Steps:
       - Setting Up Self Signed SSL Certificate: Post-Installation-Steps/01-setting-up-self-signed-ssl-cert.md

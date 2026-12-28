@@ -62,8 +62,14 @@ The private key, certificate, and PFX container are now ready for signing and va
 
 ## OAuth2 authorization using client credential flow
 
-To authorize client applications (for example, Frontend Application), use the **Client credential flow** mechanism of OAuth2 protocol:
+To authorize client applications (for example, the Frontend), use the **Client credential flow** mechanism of OAuth2 protocol.
 
+!!! note
+    Starting with Platform 3.1106.0, only an administrator can create or change an OAuth application with the client credentials grant, because its tokens are issued with the Administrator role. Other users get `403` when they save such an application. Creating any new application also needs the `platform:security:oauth_applications:create` permission.
+
+To create the application:
+
+1. Sign in to the back office as an administrator.
 1. In the main menu, click **Security**. 
 1. In the next blade, select **OAuth applications**.
 1. In the next blade, click **Add** in the toolbar.
@@ -77,6 +83,7 @@ To authorize client applications (for example, Frontend Application), use the **
     !!! note
         You can change **Client Id** and **Client secret** only during the creation of a new application (you will not be able to change them later). You can also specify a **Display Name** for more information.
 
+1. In **Grant types**, select **Client credentials**. Starting with Platform 3.1100.0, an application saved without grant types does not get the client credentials grant.
 1. Click **OK** to save the changes. 
 
 New OAuth2 client has been created. Now the client application is able to authorize requests to the API using the previously created **Client Id** and **Client secret**.

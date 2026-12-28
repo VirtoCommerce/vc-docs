@@ -2,6 +2,12 @@
 
 This mutation updates a contact.
 
+Starting with Profile Experience API 3.1027.0:
+
+* A caller can update their own contact without extra permissions.
+* To update another contact, a caller who is not an administrator needs the `xapi:my_organization:edit` permission, and the contact must be a member of the caller's current organization, taken from the `organization_id` claim of the access token. Otherwise, the mutation returns `Forbidden`.
+* The mutation does not change the contact's `organizations` or `groups`. Organization membership is managed through invitations, registration and the back office.
+
 ## Arguments
 
 The `InputUpdateContactType!` represents the fields that can be updated for a contact.
@@ -14,7 +20,7 @@ The `InputUpdateContactType!` represents the fields that can be updated for a co
 | `addresses` [ ==InputMemberAddressType== ](../Objects/InputMemberAddressType.md)| An array of `InputMemberAddressType` objects representing the addresses associated with the contact.  |
 | `phones` [ ==String== ]                                                         | An array of phone numbers associated with the contact.                        |
 | `emails` [ ==String== ]                                                         | An array of email addresses associated with the contact.                      |
-| `groups` [ ==String== ]                                                         | An array of group names that the contact belongs to.                          |
+| `groups` [ ==String== ]                                                         | An array of group names that the contact belongs to. Ignored starting with Profile Experience API 3.1027.0. |
 | `dynamicProperties` [ ==InputDynamicPropertyValueType== ](../Objects/InputDynamicPropertyValueType.md)| The dynamic properties associated with the contact.     |
 | `fullName`  ==String==                                                          | The full name of the contact.                                                 |
 | `firstName`  ==String==                                                         | The first name of the contact.                                                |
@@ -25,7 +31,7 @@ The `InputUpdateContactType!` represents the fields that can be updated for a co
 | `timeZone`  ==String==                                                          | The time zone of the contact.                                                 |
 | `defaultLanguage`  ==String==                                                   | The default language for the contact.                                         |
 | `about`  ==String==                                                             | Additional information or description about the contact.                      |
-| `organizations` [ ==String== ]                                                  | An array of organization names that the contact is associated with.           |
+| `organizations` [ ==String== ]                                                  | An array of organization names that the contact is associated with. Ignored starting with Profile Experience API 3.1027.0. |
 
 
 ## Possible returns

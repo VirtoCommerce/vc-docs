@@ -119,6 +119,8 @@ On the Frontend, the selected roles appear in the roles list:
 
 ![Frontend](media/frontend-membership-roles.png)
 
+The xAPI applies the same whitelist. When an organization member invites a user or changes a member's roles on the Frontend, the `inviteUser` and `changeOrganizationContactRole` mutations reject any role outside the whitelist with the `RoleNotAllowed` error.
+
 <br>
 <br>
 ********

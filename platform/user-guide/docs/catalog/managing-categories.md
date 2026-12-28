@@ -155,6 +155,6 @@ The products in the category have been reindexed.
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../export-catalog">← Exporting catalogs</a>
+    <a href="../translate-products-in-excel">← Translating products in Excel</a>
     <a href="../managing-brands-page">Managing Brands page →</a>
 </div>

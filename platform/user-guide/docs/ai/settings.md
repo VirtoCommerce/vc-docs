@@ -37,5 +37,5 @@ The settings have been saved.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../using-virto-oz">← Using Virto OZ</a>
-    <a href="../../ai-doc-processing/overview">AI Smart Capture module overview →</a>
+    <a href="../../mcp/overview">MCP module overview →</a>
 </div>

@@ -21,5 +21,5 @@ With the Virto Commerce export feature, users can efficiently extract and save c
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../import-products-to-catalog">← Importing products, prices, and stock to catalog via CSV</a>
-    <a href="../managing-categories">Managing categories →</a>
+    <a href="../translate-products-in-excel">Translating products in Excel →</a>
 </div>

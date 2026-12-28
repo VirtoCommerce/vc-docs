@@ -41,6 +41,7 @@ This type represents the data structure that holds information about a line item
 | `weightUnit`  ==String==           | The unit of weight measurement used for the line item.                                                |
 | `width`  ==Decimal==               | The width of the product.                                                                             |
 | `fulfillmentCenterId`  ==String==  | The identifier of the fulfillment center associated with the line item.                               |
+| `purchaseOrderLineNumber`  ==String== | The number of the matching line in the buyer's purchase order. Available with the XCart module 3.1048.0 and higher. |
 
 <br>
 <br>

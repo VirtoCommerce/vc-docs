@@ -12,7 +12,7 @@ Each way is delivered as its own module, and each is configured differently:
 * [MFA](mfa/overview.md): require a one-time code as a second factor after a correct password.
 
 !!! note
-    Google SSO, Azure AD, and Passkeys replace the password at sign-in. They share one on/off switch per store: the **Authentication** widget. OTP also replaces the password, but is turned on separately in the store's own settings. MFA doesn't replace the password: it adds a code after it, and is also configured in its own settings.
+    Google SSO, Azure AD, Passkeys, and OTP replace the password at sign-in. You turn each of them on or off per store in the **Authentication** widget. OTP is listed there starting with OTP module 3.1003.0. MFA doesn't replace the password: it adds a code after it, and is also configured in its own settings.
 
 <br>
 <br>

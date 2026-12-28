@@ -26,6 +26,7 @@ These **required** settings represent connection strings for VC Platform and mod
 | ConnectionStrings.VirtoCommerce.Password | virto                                       | The password associated with the specified **UserID** for authenticating the connection to the SQL Server database. |
 | ConnectionStrings.VirtoCommerce.ConnectTimeout | 30                                    | Specifies the number of seconds to wait before timing out when trying to establish a connection to the SQL Server. A value of 30 seconds is commonly used. |
 | ConnectionStrings.VirtoCommerce.TrustServerCertificate | true                          | When set to **true**, this option allows the connection to proceed without validating the SQL Server's SSL certificate. This is often used in development environments where a trusted certificate might not be available. |
+| ConnectionStrings:VirtoCommerce.Auth    |                                              | Optional. The connection string of a separate security (authorization) database that holds the Identity and OpenIddict tables, such as **AspNetUsers**. The key name is **VirtoCommerce.Auth**, next to **VirtoCommerce** in the **ConnectionStrings** section.<br>If not set, the **VirtoCommerce** connection string is used. See [Security database connection string](#security-database-connection-string).<br>Available from Platform 3.1099.0. |
 
 
 **Example**
@@ -38,6 +39,30 @@ These **required** settings represent connection strings for VC Platform and mod
 The example above authenticates with a **UserID** and **Password**. On Azure SQL, the connection string can instead point to a managed identity, with no password stored anywhere.
 
 ![Readmore](media/readmore.png){: width="20"} [Configure Microsoft Entra-only authentication for Azure SQL](../Fundamentals/Persistence/DB-Agnostic/azure-sql-entra-only-authentication.md)
+
+#### Security database connection string
+
+Starting with Platform 3.1099.0, the security database can have its own connection string, **VirtoCommerce.Auth**. The Platform reads it as a standard connection string, so you can set it in the **ConnectionStrings** section of **appsettings.json**, with the `ConnectionStrings__VirtoCommerce.Auth` environment variable, or with the prefixed connection string settings of Azure App Service (`SQLAZURECONNSTR_`, `CUSTOMCONNSTR_`).
+
+The Platform resolves the security database connection string in this order:
+
+1. `ConnectionStrings:VirtoCommerce.Auth`.
+1. `Auth:ConnectionString`. This key still works but is obsolete.
+1. `ConnectionStrings:VirtoCommerce`.
+
+A value that is present but empty falls through to the next source.
+
+**Example**
+
+```json title="appsettings.json"
+"ConnectionStrings": {
+    "VirtoCommerce": "Data Source=(local);Initial Catalog=VirtoCommerce3.net8;Persist Security Info=True;User ID=virto;Password=virto;Connect Timeout=30;TrustServerCertificate=True;",
+    "VirtoCommerce.Auth": "Data Source=(local);Initial Catalog=VirtoCommerceAuth;Persist Security Info=True;User ID=virto;Password=virto;Connect Timeout=30;TrustServerCertificate=True;"
+}
+```
+
+!!! note
+    In module code, open the security database with the `GetAuthConnectionString()` extension method of `IConfiguration` (namespace `VirtoCommerce.Platform.Security.Extensions`) instead of reading `Auth:ConnectionString`. The method uses the same resolution order as the Platform. The `Auth:ConnectionString` key is marked obsolete with the `VC0016` diagnostic.
 
 ###  VirtoCommerce
 
@@ -240,7 +265,9 @@ This node configures query complexity validation for GraphQL in the Virto Commer
 | ObjectFieldImpact | 1 | The complexity score assigned to each object field. |
 | ListImpactMultiplier | 20 | The multiplier applied to the complexity score of list fields, representing the average number of items returned. |
 
-**Example**
+**Recommended values for production**
+
+The values below were measured against the GraphQL operations of the Virto Commerce Frontend (vc-frontend) and checked with the storefront: catalog, search, product, cart and checkout, account, company and lists pages work without rejected requests.
 
 ```json title="appsettings.json"
 {
@@ -248,16 +275,20 @@ This node configures query complexity validation for GraphQL in the Virto Commer
     "GraphQLComplexityValidation": {
       "Enable": true,
       "IgnoreIntrospection": true,
-      "MaxDepth": 2,
-      "MaxComplexity": 1000,
-      "ScalarFieldImpact": 1,
-      "ObjectFieldImpact": 1,
-      "ListImpactMultiplier": 20
+      "MaxDepth": 15,
+      "MaxComplexity": 1000000,
+      "ListImpactMultiplier": 5
     }
   }
 }
 ```
 
+* **MaxDepth 15.** The deepest storefront operation has depth 8.
+* **ListImpactMultiplier 5.** A list field with a `first` argument is counted by that argument. A list field without it (for example, the line items of a cart) is counted as 5 items. With the default of 20, ordinary storefront operations reach about 150,000, because nested lists multiply at each level.
+* **MaxComplexity 1,000,000.** With the multiplier of 5, storefront operations stay under 26,000 at a page size of 100. The exception is the wish lists query, which requests all lists of a user (`first: 9999`) and reaches about 560,000.
+* **IgnoreIntrospection true.** Tools that read the schema keep working. Turn the GraphQL Playground off in production (see [GraphQLPlayground](#graphqlplayground)).
+
+A rejected request gets the `COMPLEXITY` error code with the computed value, for example *Query is too complex to execute. Complexity is 1200000; maximum allowed on this endpoint is 1000000.* Before you enable the limits, run the queries of your custom storefront, integrations and back-office apps against a test installation with these settings. If a query you need is rejected, reduce its page size or nesting, or raise the limit.
 
 #### GraphQLPlayground
 
@@ -725,6 +756,7 @@ This setting determines Platform authentication parameters.
 | PublicCertPath         | "./certificates/virtocommerce.crt"   | The file path to the public certificate used for token validation.       |
 | PrivateKeyPath         | "./certificates/virtocommerce.pfx"   | The file path to the private key used for token signing.                 |
 | PrivateKeyPassword     | "virto"                              | The password for accessing the private key (if protected by a password). |
+| ConnectionString       |                                      | Obsolete. The connection string of a separate security database. Starting with Platform 3.1099.0, use [ConnectionStrings:VirtoCommerce.Auth](#security-database-connection-string) instead, which takes precedence when both are set. |
 
 
 **Example**
@@ -754,7 +786,7 @@ This node enables authentication with username and password.
 
 | Node      | Default or sample value   | Description  |
 | ----------| ------------------------  | ------------ |
-| Enabled   | true<br> false            | Always enabled by default. Setting to **false** will disable logging in with username and password. |
+| Enabled   | true<br> false            | Always enabled by default. Setting to **false** will disable logging in with username and password.<br>Starting with Platform 3.1104.0, with **false** only administrators can authenticate API requests with Basic authentication, as on the token endpoint. |
 | Priority  | 0                         | Configures the priority of the password login popup on the _Login_ page. The lowest value means the highest priority.|
 | DetailedErrors | false<br> true | Reports a lockout as its own error at the token endpoint instead of a generic one. The MFA and OTP modules read this setting too, for the same reason. |
 
@@ -976,18 +1008,26 @@ This configuration node defines authorization settings for the system.
 
 | Node                      | Default or sample value   | Description                                                                                               |
 | ------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------- |
-| ReturnPasswordHash        | true<br> false        | A boolean setting that determines whether to return the password hash during user authentication.<br>If set to **true**, the password hash is returned; if set to **false**, it's not returned. |
+| ReturnPasswordHash        | true<br> false        | Obsolete and ignored starting with Platform 3.1111.0 (Stable 16: 3.1076.27). The API never returns the password hash or security stamp of a user.<br>In earlier versions, if set to **true**, the password hash is returned; if set to **false**, it's not returned. |
 | RefreshTokenLifeTime     | "30.00:00:00"            | The time span specifying the lifetime of a refresh token.<br>A refresh token is used to obtain a new access token without re-entering the user's credentials. <br>The default is 30 days. |
 | AccessTokenLifeTime      | "00:30:00"               | The time span specifying the lifetime of an access token.<br>An access token is used to access protected resources.<br>The default is 30 minutes. |
 | LimitedCookiePermissions | "platform:asset:read;platform:export;..." | A semicolon-separated list of permissions that define the limited cookie permissions for the user. These permissions determine what actions the user can perform when using cookies for authentication. |
 | AllowApiAccessForCustomers| true<br>false         | A boolean setting that controls whether API access is allowed for customers.<br>If set to **false**, customers are not allowed to access the API; if set to **true**, they are granted API access. |
 | EnablePersistentStorageTokenValidation | true<br>false | A boolean setting that enables validation of access tokens against the persistent token store on every request.<br>If set to **true**, tokens revoked in the database (for example, after a password change, password reset, lockout, or explicit session termination) stop working immediately on all browsers and devices. If set to **false**, revoked tokens remain valid until their natural expiration. |
 | SecurityStampValidationInterval | "00:05:00" | The time span between revalidations of a signed-in application cookie against the user's security stamp.<br>A shorter interval rejects a stale or replayed cookie sooner. If set to **00:00:00**, the cookie is validated on every request. The default is 5 minutes. |
-| CookieExpireTimeSpan | "01:00:00" | The time span specifying the lifetime of the application authentication cookie.<br>The default is 60 minutes. |
+| CookieExpireTimeSpan | "01:00:00" | The time span specifying the lifetime of the application authentication cookie.<br>The default is 60 minutes. Starting with Platform 3.1108.0, the default is 15 minutes in Production mode and 12 hours in Development mode. See [Production and Development modes](../Getting-Started/production-and-development-modes.md). |
 | CookieSlidingExpiration | true<br>false | A boolean setting that renews the cookie lifetime on user activity, up to the bounded maximum.<br>If set to **true**, the lifetime is extended while the user stays active; if set to **false**, the cookie expires at a fixed time. |
 | Resources | ["https://your-app.example.com/some/endpoint"] | An array of URIs declared as OAuth-protected resources, so an OAuth client can be scoped to one of them. Append to this array rather than replacing it when more than one module declares a resource, for example the UCP module's MCP endpoint. |
 | OAuthLoginPath | "/oauth/authorize" | The local path of the front-end page that signs the user in during an OAuth authorization request, for example the storefront's sign-in page. The Platform redirects to this path on the host the request arrived on. Used on every host that **OAuthLoginPaths** does not list.<br>If not set (the default), the built-in Platform login page is used. |
 | OAuthLoginPaths | [ { "Host": "admin.example.com" } ] | A list of hosts with their own sign-in page, for a Platform that serves several front-ends, such as a storefront on its own host and the back office on the Platform host.<br>Each item has a **Host** and an optional **Path**. A host without a **Path** uses the built-in Platform login page. Hosts are matched ignoring case and the port.<br>Available from Platform 3.1096.0. |
+| ClientRegistration:ClientIdMetadataDocuments:Enabled | true<br>false | Lets an OAuth client, such as an AI agent, register itself with a client ID metadata document. The client ID is the HTTPS URL of the document.<br>The default is **true**. Available from Platform 3.1100.0, as are the other **ClientRegistration** settings. |
+| ClientRegistration:ClientIdMetadataDocuments:AllowedHosts | ["claude.ai", "*.example.com"] | Hosts whose metadata documents are accepted. If empty (the default), any public host is accepted. |
+| ClientRegistration:ClientIdMetadataDocuments:MaxCacheLifetime | "01:00:00" | The longest time a valid document is cached. |
+| ClientRegistration:ClientIdMetadataDocuments:MinCacheLifetime | "00:05:00" | The shortest time a valid document is cached. |
+| ClientRegistration:ClientIdMetadataDocuments:Timeout | "00:00:05" | The time limit for fetching a document. |
+| ClientRegistration:ClientIdMetadataDocuments:MaxDocumentSize | 5120 | The largest accepted size of a document, in bytes. |
+| ClientRegistration:ClientIdMetadataDocuments:AllowLoopbackInDevelopment | true<br>false | Lets the Platform fetch documents from localhost. Works only in the Development environment. The default is **false**. |
+| ClientRegistration:DynamicRegistration:Enabled | true<br>false | Turns on dynamic client registration (RFC 7591) at **/connect/register**. Anyone can register a client this way.<br>The default is **false**. |
 
 **Example**
 
@@ -1004,7 +1044,16 @@ This configuration node defines authorization settings for the system.
   "CookieSlidingExpiration": true,
   "Resources": ["https://your-app.example.com/some/endpoint"],
   "OAuthLoginPath": "/oauth/authorize",
-  "OAuthLoginPaths": [ { "Host": "admin.example.com" } ]
+  "OAuthLoginPaths": [ { "Host": "admin.example.com" } ],
+  "ClientRegistration": {
+    "ClientIdMetadataDocuments": {
+      "Enabled": true,
+      "AllowedHosts": [ "claude.ai" ]
+    },
+    "DynamicRegistration": {
+      "Enabled": false
+    }
+  }
 }
 ```
 
@@ -1016,6 +1065,8 @@ To set the list with environment variables, use one index per host:
 Authorization__OAuthLoginPaths__0__Host=admin.example.com
 Authorization__OAuthLoginPaths__0__Path=/signin
 ```
+
+![Readmore](media/readmore.png){: width="25"} [OAuth sign-in and consent](../Fundamentals/Security/authentication/oauth-sign-in-and-consent.md)
 
 ### BackgroundJobs
 
@@ -1467,12 +1518,16 @@ This configuration node configures the ASP.NET Core Identity system.
 | Password:RequireDigit                     | false               | Indicates whether a digit is required in user passwords.                                                               |
 | Password:RequireNonAlphanumeric           | false               | Indicates whether a non-alphanumeric character is required in user passwords.                                          |
 | Password:RepeatedResetPasswordTimeLimit   | "0:01:0"            | The time span within which a user cannot repeatedly reset their password.                                              |
+| Password:PasswordHistory                  | 0                   | The number of previous passwords a user cannot reuse. Set to 0 to turn the check off. Starting with Platform 3.1108.0, the default is 4 in Production mode. |
 | User                                      |                     | Configuration settings related to user accounts.                                                                |
 | User:MaxPasswordAge                       | 90                  | Defines the maximum number of days a user can use the same password before being required to change it.<br> Set to 0 to disable the password expiration policy.       |
 | User:RequireUniqueEmail                   | true                | Indicates whether each user must have a unique email address.                                                          |
 | User:RemindPasswordExpiryInDay            | 7                   | The number of days before the password expiration date when the system will start reminding users to change their password. |
 | Lockout                                   |                     | Configuration settings related to account lockout.                                                          |
 | Lockout:DefaultLockoutTimeSpan            | "0:15:0"            | The default duration for which an account is locked out after the specified number of unsuccessful login attempts.  |
+| Lockout:MaxFailedAccessAttempts           | 5                   | The number of failed sign-in attempts after which an account is locked out. Failures at the token endpoint, at `api/platform/security/login`, and, starting with Platform 3.1104.0, with Basic authentication count toward this limit. See [Lockout after failed sign-in attempts](../Fundamentals/Security/passwords-management.md#managing-lockout-rules-after-failed-login-attempts). |
+| Lockout:AutoAccountsLockoutJobEnabled     | false               | Turns on a daily job that locks accounts with no interactive sign-in for **Lockout:LockoutMaximumDaysFromLastLogin** days. Starting with Platform 3.1108.0, the default is **true** in Production mode. |
+| Lockout:LockoutMaximumDaysFromLastLogin   | 365                 | The number of days without an interactive sign-in after which the daily job locks an account. Starting with Platform 3.1108.0, the default is 90 in Production mode. |
 
 
 **Example**
@@ -1491,7 +1546,8 @@ This configuration node configures the ASP.NET Core Identity system.
       "RemindPasswordExpiryInDay": 7
     },
     "Lockout": {
-      "DefaultLockoutTimeSpan": "0:15:0"
+      "DefaultLockoutTimeSpan": "0:15:0",
+      "MaxFailedAccessAttempts": 5
     }
 ```
 <!--security-end-->
@@ -1535,6 +1591,43 @@ This node configures the appearance and behavior of the login page.
   },
 ```
 
+
+### MCP
+
+This node configures the MCP endpoints that AI agents connect to.
+
+<!--mcp-start-->
+The settings are read from the `MCP` section:
+
+| Node | Default or sample value | Description |
+| ---- | ----------------------- | ----------- |
+| PublicOrigin | "https://admin.example.com" | The public origin of the Platform. It is used in the OAuth metadata and compared with the audience of access tokens.<br>Required outside the Development environment, unless the scope has its own origin. |
+| MaxRequestBodySize | 1048576 | The largest size of an MCP request, in bytes. A larger request gets `413`. If set to **0**, the size is not limited. |
+| ValidateAgentTokensOnAllEndpoints | true<br>false | Checks the token of an agent in the token store on every endpoint of the Platform. When an agent is disconnected, it loses access to the REST API and GraphQL at once, not only to MCP.<br>The default is **true**. |
+| AllowedOrigins | [] | Origins of web pages that may call every scope, for example, a web-based MCP client. |
+| Scopes:{scope}:Enabled | true<br>false | If set to **false**, the scope has no endpoint.<br>The default is **true**. |
+| Scopes:{scope}:PublicOrigin | "https://store.example.com" | The public origin of one scope. |
+| Scopes:{scope}:Hosts | ["store.example.com"] | Hosts that serve the scope at **/mcp**. Add `https://{host}/mcp` to `Authorization:Resources`. |
+| Scopes:{scope}:AllowedOrigins | [] | Origins of web pages that may call this scope only. |
+| Scopes:{scope}:AllowSelfRegisteredClients | true<br>false | Defines whether agents that register themselves may connect to the scope.<br>If not set, the default of the scope applies: **true** for `admin`, **false** for other scopes unless their module turns it on. |
+
+**Example**
+
+```json title="appsettings.json"
+"MCP": {
+  "PublicOrigin": "https://admin.example.com",
+  "Scopes": {
+    "admin": {
+      "AllowSelfRegisteredClients": false
+    }
+  }
+}
+```
+
+In this example, only the agents registered by an administrator can connect to **/admin/mcp**.
+<!--mcp-end-->
+
+![Readmore](media/readmore.png){: width="25"} [MCP module](../Fundamentals/MCP/overview.md)
 
 ### MultiFactorAuthentication
 
@@ -1999,31 +2092,33 @@ This node configures the push notification settings for the Virto Commerce Push 
 
 ### PushNotifications
 
-This node configures the push notification service settings for scalability in the Virto Commerce Platform.
+This node configures the push notifications of the Virto Commerce Platform: how they are exchanged between Platform instances and how long their history is kept. It sits at the configuration root, not under `VirtoCommerce`.
+
+Starting with Platform 3.1114.0, the scaling mode follows the configured services. See [Scale push notifications](../Fundamentals/Scalability/scaling-configuration-on-azure-cloud.md#scale-push-notifications). This change is not included in Stable 16.
 
 | Node               | Default or sample value                                   | Description                                                                         |
 |--------------------|-----------------------------------------------------------|-------------------------------------------------------------------------------------|
-| ScalabilityMode    | "None"                                                    | Specifies the scalability mode for notifications. Possible values are `RedisBackplane`, `AzureSignalRService`, or `None`. |
-| HubUrl             | "https://localhost:5001/pushNotificationHub"              | The URL for connecting to the Platform's SignalR `/pushNotificationHub` as a client. This is used for syncing local notifications with other Platform instances.  |
+| ScalabilityMode    | "None"                                                    | Specifies the scalability mode for notifications. Possible values are `RedisBackplane`, `AzureSignalRService`, or `None`. Obsolete and ignored starting with Platform 3.1114.0. |
+| HubUrl             | "https://localhost:5001/pushNotificationHub"              | The URL for connecting to the Platform's SignalR `/pushNotificationHub` as a client. This is used for syncing local notifications with other Platform instances. Obsolete and ignored starting with Platform 3.1114.0. |
+| MaxNotificationsPerUser | 100 | The maximum number of notifications kept for one user. The least recently saved ones are removed first. `0` keeps all. Available starting with Platform 3.1114.0. |
+| RetentionPeriod | "7.00:00:00" | How long a notification is kept after it was last saved. `00:00:00` keeps notifications without a time limit. Available starting with Platform 3.1114.0. |
 | ForceWebSockets    | false                                                     | Forces the use of WebSockets for notification exchange. The host environment must support WebSockets.    |
-| AzureSignalRService.ConnectionString | "Endpoint=https://{app name}.service.signalr.net;AccessKey={access key};Version=1.0;" | The connection string for Azure SignalR Service, specifying the endpoint and access key. |
-| RedisBackplane.ChannelName          | "VirtoCommerceChannel"                   | The name of the channel for Redis backplane, used for scaling notifications across instances.    |
+| AzureSignalRService.ConnectionString | "Endpoint=https://{app name}.service.signalr.net;AccessKey={access key};Version=1.0;" | The connection string for Azure SignalR Service, specifying the endpoint and access key. Starting with Platform 3.1114.0, setting it turns Azure SignalR Service on. |
+| RedisBackplane.ChannelName          | "VirtoCommerceChannel"                   | The name of the channel for Redis backplane, used for scaling notifications across instances. Starting with Platform 3.1114.0, it is also the prefix of the notification history keys in Redis. Environments that share one Redis must use different names. |
 
 **Example**
 
 ```json title="appsettings.json"
 {
-  "VirtoCommerce": {
-    "PushNotifications": {
-      "ScalabilityMode": "None",
-      "HubUrl": "https://localhost:5001/pushNotificationHub",
-      "ForceWebSockets": false,
-      "AzureSignalRService": {
-        "ConnectionString": "Endpoint=https://{app name}.service.signalr.net;AccessKey={access key};Version=1.0;"
-      },
-      "RedisBackplane": {
-        "ChannelName": "VirtoCommerceChannel"
-      }
+  "PushNotifications": {
+    "MaxNotificationsPerUser": 100,
+    "RetentionPeriod": "7.00:00:00",
+    "ForceWebSockets": false,
+    "AzureSignalRService": {
+      "ConnectionString": ""
+    },
+    "RedisBackplane": {
+      "ChannelName": "VirtoCommerceChannel"
     }
   }
 }
@@ -2832,4 +2927,4 @@ When working with keys, one should follow these rules:
 <div style="display: flex; justify-content: space-between;">
     <a href="../../Fundamentals/Caching/01-overview">← Fundamentals </a>
     <a href="../../Platform-Manager/style-guide">Platform Manager  →</a>
-</div>
+</div>

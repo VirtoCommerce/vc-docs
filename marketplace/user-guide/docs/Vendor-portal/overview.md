@@ -19,6 +19,8 @@ The Vendor Portal suggests the following key features for vendors:
 * [Organization details editing.](my-store.md#profile)
 * [Quote requests management.](quotes.md)
 
+In the Vendor Portal, vendors [load their products, offers, prices and stock](import.md) from a CSV file or a file URL, or from a Dynamics 365 package, and handle their own orders.
+
 <br>
 <br>
 ********

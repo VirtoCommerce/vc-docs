@@ -15,5 +15,5 @@ To enable product snapshot feature:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../viewing-products-snapshot">← Viewing product snapshot</a>
-    <a href="../../push-messages/overview">Push messages module overview →</a>
+    <a href="../../punchout/overview">Punchout module overview →</a>
 </div>

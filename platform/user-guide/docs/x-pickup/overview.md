@@ -19,6 +19,10 @@ The diagram below illustrates the functionality of the xPickup module:
 
 ![Key entities](media/key-entities.png){: style="display: block; margin: 0 auto;" }
 
+## Ship to the chosen installer
+
+At checkout the shopper picks a delivery point, such as an installer or dealer, from a list or a map, and the order ships there. A delivery point needs no stock of its own; it is supplied from your warehouses with a delivery-days estimate.
+
 
 <br>
 <br>

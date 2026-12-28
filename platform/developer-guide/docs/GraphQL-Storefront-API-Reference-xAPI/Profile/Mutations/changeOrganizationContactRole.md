@@ -2,14 +2,19 @@
 
 This mutation changes the role of an organization contact.
 
+The caller needs the `xapi:my_organization:edit` permission. Starting with Profile Experience API 3.1027.0, the contact must be a member of the caller's current organization, taken from the `organization_id` claim of the access token. Otherwise, the mutation returns `Forbidden`.
+
+Each role in `roleIds` must be in the store's [Membership roles whitelist](/platform/user-guide/latest/contacts/managing-organization-roles#membership-roles-whitelist). A role matches by ID or by name, ignoring case. Any other role returns the `RoleNotAllowed` error, and the roles are not changed. This check was added in Profile Experience API 3.1017.0.
+
 ## Arguments
 
 The `InputChangeOrganizationContactRoleType!` provides the necessary input values to modify the role of an organization contact. 
 
 | Argument                  | Description                                                              |
 |---------------------------|--------------------------------------------------------------------------|
-| `userId`  ==String==      | The Id of the organization contact whose role is being modified.         |
-| `roleIds`  ==[String!]==  | An array of role Ids representing the new roles assigned to the contact. |
+| `memberId`  ==String!==   | The Id of the organization contact whose role is being modified.         |
+| `storeId`  ==String==     | The Id of the store whose Membership roles whitelist is used to check the roles. If omitted, the store of the contact's user account is used. |
+| `roleIds`  ==[String!]==  | An array of role Ids or names representing the new roles assigned to the contact. |
 
 
 ## Possible returns
@@ -39,7 +44,7 @@ mutation changeOrganizationContactRole($command:  InputChangeOrganizationContact
 {
   "command":
   {
-    "userId": "237a4784-d25f-419e-b4d7-cf151393d1cc",
+    "memberId": "237a4784-d25f-419e-b4d7-cf151393d1cc",
     "roleIds": ["org-maintainer","purchasing-agent"]
   }
 }

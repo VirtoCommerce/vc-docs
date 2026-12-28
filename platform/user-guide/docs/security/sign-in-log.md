@@ -16,7 +16,6 @@ The following logs are recorded:
 !!! note
     When [MFA](../mfa/overview.md) requires a code, a sign-in writes two records: the password step with a **Requires two factor** outcome, and the code step with the **MFA** sign-in type and its real outcome. Only the code step counts toward the summary widgets, so a completed sign-in is not counted twice.
 
-
 To view the sign-in log:
 
 1. Click **Security** in the main menu.
@@ -32,6 +31,13 @@ To view the sign-in log:
 
 Each record carries the date, the user name as it was typed, the outcome, the failure reason if any, the sign-in type, the operator for on-behalf rows, IP address, host, user agent, store and member. Names are stored as they were at the time, so a later rename does not rewrite history. Deleting a user account does not delete their records.
 
+## Sign-in types in Admin Shell
+
+In [Admin Shell](../admin-shell/overview.md) 3.1101.0 and higher, the **Sign-in type** filter of the sign-in log lists the Platform sign-in types and the types added by installed modules: passkey sign-in from the [Passkeys](../passkeys/overview.md) module, one-time code sign-in from the [OTP](../otp/overview.md) module, and **Two-step verification (MFA)** from the [MFA](../mfa/overview.md) module. A module's type appears only while the module is installed.
+
+![Sign-in type filter in Admin Shell](media/sign-in-log-types-admin-shell.png){: style="display: block; margin: 0 auto;" }
+
+Sign-in types show translated names in the filter, the **Sign-in type** column, and the record details. For example, the stored value **Logout** shows as **Sign-out**. Saved filters and links keep working, because the filter still uses the stored values.
 
 ## Settings
 
@@ -55,4 +61,3 @@ Your modifications have been applied.
     <a href="../active-sessions">← Managing active sessions</a>
     <a href="../settings">Settings →</a>
 </div>
-

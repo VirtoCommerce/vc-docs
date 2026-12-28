@@ -67,6 +67,14 @@ await context.Progress.Report(new()
 
 The Platform turns each progress report into a live notification with a message and count. Fire-and-forget jobs skip this.
 
+With Background Jobs module 3.1056.0 and higher, the notification also follows the job's attempts and outcome on every engine:
+
+* The notification is created at enqueue. Each worker update carries the job ID returned by `Enqueue` and the attempt, for example attempt 1 of 4.
+* A failed attempt with a retry pending keeps the notification open with the message **Attempt 1 of 4 failed, retrying** and the error.
+* When the job ends, the notification is closed with the outcome: `Succeeded`, `Failed` with the error, or `Canceled`.
+
+In Admin Shell, the notification opens the job progress page with the counts, the attempt, the elapsed time, the outcome, and a **Cancel** button. To let administrators start your job from the same page, keep it [triggerable](extensibility.md#triggerable-jobs). To show the outcome in a custom progress reporter, implement [`IJobProgress.Complete`](extensibility.md#report-job-outcome).
+
 ## Enqueue options
 
 `EnqueueOptions` controls how a job is queued:
@@ -75,7 +83,7 @@ The Platform turns each progress report into a live notification with a message 
 | --- | --- |
 | Queue | Routes the job to a dedicated queue and worker pool. |
 | ReportProgress | Streams progress to the Admin UI. |
-| ProgressNotificationId | Reports into an existing notification instead of creating a new one. |
+| ProgressNotificationId | Reports into an existing notification instead of creating a new one. The caller owns that notification, and the job never closes it. In-process callers only: the REST enqueue endpoint refuses it. |
 | UniqueKey | Deduplication hint, honored by engines that support it. |
 
 Retries are configured globally through `VirtoCommerce:BackgroundJobs:MaxRetryAttempts`.

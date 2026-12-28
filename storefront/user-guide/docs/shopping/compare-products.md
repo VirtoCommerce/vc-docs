@@ -1,15 +1,44 @@
 # Compare Products
 
-To make informed purchasing decisions, you can directly compare multiple products or items side by side. Customers can select multiple products they are interested in and see a detailed, side-by-side comparison of their specifications, features, and attributes. 
+Compare products side by side to see how their prices, availability, and properties differ.
 
-To compare products:
+!!! note
+    Product comparison is available when your store administrator [installs and turns on the Product Comparison module](/platform/user-guide/latest/product-comparison/overview). It requires Frontend version 2.63.0 or higher.
 
-<div>
-  <script async src="https://js.storylane.io/js/v2/storylane.js" data-verify-origin=""></script>
-  <div class="sl-embed" style="position:relative;padding-bottom:calc(49.57% + 25px);width:100%;height:0;transform:scale(1)">
-    <iframe loading="lazy" class="sl-demo" src="https://app.storylane.io/demo/5qzor1f2dne1?embed=inline" name="sl-embed" allow="fullscreen" allowfullscreen style="position:absolute;top:0;left:0;width:100%!important;height:100%!important;border:1px solid rgba(63,95,172,0.35);box-shadow: 0px 0px 18px rgba(26, 19, 72, 0.15);border-radius:10px;box-sizing:border-box;"></iframe>
-  </div>
-</div>
+## Add products
+
+To add a product to the compare list, click the compare icon below the heart icon on the product card, or the same icon in the **Price and delivery** block on the product page. A message confirms that the product is added. To remove the product, click the icon again.
+
+For a configurable product, choose the options on the product page first. The product is added with the options you chose.
+
+You can compare a limited number of products in each category, 5 by default. The store sets the limit.
+
+## Compare products
+
+To compare the products you added:
+
+1. Click **Compare** in the header. The number on the icon shows how many products are in the list. On a mobile device, **Compare** is in the mobile menu. If you are signed in, you can also find it in the **Purchasing** section of your account.
+1. Select the category to compare. Each category has its own tab:
+
+    ![Compare page](../media/compare-page.png){: style="display: block; margin: 0 auto;" }
+
+1. Click **Differences** to show only the rows where the products differ:
+
+    ![Differences between products](../media/compare-differences.png){: style="display: block; margin: 0 auto;" }
+
+1. Click the cart button under a product to add it to the cart.
+
+To remove products from the list:
+
+* Click ![Trash](../media/trash-icon.png){: width="20"} to remove one product.
+* Click **Clear category** to remove all products of the selected category.
+* Click **Clear all** to empty the list. To undo it, click **Restore products** right away.
+
+## Keep your list on all devices
+
+If you are signed in, the list is saved in your account, and you see it on every device and browser. If you belong to several companies, each company has its own list.
+
+You can also compare products without signing in, if the store allows it. When you sign in, the products are added to the list in your account. If a category then has more products than the limit, the products you added before signing in are kept first. By default, a guest list is deleted when it has not changed for 48 hours.
 
 <br>
 <br>

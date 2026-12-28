@@ -21,6 +21,33 @@ The dashboard can be edited by clicking **Edit layout** button:
   </div>
 </div>
 
+## Reporting
+
+The **Reporting** page shows the sales, orders, and average order value of the rep's customers, compared with last year. It requires the Sales Rep module 3.1026.0 or higher and Frontend 2.62.0 or higher.
+
+![Reporting](../media/sales-rep-reporting.png){: style="display: block; margin: 0 auto;" }
+
+To view the statistics:
+
+1. In the **Sales Rep Hub** section of the account menu, click **Reporting**.
+1. Select a period: **6 months**, **12 months**, **Current year**, or a quarter. **Current year** is selected by default.
+1. In the customer dropdown, keep **All my customers** or select one customer.
+
+The page shows:
+
+* **Sales**, **Orders**, and **Average order value** for the period. Each value is compared with the same period last year. If there were no sales last year, the comparison is not shown.
+* The current month to date with the projected result at the end of the month. This card is shown only if the period includes the current month.
+* The **Monthly sales** and **Average order value** charts. Closed months are pale, and the current month is bright. In **Monthly sales**, a dashed outline shows the projected month end. Hover over a month to see its figures.
+
+To compare a chart with the previous year, turn on **Last year**:
+
+![Last year on the chart](../media/sales-rep-last-year-chart.png){: style="display: block; margin: 0 auto;" }
+
+To see the monthly figures as numbers, click **Show as table**. To open the orders of the customers, click **All orders**.
+
+!!! note
+    The statistics include only the orders that the rep created for their customers. Cancelled orders are not counted. A new order can appear in the figures with a delay of several minutes.
+
 ## My customers
 
 The **My customers** page lists the customer organizations the rep is assigned to serve:
@@ -31,11 +58,49 @@ The customers can be edited as follows:
 
 ![Edit customers](../media/edit-my-customers.gif)
 
+### Call customer
+
+With the Sales Rep module 3.1024.0 or higher, reps can call customers from the hub. The call opens in the default calling app of the device.
+
+To call a customer, click the phone icon in the **Actions** column. On a mobile device, tap **Call customer** on the customer card. If the customer has several phone numbers, select one from the list. If the customer has no phone number, the icon is disabled.
+
+You can also click the phone number in the **Customer information** block of the customer profile.
+
+If the number is saved with an extension, for example **ext. 45**, the extension is dialed after a pause. This requires version 3.1027.0 or higher.
+
+### Send message to customers
+
+A rep can send an email or a push notification to all members of a customer organization. With the Sales Rep module 3.1028.0 or higher, one message can be sent to several customers.
+
+To send a message:
+
+1. On the **My customers** page, click **Send message** above the list. To start with a certain customer already selected, click the envelope icon in the customer row.
+1. In the **Customers** field, find and select one or more customers. They appear in the **Recipients** list, where you can remove them one by one or click **Clear all**.
+1. Enter a title, if needed, and the message.
+1. In **Send via**, select **Email**, **Push notification**, or both.
+1. Click **Send**.
+
+    ![Send a message](../media/sales-rep-send-message.png){: style="display: block; margin: 0 auto;" }
+
+Each person receives the message once, even if they are a member of several selected customers.
+
+To write to one customer from their profile, click **Send email** in the **Quick actions** block.
+
 ### Customer profile
 
 Click a customer to open their profile. It shows the customer's orders and carts: orders in **New** status, active carts, purchased month to date, orders placed year to date, average order value, and the customer's recent orders:
 
 ![Customer profile](../media/customer-profile.png)
+
+With the Sales Rep module 3.1029.0 or higher, the profile also has the **Sales statistics** block. It shows the same figures and charts as the [Reporting](#reporting) page, but for this customer only:
+
+![Sales statistics on the customer profile](../media/sales-rep-customer-sales-statistics.png){: style="display: block; margin: 0 auto;" }
+
+Select a period above the figures. The selected period is remembered in the browser and applies to the profiles of all customers. To open the same customer and period on the **Reporting** page, click **Open in Reporting**.
+
+To move or hide the block, click **Edit layout**, make the changes, and click **Save layout**. If you saved a layout before the block became available, it appears at the end of the left column.
+
+If the Marketing module is installed, the **Available coupons** block lists the public coupons of the store and how many uses each has left. It requires the Sales Rep module 3.1018.0 or higher. To see the full list, click **All promotion coupons**.
 
 The **Customer activity** widget on the same profile shows the customer's web activity from Google Analytics 4. 
 
