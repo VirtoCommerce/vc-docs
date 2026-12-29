@@ -1,6 +1,6 @@
 # Cache Configuration
 
-Cache is commonly configured in the **Caching** section of the [appsettings.json file](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson.md#caching):
+Cache is commonly configured in the **Caching** section of the [appsettings.json file](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#caching):
 
 {% include-markdown "../../Configuration-Reference/appsettingsjson.md" start="<!--caching-start-->" end="<!--caching-end-->" %}
 
@@ -21,5 +21,5 @@ Cache is commonly configured in the **Caching** section of the [appsettings.json
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../01-overview">← Overview</a>
-    <a href="../03-setting-up-redis">Setting up Redis →</a>
+    <a href="../03-setting-up-Redis">Setting up Redis →</a>
 </div>

@@ -162,8 +162,8 @@ Setting up semantic search and integrating a third-party ML model includes the f
 1. [Selecting text embedding model.](semantic-search.md#select-text-embedding-model)
 1. [Adding trained model.](semantic-search.md#add-trained-model)
 1. [Deploying trained model](semantic-search.md#deploy-trained-model)
-1. [Configuring pipeline ingester](semantic-search.md#configure-pipeline-ingester-1)
-1. [Reindexing](semantic-search.md#reindex-1)
+1. [Configuring pipeline ingester](semantic-search.md#configure-pipeline-ingester_1)
+1. [Reindexing](semantic-search.md#reindex_1)
 
 ### Select text embedding model
 

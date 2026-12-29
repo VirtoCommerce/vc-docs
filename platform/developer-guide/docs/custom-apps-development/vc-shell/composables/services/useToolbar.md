@@ -4,7 +4,7 @@
 
 
 !!! tip "Long page"
-Use the section headings to jump directly to what you need: [Primary pattern: array + toolbar-items](#primary-pattern-array--toolbar-items), [When to reach for useToolbar](#when-to-reach-for-usetoolbar), [Quick Start](#quick-start), or [API Reference](#api-reference).
+Use the section headings to jump directly to what you need: [Primary pattern: array + toolbar-items](#primary-pattern-array-toolbar-items), [When to reach for useToolbar](#when-to-reach-for-usetoolbar), [Quick Start](#quick-start), or [API Reference](#api-reference).
 
 # useToolbar
 
@@ -198,7 +198,7 @@ The name match is case-insensitive. If the blade registers its own item with the
 
 ### Reading the blade's data
 
-A button registered from outside cannot call `injectBladeContext()`: its handlers run outside the blade's component tree. The framework calls `clickHandler` and the function forms of `disabled` and `isVisible` with `(blade, ctx)`: the descriptor of the blade the button sits on, and the data it exposed with [`defineBladeContext`](../bladeContext/).
+A button registered from outside cannot call `injectBladeContext()`: its handlers run outside the blade's component tree. The framework calls `clickHandler` and the function forms of `disabled` and `isVisible` with `(blade, ctx)`: the descriptor of the blade the button sits on, and the data it exposed with [`defineBladeContext`](../blade-navigation/useBladeContext.md).
 
 ```typescript
 // In the target blade

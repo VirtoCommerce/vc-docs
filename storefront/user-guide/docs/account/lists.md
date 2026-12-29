@@ -89,6 +89,6 @@ Your modifications have been applied.
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../shopping/returns">← Returns</a>
+    <a href="../returns">← Returns</a>
     <a href="../quote-requests">Quote requests →</a>
 </div>

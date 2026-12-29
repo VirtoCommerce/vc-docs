@@ -19,7 +19,7 @@ Confidential Authorize.Net account settings should be configured in the **appset
 
 {% include-markdown "../../Configuration-Reference/appsettingsjson.md" start="<!--authorize-net-start-->" end="<!--authorize-net-end-->" %}
 
-![Readmore](media/readmore.png){: width="25"} [Configuring non-confidential settings](/platform/user-guide/latest/authorize-net/manage-authorize-net-module#configure-settings)
+![Readmore](media/readmore.png){: width="25"} [Configuring non-confidential settings](/platform/user-guide/latest/authorize-net/settings)
 
 
 ## Configure Platform
@@ -53,5 +53,5 @@ Your modifications have been saved.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../simplified-integration">← Simplified integration via CSV files </a>
-    <a href="../CyberSource">CyberSource payment method →</a>
+    <a href="../cybersource">CyberSource payment method →</a>
 </div>

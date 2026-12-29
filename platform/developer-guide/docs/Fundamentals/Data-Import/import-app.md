@@ -73,5 +73,5 @@ Import App is based on VC-Shell and can be extended as a usual custom app.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../02-building-custom-importer">← Building custom importer</a>
-    <a href="../../indexed-search/overview">Indexed search overview →</a>
+    <a href="../../Indexed-Search/overview">Indexed search overview →</a>
 </div>

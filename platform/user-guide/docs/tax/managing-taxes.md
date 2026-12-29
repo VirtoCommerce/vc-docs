@@ -3,7 +3,7 @@
 Managing tax providers includes:
 
 * [Viewing the list of available tax providers.](managing-taxes.md#view-tax-providers)
-* [Enabling/disabling tax providers.](managing-taxes.md#enabledisable-tax-provider)
+* [Enabling/disabling tax providers.](managing-taxes.md#enable-disable-tax-provider)
 * [Configuring tax provider settings.](settings.md)
 
 ## View tax providers

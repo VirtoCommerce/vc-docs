@@ -103,7 +103,7 @@ export default {
 };
 ```
 
-The widget component reads the blade's data with [`injectBladeContext()`](../bladeContext/), since it renders inside the blade. `isVisible` runs before the component exists, so a function form receives `(blade, ctx)`: the blade descriptor and the blade context.
+The widget component reads the blade's data with [`injectBladeContext()`](../blade-navigation/useBladeContext.md), since it renders inside the blade. `isVisible` runs before the component exists, so a function form receives `(blade, ctx)`: the blade descriptor and the blade context.
 
 ```typescript
 registerExternalWidget({

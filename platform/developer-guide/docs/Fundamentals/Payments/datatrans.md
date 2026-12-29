@@ -54,6 +54,6 @@ Your modifications have been saved.
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../CyberSource">← CyberSource payment method </a>
-    <a href="../Skyflow">Skyflow payment method →</a>
+    <a href="../cybersource">← CyberSource payment method </a>
+    <a href="../skyflow">Skyflow payment method →</a>
 </div>

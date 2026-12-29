@@ -43,7 +43,6 @@ GraphQL’s power lies in its structured, declarative nature. Its fundamental el
 * [Query.](#query)
 * [Mutation.](#mutation)
 * [Subscription.](#subscription)
-* [Variable.](#variable)
 
 ### Schema
 

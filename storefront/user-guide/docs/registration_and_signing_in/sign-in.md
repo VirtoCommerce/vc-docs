@@ -36,7 +36,7 @@ To sign in into the account:
         A new code can be requested a short time after the previous one was sent.
 
     !!! note
-        Manage this for your own account in [Security](../account/security.md#multi-factor-authentication), or for your whole company in [Company Info](../account/company-info.md#multi-factor-authentication) if you are a maintainer.
+        Manage this for your own account in [Security](../account/security.md#multi-factor-authentication), or for your whole company in [Company Info](../account/company-info.md) if you are a maintainer.
 
 You can now use the Frontend as a registered user. 
 

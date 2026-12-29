@@ -45,5 +45,5 @@ Your properties have been added to the master catalog and become available for v
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../overview">← Overview</a>
-    <a href="../commission-fees-setup/overview">Commissions →</a>
+    <a href="../Commission-fees-setup/overview">Commissions →</a>
 </div>

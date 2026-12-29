@@ -2,8 +2,8 @@
 
 Managing dynamic content items includes:
 
-* [Creating contact items.](managing-content-items.md#creating-content-items)
-* [Editing contact items.](managing-content-items.md#editing-and-deleting-content-items)
+* [Creating contact items.](managing-content-items.md#create-content-items)
+* [Editing contact items.](managing-content-items.md#edit-content-items)
 * [Deleting contact items.](managing-content-items.md#delete-content-items)
 
 ## Create content items

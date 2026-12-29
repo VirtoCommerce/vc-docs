@@ -163,7 +163,7 @@ export default defineAppModule({ blades: { HelloWorld } });
 
 ### CRUD module
 
-Workspace list blade plus a child details blade. The list exposes `reload`; the details calls `callParent("reload")` after save. Full code: [Modularity plugin, CRUD example](../plugins/modularity.md#module-with-crud-blades-list--details).
+Workspace list blade plus a child details blade. The list exposes `reload`; the details calls `callParent("reload")` after save. Full code: [Modularity plugin, CRUD example](../plugins/modularity.md#module-with-crud-blades-list-details).
 
 ### Dashboard widget registration
 

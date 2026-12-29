@@ -16,7 +16,7 @@ This type represents a discount applied to a catalog or specific items within a 
 | `promotion`  ==Promotion==           	| The promotion object associated with the catalog discount.                                   	|
 
 
-[Read more about managing promotions](https://docs.virtocommerce.org/new/user-guide/marketing/managing-promotions/){ .md-button }
+[Read more about managing promotions](/platform/user-guide/latest/marketing/managing-promotions/){ .md-button }
 
 <br>
 <br>

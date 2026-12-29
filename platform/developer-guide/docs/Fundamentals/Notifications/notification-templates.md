@@ -1,6 +1,6 @@
 ﻿# Notification Templates
 
-Although users can [modify or define notification templates through Platform Manager](https://docs.virtocommerce.org/new/user-guide/notifications/notification-templates), in real environments, it is more convenient to declare and store the notification templates under the source code control along with the main code of the module’s solution. This method has the following advantages:
+Although users can [modify or define notification templates through Platform Manager](/platform/user-guide/latest/notifications/notification-templates), in real environments, it is more convenient to declare and store the notification templates under the source code control along with the main code of the module’s solution. This method has the following advantages:
 
 * You can see and control all change history.
 * You get a more streamlined process for template distribution across multiple environments, for example, development and production, without any need to work with templates stored in a database.
@@ -46,7 +46,7 @@ Next, you need to edit the **.Web.csproj** file to allow all files from the **Te
     </Target>
 ```
 
-The **Notification** module performs discovery for template files through the path managed by the [`Notifications:DiscoveryPath` setting](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson.md#notifications), which has the `Templates` value set by default.
+The **Notification** module performs discovery for template files through the path managed by the [`Notifications:DiscoveryPath` setting](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#notifications), which has the `Templates` value set by default.
 
 In addition, if you want to use a different discovery path for individual notification types, you can add the following code into `Module.cs`:
 

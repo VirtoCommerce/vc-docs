@@ -15,8 +15,8 @@ The diagram below illustrates the interconnections among various key entities wi
 
 With the Marketing module, you can:
  
-* Manage [dynamic content](#dynamic-content) for the Frontend Application.
-* Create and run [promotions](#promotions).
+* Manage [dynamic content](dynamic-content-overview.md) for the Frontend Application.
+* Create and run [promotions](promotions-overview.md).
 
 
 <br>

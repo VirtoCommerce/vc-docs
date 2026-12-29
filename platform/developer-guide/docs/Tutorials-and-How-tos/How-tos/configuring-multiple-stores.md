@@ -13,10 +13,10 @@ For demo purposes, we will use [B2B Theme](https://github.com/VirtoCommerce/vc-t
 
 1. Deploy the [Virto Commerce Platform](/platform/developer-guide/latest/Getting-Started/Installation-Guide/windows) and [Frontend Application](/storefront/developer-guide/latest/deployment). 
 1. Configure the shared **cms-content** folder between the Frontend Application and Platform components.
-1. [Set up and configure](https://docs.virtocommerce.org/new/user-guide/platform-overview/) languages, currencies, and other relevant settings.
+1. [Set up and configure](/platform/user-guide/latest/platform-overview/) languages, currencies, and other relevant settings.
 1. Configure or import the necessary catalog(s) for your stores.
-1. Configure [price lists](https://docs.virtocommerce.org/new/user-guide/pricing/creating-new-price-list/) and [price list assignments](https://docs.virtocommerce.org/new/user-guide/pricing/adding-new-assignment/) based on your pricing strategy.
-1. [Configure inventory](https://docs.virtocommerce.org/new/user-guide/inventory/managing-inventory/) according to your business requirements.
+1. Configure [price lists](/platform/user-guide/latest/pricing/creating-new-price-list/) and [price list assignments](/platform/user-guide/latest/pricing/adding-new-assignment/) based on your pricing strategy.
+1. [Configure inventory](/platform/user-guide/latest/inventory/managing-inventory/) according to your business requirements.
 1. Download [Default B2B Theme](https://github.com/VirtoCommerce/vc-theme-b2b-vue/) or Build a custom one.
 1. Configure the DNS settings for each domain associated with the stores. Make sure to update the DNS records to point the domain names (e.g., store1-domain.com, store2-domain.com) to the appropriate IP address or hostname where your Virto Commerce instance is hosted. 
 

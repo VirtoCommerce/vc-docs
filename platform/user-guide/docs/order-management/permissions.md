@@ -38,9 +38,9 @@ To assign order procession to specific users:
 
 Now only the assigned user can process the order.
 
-![Readmore](media/readmore.png){: width="25"} [Creating new role](https://docs.virtocommerce.org/new/user-guide/security/roles-and-permissions/#creating-new-role) 
+![Readmore](media/readmore.png){: width="25"} [Creating new role](../security/roles-and-permissions.md#create-new-role-and-assign-permissions) 
 
-![Readmore](media/readmore.png){: width="25"} [Editing roles](https://docs.virtocommerce.org/new/user-guide/security/roles-and-permissions/#editing-roles)
+![Readmore](media/readmore.png){: width="25"} [Editing roles](../security/roles-and-permissions.md#edit-roles)
 
 <br>
 <br>

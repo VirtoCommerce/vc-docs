@@ -119,6 +119,6 @@ $ yarn bump patch/minor/major
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../caching/01-overview">← Caching</a>
+    <a href="../../Caching/01-overview">← Caching</a>
     <a href="../02-building-custom-importer">Building custom importer →</a>
 </div>

@@ -18,7 +18,7 @@ The multiply factor is taken from the first matching active Product Points loyal
 
 To configure loyalty points per product:
 
-1. [Enable loyalty on the store.](#enable-loyalty-on-the-store)
+1. [Enable loyalty on the store.](enable-loyalty.md)
 1. [Create a product points loyalty program](enable-and-configure-loyalty-programs.md#create-product-points-loyalty-program). Add at least one condition specific to this program type:
 
     * **User group is …**: Apply the program only to customers in the listed groups, for example VIP or LUX.

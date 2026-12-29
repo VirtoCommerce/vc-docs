@@ -47,6 +47,6 @@ To keep using SEO functionality:
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../taxes/new-tax-provider-registration">← Registering new tax provider </a>
+    <a href="../../Taxes/new-tax-provider-registration">← Registering new tax provider </a>
     <a href="../add-seo-to-module">Adding SEO capabilities to module →</a>
 </div>

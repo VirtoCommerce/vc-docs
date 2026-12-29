@@ -5,7 +5,7 @@ In this article, we will integrate Storyblok CMS into the index page of the **Vi
 To use Storyblok CMS with the page:
 
 1. [Create page model in the Storyblok CMS for the index page](index-page-integration.md#create-page-model-in-storyblok). The page model defines the properties of the index page and how it is rendered in the Storyblok CMS.
-2. [Add Storyblok to the page component in **Virto Commerce vue-b2b-theme**](index-page-integration.md#add-storyblok-to-the-page-component). This allows you to fetch content from Storyblok and display it in the index page.
+2. [Add Storyblok to the page component in **Virto Commerce vue-b2b-theme**](index-page-integration.md#add-storyblok-to-page-component). This allows you to fetch content from Storyblok and display it in the index page.
 3. [Create content](index-page-integration.md#create-content). Add components to your page model and fill them with content.
 
 ## Create page model in Storyblok

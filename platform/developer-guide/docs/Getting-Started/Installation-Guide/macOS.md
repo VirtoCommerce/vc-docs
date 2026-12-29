@@ -99,7 +99,7 @@ The Platform and its modules are now installed using Virto Commerce CLI.
 To set up the Platform:
 
 1. [Configure application strings.](#configure-application-strings)
-1. [Run the Platform by CLI "dotnet".](#run-platform-by-cli-dotnet)
+1. [Run the Platform by CLI "dotnet".](#run-platform)
 1. [Perform initial sign-in.](#perform-initial-sign-in)
 
 ### Configure application strings

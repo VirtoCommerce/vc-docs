@@ -3,7 +3,7 @@
 The **Google Analytics 4** module settings include:
 
 * [General settings.](#general-settings)
-* [Store-specific settings.](#search-settings)
+* [Store-specific settings.](#store-specific-settings)
 
 ## General settings
 

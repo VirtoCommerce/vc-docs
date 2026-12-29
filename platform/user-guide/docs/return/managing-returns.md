@@ -5,7 +5,7 @@ Managing returns includes:
 * [Creating returns via the Return module.](managing-returns.md#create-return-via-return-module)
 * [Viewing and processing returns via the Return module.](managing-returns.md#processing-returns)
 * [Creating returns via the Orders module.](../order-management/managing-returns.md#create-return)
-* [Viewing and processing returns via the Orders module.](../order-management/managing-returns.md#viewing-and-processing-returns)
+* [Viewing and processing returns via the Orders module.](../order-management/managing-returns.md#view-and-process-returns)
 
 
 ## Create return via Return module

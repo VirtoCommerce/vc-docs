@@ -21,7 +21,7 @@ Now you can:
 
 * [Edit inventory in each fulfillment center.](managing-inventory.md)
 * [Add and edit fulfillment centers.](managing-fulfillment-centers.md#add-and-edit-fulfillment-center)
-* [Delete fulfillment centers.](managing-fulfillment-centers.md#delete-fullfillment-center)
+* [Delete fulfillment centers.](managing-fulfillment-centers.md#delete-fulfillment-center)
 * [View products stocked in a fulfillment center.](managing-fulfillment-centers.md#view-products-in-fulfillment-center)
 
 ## Add and edit fulfillment center

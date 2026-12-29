@@ -2,9 +2,9 @@
 
 Managing contract prices includes:
 
-* [Adding default price list to the contract.](managing-contract-prices.md#adding-default-price-list-to-contract)
-* [Updating contract prices.](managing-contract-prices.md#updating-contract-prices)
-* [Restoring default contract prices.](managing-contract-prices.md#restoring-default-prices-in-the-contract)
+* [Adding default price list to the contract.](managing-contract-prices.md#add-default-price-list-to-contract)
+* [Updating contract prices.](managing-contract-prices.md#update-contract-prices)
+* [Restoring default contract prices.](managing-contract-prices.md#restore-default-prices-in-the-contract)
 
 ## Add default price list to contract
 

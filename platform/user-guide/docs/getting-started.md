@@ -24,7 +24,7 @@ If you're new to Virto Commerce, the following steps will guide you through the 
 1. [Configure payments, shipments, and taxes.](getting-started.md#configure-payments-shipments-and-taxes)
 1. [Launch marketing and promotional tools.](getting-started.md#launch-marketing-and-promotional-tools)
 1. [Configure inventory.](getting-started.md#configure-inventory)
-1. [Create frontend user and add theme.](getting-started.md#create-frontend-user-and-add-theme)
+1. [Create frontend user.](getting-started.md#create-frontend-user)
 
 ## Create catalog
 

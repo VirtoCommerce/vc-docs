@@ -69,5 +69,5 @@ Note that:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../02-cache-configuration">← Cache configuration</a>
-    <a href="../../data-import/01-main-concept">Data import. Main concept →</a>
+    <a href="../../Data-Import/01-main-concept">Data import. Main concept →</a>
 </div>

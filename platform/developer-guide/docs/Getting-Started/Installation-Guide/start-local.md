@@ -218,6 +218,6 @@ To fully uninstall and erase all data, run `/VirtoLocal/remove-VC-solution.ps1`.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../macOS">← Installation on MacOS</a>
-    <a href="../../post-installation-steps/01-setting-up-self-signed-ssl-cert">Setting up self-signed SSL certificate →</a>
+    <a href="../../Post-Installation-Steps/01-setting-up-self-signed-ssl-cert">Setting up self-signed SSL certificate →</a>
 </div>
 
