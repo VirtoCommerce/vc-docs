@@ -71,6 +71,7 @@ This type represents a customer order.
 | `discountTotalWithTax`  ==MoneyType==  | The total discount amount with tax included for the order.                                                                       |
 | `addresses` [ ==[OrderAddressType]!== ](order-address-type.md) | Addresses associated with the order.                                                                     |
 | `items` [ ==[OrderLineItemType]!== ](order-line-item-type.md) | Items (order line items) included in the order.                                                           |
+| `matchedLineItemIds` ==[String!]!==  | The Ids of the order line items whose product name or SKU matches the search keyword. Filled by the `orders` and `organizationOrders` queries, empty without a keyword. Requires the xOrder module, version 3.1022.0 or higher. |
 | `inPayments` [ ==[PaymentInType]!== ](payment-in-type.md) | In-payment entities associated with the order.                                                                |
 | `shipments` [ ==[OrderShipmentType]== ](order-shipment-type.md) | Shipments associated with the order.                                                                    |
 | `taxDetails` [ ==[OrderTaxDetailType]!== ](order-tax-detail-type.md) | Tax details for the order.                                                                         |
@@ -84,6 +85,6 @@ This type represents a customer order.
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../queries/orderLineItemStatuses">← OrderLineItemStatuses query</a>
+    <a href="../../queries/organizationPurchasedProducts">← OrganizationPurchasedProducts query</a>
     <a href="../customer-order-connection">CustomerOrderConnection →</a>
 </div>

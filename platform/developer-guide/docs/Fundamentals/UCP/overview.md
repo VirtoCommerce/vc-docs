@@ -2,7 +2,15 @@
 
 The Virto Commerce **UCP** module exposes HTTP APIs for Universal Commerce Protocol (UCP) on top of existing Virto Commerce Platform capabilities.
 
-It provides public UCP endpoints for discovery, catalog, cart, checkout handoff, geography, and order tracking operations. Requests are adapted to in-process Virto Commerce xAPI calls and platform services without an additional HTTP hop inside the platform process. The module also exposes a Streamable HTTP MCP endpoint at `/ucp/mcp`.
+The module has two entry points:
+
+* The REST API: discovery at `/.well-known/ucp`, and catalog, cart, checkout handoff, geography, and orders at `/ucp/v1/*`.
+* The MCP endpoint for shopping agents at `/ucp/mcp`. Starting with UCP 3.1011.0, the [MCP module](../MCP/overview.md) serves this endpoint as its `ucp` scope. The UCP module provides the shopping tools.
+
+Requests become in-process xAPI and Platform service calls, without an additional HTTP hop.
+
+!!! note
+    These pages describe UCP 3.1011.0 and higher. If you use an earlier version, see [Upgrade UCP module](upgrading.md).
 
 [![Source code](media/source_code.png)](https://github.com/VirtoCommerce/vc-module-ucp)
 
@@ -12,9 +20,9 @@ Canonical public UCP endpoints are published without the `/api` prefix.
 
 The UCP module is a protocol adapter. It does not replace the **Catalog**, **Cart**, **Orders**, **xAPI**, **Store**, or **Marketing** modules. It provides a compact UCP-oriented HTTP surface for external clients while delegating commerce behavior to existing Virto Commerce modules.
 
-UCP lets any compliant AI agent discover, browse, and check out a store through one verified endpoint. It replaces a custom integration per agent or surface. The store stays the merchant of record, keeping its own checkout, customer data, and pricing rules.
+UCP lets any compliant AI agent discover, browse, and check out a store through one endpoint. It replaces a custom integration per agent or surface. The store stays the merchant of record, keeping its own checkout, customer data, and pricing rules.
 
-Every AI surface that wants to sell a store's products used to need its own adapter, with custom contracts, auth, and mapping per surface. UCP collapses that into one protocol: build once, and every compliant agent can transact.
+Without a common protocol, every AI surface needs its own adapter with its own contracts, authentication, and mapping. With UCP, one integration serves every compliant agent.
 
 <div class="grid cards" markdown>
 
@@ -35,7 +43,7 @@ Every AI surface that wants to sell a store's products used to need its own adap
 
 ## Integration architecture
 
-Agents connect to a single verified MCP endpoint. This UCP adapter delegates to existing Virto Commerce capabilities, with no data duplication and no parallel checkout.
+Agents connect to a single MCP endpoint. The UCP adapter delegates to existing Virto Commerce capabilities, with no data duplication and no parallel checkout.
 
 ![How it fits your stack](media/how-it-fits-stack.png){: style="display: block; margin: 0 auto;" width="700"}
 
@@ -58,38 +66,30 @@ Try our interactive demo to explore key features in action:
 
 The module provides the following capabilities:
 
-* **UCP discovery profile**: `/.well-known/ucp` publishes supported capabilities, default store metadata, endpoint metadata, headers, auth shape, integration guidance, payment handlers, and structured error codes.
-* **Catalog search and product details**: catalog search and product detail lookup through in-process **xCatalog** GraphQL.
-* **Cart assembly**: create, buyer-scoped list, get, and full-state update through **xCart** GraphQL with UCP replacement semantics.
-* **Checkout handoff**: checkout snapshot and hosted handoff with address prefill. Temporary handoff sessions are stored through `IDistributedCache` with TTL. Redis is recommended for production. An in-memory fallback is registered for local and single-node deployments.
-* **Order tracking**: order status, totals, line items, and shipment tracking by order id, order number, or cart id after handoff.
-* **Geography lookup**: country and region resolution through the platform `ICountriesService` for checkout address normalization.
-* **Streamable HTTP MCP server**: `/ucp/mcp` with typed UCP commerce tools for the installed Frontend, built on the official C# MCP SDK.
-* **Buyer context propagation**: header-based B2B buyer delegation through `X-Buyer-User-Id` and `X-Buyer-Organization-Id`, or an OAuth-linked signed-in buyer through the MCP server's `link_buyer_identity` tool. See [MCP Server](mcp-server.md).
-* **Structured UCP errors**: machine-readable error codes with correlation id support.
-* **OpenTelemetry observability**: correlated tracing and metrics across the UCP operation, the xAPI call, and downstream dependencies. See [Observability](configuration.md#observability).
-
-!!! note
-    New UCP features are coming soon: delivery and payment method selection, carrier-level shipment tracking, and faceted catalog filters.
+* **Discovery**: `/.well-known/ucp` publishes the UCP profile with the MCP endpoint and the standard capabilities. The `get_store_capabilities` tool returns the full store profile.
+* **Catalog**: product search and product details through **xCatalog**.
+* **Cart**: create, list, get, and replace a cart through **xCart**.
+* **Hosted checkout**: the agent prepares the checkout and gives the buyer a single-use link to the Frontend checkout. The agent never handles payment.
+* **Orders**: tracking by order ID, order number, or cart ID, and the order list of a signed-in buyer (UCP 3.1013.0 and higher).
+* **Geography**: country and region lookup for checkout addresses.
+* **Anonymous and signed-in buyers**: both use the same endpoint and tools. See [Anonymous and signed-in buyers](mcp-server.md#anonymous-and-signed-in-buyers).
+* **Several stores on one Platform**: the host of the request defines the store. See [Store of request](configuration.md#store-of-request).
+* **Structured errors**: machine-readable error codes with a trace ID.
+* **Observability**: OpenTelemetry traces and metrics. See [Observability](configuration.md#observability).
 
 ## Architecture
 
-The module is an in-process adapter over xAPI. A UCP request is processed as follows:
+The module is an in-process adapter over xAPI. A request is processed as follows:
 
-1. A client calls a canonical UCP endpoint.
-1. The controller accepts the HTTP request and delegates work to a UCP service.
-1. The service normalizes the UCP request context: store, currency, culture, pagination, and buyer headers.
-1. Catalog operations are translated to xCatalog GraphQL queries.
-1. Cart operations are translated to xCart GraphQL queries and mutations.
-1. `IXApiInProcessExecutor` runs GraphQL inside the current platform process.
-1. The service maps xCatalog, xCart, Orders, Store, and platform dictionary data back to UCP response models.
+1. A client calls a REST endpoint, or an agent calls a tool on `/ucp/mcp`. For a tool call, the MCP module first checks the token, the tool switch, and the arguments.
+1. The UCP module resolves the store by the host of the request.
+1. The controller or the tool calls the same UCP service. The service takes the buyer from the access token, or treats the request as anonymous.
+1. Catalog, cart, and order operations are translated to GraphQL and run by `IXApiInProcessExecutor` inside the Platform process.
+1. The service maps the results to UCP response models.
 
-Buyer delegation is header-based, through the following headers:
+The MCP module is responsible for the transport, token checks, tool switches, audit, and disconnection of agents.
 
-- `X-Buyer-User-Id`
-- `X-Buyer-Organization-Id`
-
-The service adds buyer claims to the principal used for xAPI execution. Delegated B2B context then flows through existing Virto Commerce authorization and context mechanisms.
+![Read more](media/readmore.png){: width="20"} [MCP module overview](../MCP/overview.md)
 
 ## Module structure
 
@@ -99,28 +99,30 @@ The module is organized into the following projects.
 | --- | --- |
 | `VirtoCommerce.UCP.Core` | Protocol models, service contracts, module constants, options, and errors. |
 | `VirtoCommerce.UCP.Data` | Provider-neutral UCP application services and integration logic. |
-| `VirtoCommerce.UCP.ExperienceApi` | xAPI schema marker for the module. |
-| `VirtoCommerce.UCP.Web` | Module entry point, controllers, filters, GraphQL executor, and DI registrations. |
-| `VirtoCommerce.UCP.Tests` | Unit tests for discovery, catalog, cart, checkout handoff, geography, and order tracking behavior. |
+| `VirtoCommerce.UCP.Web` | Module entry point, controllers, filters, MCP tools, and GraphQL executor. |
+| `VirtoCommerce.UCP.Tests` | Unit tests. |
 
 The module does not define a UCP database model and does not run module database migrations.
 
 ## Dependencies
 
-The module manifest declares the following runtime dependencies.
+UCP 3.1013.0 needs Platform 3.1097.0 and higher and the following modules:
 
 | Module | Version |
 | --- | --- |
-| `VirtoCommerce.Xapi` | `3.1001.0` |
-| `VirtoCommerce.XCatalog` | `3.1000.0` |
-| `VirtoCommerce.XCart` | `3.1016.0` |
-| `VirtoCommerce.Store` | `3.1004.0` |
-| `VirtoCommerce.Orders` | `3.1000.0` |
-| `VirtoCommerce.Marketing` | `3.1000.0` |
+| `VirtoCommerce.MCP` | `3.1000.0` |
+| `VirtoCommerce.Xapi` | `3.1030.0` |
+| `VirtoCommerce.XCatalog` | `3.1025.0` |
+| `VirtoCommerce.XCart` | `3.1047.0` |
+| `VirtoCommerce.XOrder` | `3.1018.0` |
+| `VirtoCommerce.Store` | `3.1013.0` |
+| `VirtoCommerce.Orders` | `3.1019.0` |
+| `VirtoCommerce.Marketing` | `3.1010.0` |
+| `VirtoCommerce.OpenTelemetry` | `3.1002.0`, optional. Used for [observability](configuration.md#observability). |
+
+UCP 3.1011.0, the first version that uses the MCP module, needs Platform 3.1096.0 and higher.
 
 Target framework: `.NET 10`.
-
-The module also declares `VirtoCommerce.OpenTelemetry` `3.1001.0` as an optional dependency, used for [observability](configuration.md#observability). The **UCP** module starts normally when it is not installed.
 
 
 <br>

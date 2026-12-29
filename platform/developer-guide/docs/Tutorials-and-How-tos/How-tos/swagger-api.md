@@ -21,7 +21,9 @@ Module-specific Swagger/OpenAPI endpoints are accessible at URLs structured as `
 Example URL: `https://{admin-portal-domain-url}/docs/VirtoCommerce.Orders/swagger.json`
 
 ## Disable Swagger UI
-The Swagger UI is active by default. It can be disabled via [application settings](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson.md#virtocommerce) within the VirtoCommerce:Swagger node.
+The Swagger UI is active by default. Starting with Platform 3.1108.0, it is off by default in Production mode. In Platform 3.1124.0 and higher, you can also limit it to administrators and users with the `platform:developer-tools:access` permission. See [Swagger](../../Configuration-Reference/appsettingsjson.md#swagger).
+
+It can be disabled via [application settings](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#swagger) within the VirtoCommerce:Swagger node.
 
 
 <br>

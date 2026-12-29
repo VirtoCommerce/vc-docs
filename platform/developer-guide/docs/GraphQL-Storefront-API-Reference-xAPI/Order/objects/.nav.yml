@@ -29,3 +29,7 @@ nav:
   - TermFacet: term-facet.md
   - FacetTermType: facet-term-type.md
   - FacetRangeType: facet-range-type.md
+  - PurchasedProductConnection: PurchasedProductConnection.md
+  - PurchasedProduct: PurchasedProduct.md
+  - PurchasedProductOrder: PurchasedProductOrder.md
+  - PurchasedProductQuickFilter: PurchasedProductQuickFilter.md

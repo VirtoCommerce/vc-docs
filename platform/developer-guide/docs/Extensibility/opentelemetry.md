@@ -117,6 +117,8 @@ Metrics, traces, and logs from the Platform are now viewable in Prometheus and G
 
 The metrics above are collected automatically. The module also exports any meter a platform component or another module registers through `OpenTelemetry:Meters`. The platform's own cache counters are the first such opt-in metric. They live under the `VirtoCommerce.Platform.Caching` meter; add that name to `OpenTelemetry:Meters` to export cache hit and miss counts.
 
+The [Application Insights module](../Fundamentals/Logging/application-insights.md#export-traces-and-metrics-of-modules) 3.1007.0 and higher reads the same `OpenTelemetry:Sources` and `OpenTelemetry:Meters` lists. When it is installed together with the Open Telemetry module 3.1001.0 or higher, one list controls the export to Application Insights and to the OTLP collector.
+
 ![Readmore](media/readmore.png){: width="25"} [Cache metrics reference](../Fundamentals/Caching/01-overview.md#cache-metrics)
 
 ## Troubleshooting

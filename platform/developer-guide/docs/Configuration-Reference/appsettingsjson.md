@@ -120,26 +120,17 @@ The module stores the subscription key encrypted with the Platform's ASP.NET Cor
 
 #### Application Insights
 
-This node adds and customizes the Application Insights section.
+This node adds and customizes the Application Insights section. It describes the Application Insights module 3.1007.0 and higher. For the keys that no longer have an effect, see [Upgrade to Application Insights SDK 3.x](../Fundamentals/Logging/application-insights.md#upgrade-to-application-insights-sdk-3x).
 
 <!--AppInsights1-start-->
 
 | Node                                         | Default or sample value                                   | Description                                                      |
 | ---------------------------------------------| ----------------------------------------------------------| -----------------------------------------------------------------|
-| SamplingOptions.Processor                                 | adaptive <br> fixed-rate | This setting lets you choose between two sampling methods:<br>**Adaptive sampling**: automatically adjusts the volume of telemetry sent from the SDK in your ASP.NET/ASP.NET Core app, and from Azure Functions. Learn more about [configuring this option](https://learn.microsoft.com/en-us/azure/azure-monitor/app/sampling?tabs=net-core-new#configuring-adaptive-sampling-for-aspnet-applications).<br>**Fixed-rate sampling**: reduces the volume of telemetry sent from both your ASP.NET/ASP.NET Core app and Azure functions. Unlike adaptive sampling, it reduces telemetry at a fixed rate controlled by SamplingPercentage setting. |
-| SamplingOptions.Adaptive.MaxTelemetryItemsPerSecond       | 5                        | Maximum telemetry items per second allowed in adaptive sampling. |
-| SamplingOptions.Adaptive.InitialSamplingPercentage        | 100                      | Initial sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.MinSamplingPercentage            | 0.1                      | Minimum sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.MaxSamplingPercentage            | 100                      | Maximum sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.EvaluationInterval               | 00:00:15                 | Interval between sampling evaluations in adaptive sampling.|
-| SamplingOptions.Adaptive.SamplingPercentageDecreaseTimeout | 00:02:00                | Timeout before decreasing sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.SamplingPercentageIncreaseTimeout | 00:15:00                | Timeout before increasing sampling percentage in adaptive sampling.|
-| SamplingOptions.Adaptive.MovingAverageRatio               | 0.25                     | Ratio used for moving average calculations in adaptive sampling.|
-| SamplingOptions.Fixed.SamplingPercentage                  | 100                      | Fixed sampling percentage used for telemetry in Application Insights.|
-| SamplingOptions.IncludedTypes                             | Dependency<br>Event<br>Exception<br>PageView<br>Request<br>Trace     | A semi-colon delimited list of types that you do want to subject to sampling. The specified types will be sampled. All telemetry of the other types will always be transmitted. All types are included by default.|
-| SamplingOptions.ExcludedTypes                             | Dependency<br>Event<br>Exception<br>PageView<br>Request<br>Trace       | A semi-colon delimited list of types that you do not want to be sampled. All telemetry of the specified types is transmitted. The types that aren't specified will be sampled. Empty by default |
-| EnableSqlCommandTextInstrumentation                       | true                     | Controls Application Insights telemetry processor thats excludes dependency SQL queries. Any SQL command name or statement that contains a string from **QueryIgnoreSubstrings** options will be ignored.|
-| IgnoreSqlTelemetryOptions.QueryIgnoreSubstrings           | [HangFire]., sp_getapplock, sp_releaseapplock | Specifies substrings to ignore in SQL telemetry to avoid collecting irrelevant data, particularly related to Hangfire's internal operations.     |
+| SamplingOptions.Processor                                 | Adaptive <br> Fixed      | The sampling method:<br>**Adaptive**: limits the number of traces sent per second.<br>**Fixed**: sends a fixed share of telemetry.<br>Learn more about [sampling](https://learn.microsoft.com/en-us/azure/azure-monitor/app/sampling). |
+| SamplingOptions.Adaptive.MaxTelemetryItemsPerSecond       | 5                        | Maximum number of traces sent per second in adaptive sampling. |
+| SamplingOptions.Fixed.SamplingPercentage                  | 100                      | Percentage of telemetry sent in fixed sampling, from 0 to 100.|
+| EnableProfiler                                            | false                    | Enables Application Insights Profiler, which collects performance traces of the application.|
+| IgnoreSqlTelemetryOptions.QueryIgnoreSubstrings           | [HangFire]., sp_getapplock, sp_releaseapplock | Excludes SQL Server dependencies whose query text contains any of these strings, for example, internal Hangfire queries. |
 
 <!--AppInsights1-end-->
 
@@ -151,7 +142,7 @@ To configure telemetry:
 <!--AppInsights2-start-->
 
 
-1. Use current active telemetry configuration which is already initialized in most application types like ASP.NET Core:
+1. Set the connection string of your Application Insights resource. You can also set it in the **APPLICATIONINSIGHTS_CONNECTION_STRING** environment variable:
     ```json title="appsettings.json"
     {
       "ApplicationInsights": {
@@ -168,22 +159,13 @@ To configure telemetry:
           "SamplingOptions": {
             "Processor": "Adaptive",
             "Adaptive": {
-              "MaxTelemetryItemsPerSecond": "5",
-              "InitialSamplingPercentage": "100",
-              "MinSamplingPercentage": "0.1",
-              "MaxSamplingPercentage": "100",
-              "EvaluationInterval": "00:00:15",
-              "SamplingPercentageDecreaseTimeout": "00:02:00",
-              "SamplingPercentageIncreaseTimeout": "00:15:00",
-              "MovingAverageRatio": "0.25"
+              "MaxTelemetryItemsPerSecond": "5"
             },
             "Fixed": {
               "SamplingPercentage": 90
-            },
-            "IncludedTypes": "Dependency;Event;Exception;PageView;Request;Trace",
-            "ExcludedTypes": ""
+            }
           },
-          "EnableSqlCommandTextInstrumentation": true,
+          "EnableProfiler": false,
           "IgnoreSqlTelemetryOptions": {
             "QueryIgnoreSubstrings": [
               "[HangFire].",
@@ -296,18 +278,24 @@ This node controls the availability of the GraphQL Playground interface.
 
 |Node                           | Default or sample value  | Description                                                                                        |
 |-------------------------------|--------------------------|----------------------------------------------------------------------------------------------------|
-| GraphQLPlayground.Enable      | true                     | Controls whether the GraphQL Playground is enabled, allowing access to the GraphQL UI and schemas. |
+| GraphQLPlayground.Enable      | true<br>false            | Controls whether the GraphQL Playground is enabled, allowing access to the GraphQL UI and schemas. The default is **true**. Starting with Platform 3.1108.0, the default is **false** in Production mode. |
+| GraphQLPlayground.RequireAuthorization | false<br>true   | Available from xAPI 3.1039.0. If set to **true**, only administrators and users with the `platform:developer-tools:access` permission can open the GraphQL Playground and read the schema. The default is **false**. |
 
 
 ```json title="appsettings.json"
 {
   "VirtoCommerce": {
     "GraphQLPlayground": {
-      "Enable": true
-    },
+      "Enable": true,
+      "RequireAuthorization": true
+    }
   }
 }
 ```
+
+`RequireAuthorization` does not turn the playground on. To use the playground in Production mode, set both values to **true**. Restart the Platform after you change them.
+
+![Readmore](media/readmore.png){: width="25"} [Limiting access to GraphiQL](../GraphQL-Storefront-API-Reference-xAPI/graphiql.md#limit-access-to-graphiql)
 
 
 
@@ -387,7 +375,8 @@ This node manages the Platform's user interface settings, including environment-
 
 |Node                           | Default or sample value  | Description                                                                                        |
 |-------------------------------|--------------------------|----------------------------------------------------------------------------------------------------|
-| Enable                        | true                                                      | Determines whether the Platform's user interface is enabled.                            |
+| Enable                        | true                                                      | Determines whether admin UIs are enabled. Set to `false` for an [instance without a UI](../Getting-Started/choosing-admin-ui.md#run-a-node-without-a-ui). |
+| RootApp                       | platform <br> admin-shell <br> none                       | Available from Platform 3.1092.0. The app ID of the admin UI that opens at the site root. If empty (default), the installed admin UI with the highest priority opens. `none` leaves the site root without an admin UI. See [Choosing the admin UI](../Getting-Started/choosing-admin-ui.md#choose-what-opens-at-the-site-root). |
 | EnvironmentBanner.Name	      |                                                           |	Optional custom name shown in the environment banner (e.g., **Staging**, **QA**, **Test environment**). |
 | EnvironmentBanner.ThemePreset |prod <br> dev <br> test <br> staging <br> demo <br> default| Defines the color theme of the environment banner. Useful for visually identifying the environment type .|
 
@@ -396,6 +385,7 @@ This node manages the Platform's user interface settings, including environment-
   "VirtoCommerce": {
     "PlatformUI": {
       "Enable": true,
+      "RootApp": "",
       "EnvironmentBanner": {
         "Enable": true,
         "Name": "",
@@ -419,6 +409,28 @@ The **Access** node controls which accounts may enter the admin UI, independentl
 | DeniedPermissions | [] | Accounts whose permissions match this mask are denied entry, for example `xapi:*`. |
 
 <!--platformui-access-end-->
+
+#### SecureSettings
+
+This node configures the fingerprint of [secret settings](../Fundamentals/Security/secret-settings.md). It is available from Platform 3.1119.0.
+
+| Node | Default or sample value | Description |
+| --- | --- | --- |
+| FingerprintEnabled | true<br>false | If set to **false**, API responses do not contain the `valueFingerprint` field. The default is **true**. |
+| FingerprintKey | | The key used to calculate fingerprints. If empty, the Platform generates a key once and stores it. Set the same key on several installations to compare their fingerprints. |
+
+**Example**
+
+```json title="appsettings.json"
+{
+  "VirtoCommerce": {
+    "SecureSettings": {
+      "FingerprintEnabled": true,
+      "FingerprintKey": ""
+    }
+  }
+}
+```
 
 #### Settings
 
@@ -541,6 +553,29 @@ The Reset icon is not displayed when:
 
 
 
+#### StaticFilesSandboxPaths
+
+This node lists the folders with uploaded files that the Platform serves with restrictive headers. It is available from Platform 3.1119.0.
+
+| Node | Default or sample value | Description |
+| --- | --- | --- |
+| StaticFilesSandboxPaths | ["/cms-content", "/assets"] | Request paths of the folders. Files from these folders are served with the `X-Content-Type-Options: nosniff` and `Content-Security-Policy: sandbox` headers, so a document opened from there does not run scripts. Images, styles, fonts and downloads work as before. |
+
+A list in your configuration replaces the default one. If a file system provider uses a custom `PublicUrl`, add its request path and keep the default paths you use. An empty list turns the headers off.
+
+**Example**
+
+```json title="appsettings.json"
+{
+  "VirtoCommerce": {
+    "StaticFilesSandboxPaths": [ "/cms-content", "/assets", "/my-files" ]
+  }
+}
+```
+
+!!! note
+    The setting does not affect files in external storage, such as Azure Blob Storage. If the storage serves files from a domain shared with the Platform, configure the headers there.
+
 #### Stores
 
 This node configures default store settings and domain assignments in the Virto Commerce Platform.
@@ -571,7 +606,8 @@ This node configures the Swagger documentation engine for the Virto Commerce Pla
 
 | Node           | Default or sample value | Description                                                                                   |
 |----------------|-------------------------|-----------------------------------------------------------------------------------------------|
-| Enable         | true                    | Controls whether Swagger is enabled, allowing access to the Swagger UI and API documentation. |
+| Enable         | true<br>false           | Controls whether Swagger is enabled, allowing access to the Swagger UI and API documentation. The default is **true**. Starting with Platform 3.1108.0, the default is **false** in Production mode. |
+| RequireAuthorization | false<br>true     | Available from Platform 3.1124.0. If set to **true**, only administrators and users with the `platform:developer-tools:access` permission can open Swagger UI and the API documents. The default is **false**. |
 
 
 **Example** 
@@ -580,11 +616,20 @@ This node configures the Swagger documentation engine for the Virto Commerce Pla
 {
   "VirtoCommerce": {
     "Swagger": {
-      "Enable": true
+      "Enable": true,
+      "RequireAuthorization": true
     }
   }
 }
 ```
+
+When `RequireAuthorization` is **true**:
+
+* A browser without a session is redirected from **/docs** to the sign-in page of the admin UI. Any other client without credentials gets `401`. A signed-in user without access gets `403`.
+* Scripts and API client generators that read the documents have to send a bearer token, an API key or Basic credentials of an account with access.
+* Customer accounts are refused, unless `Authorization:AllowApiAccessForCustomers` is **true**.
+
+Restart the Platform after you change the value. If a CDN cached the documentation, purge **/docs** and **/apps/{appId}/docs**, for example, **/apps/platform/docs**.
 
 #### Videos
 
@@ -656,6 +701,22 @@ This node configures AI-based document processing services and file upload setti
 }
 ```
 
+
+### AllowedHosts
+
+This node lists the host names the Platform answers to. A request with another `Host` header gets `400`. Include every name the Platform is called by, also by health checks, integrations and the Frontend.
+
+| Node | Default or sample value | Description |
+| --- | --- | --- |
+| AllowedHosts | "admin.example.com;*.example.com" | Host names separated by semicolons. If not set, any host is accepted. |
+
+**Example**
+
+```json title="appsettings.json"
+"AllowedHosts": "admin.example.com;*.example.com"
+```
+
+![Readmore](media/readmore.png){: width="25"} [Host filtering in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/host-filtering)
 
 ### ApiKeyAuthentication
 
@@ -1485,6 +1546,29 @@ This node configures file upload settings, including storage location, upload sc
     ```
 
 
+### ForwardedHeaders
+
+This node lists the reverse proxies whose forwarded headers the Platform trusts. It is available from Platform 3.1116.0 and works when the `ASPNETCORE_FORWARDEDHEADERS_ENABLED` environment variable is `true`.
+
+| Node | Default or sample value | Description |
+| --- | --- | --- |
+| KnownProxies | ["10.0.0.4"] | IP addresses of the trusted proxies. |
+| KnownIPNetworks | ["10.0.0.0/16"] | Networks of the trusted proxies in CIDR notation. |
+
+The Platform applies the `X-Forwarded-For`, `X-Forwarded-Proto` and `X-Forwarded-Host` headers only to requests from the listed addresses. Both lists are empty by default. We recommend listing the proxies in every environment that uses this variable. The Platform does not start if an address or a network is not valid.
+
+!!! warning
+    List the addresses from which the proxies connect to the Platform. If a proxy is missing, the Platform ignores the original scheme and host of its requests, which can cause endless HTTPS redirects and make the Backoffice unavailable. If the proxy address can change, list its network.
+
+**Example**
+
+```json title="appsettings.json"
+"ForwardedHeaders": {
+  "KnownProxies": [ "10.0.0.4" ],
+  "KnownIPNetworks": [ "10.0.0.0/16" ]
+}
+```
+
 ### FrontendSecurity
 
 This node configures frontend security settings.
@@ -1492,14 +1576,26 @@ This node configures frontend security settings.
 |Node                       | Default or sample value  | Description                                                     |
 |---------------------------|--------------------------|-----------------------------------------------------------------|
 |OrganizationMaintainerRole | Organization maintainer | The role that defines permissions for organization maintainers. |
+|InputValidation:NameValidationPattern | `^[\p{L}\p{M}\s'\-\.]+$` | The regular expression for names of people. Set to an empty string to turn the check off. |
+|InputValidation:OrganizationNameValidationPattern | `^[\p{L}\p{M}\p{N}\s'\-\.&#/,()]+$` | The regular expression for organization names. Set to an empty string to turn the check off. |
+|InputValidation:EnableNoHtmlTagsValidation | true<br>false | Rejects HTML tags in text fields, such as the user name, phones and address fields. The default is **true**. |
+|InputValidation:EnableScriptInjectionValidation | true<br>false | Rejects script patterns in the description. The default is **true**. |
+|InputValidation:MaxAddressesPerRequest | 100 | Available from Profile Experience API 3.1035.0. The maximum number of addresses in one `updateMemberAddresses`, `updateContact`, `updateOrganization` or `requestRegistration` request. Set to **0** to turn the limit off. |
+|InputValidation:MaxAddressesPerMember | 1000 | Available from Profile Experience API 3.1035.0. The maximum number of addresses that `updateMemberAddresses` can store for one contact or organization. Set to **0** to turn the limit off. |
 
 **Example**
 
 ```json title="appsettings.json"
 "FrontendSecurity": {
-    "OrganizationMaintainerRole": "Organization maintainer"
+    "OrganizationMaintainerRole": "Organization maintainer",
+    "InputValidation": {
+      "MaxAddressesPerRequest": 100,
+      "MaxAddressesPerMember": 1000
+    }
 }
 ```
+
+![Readmore](media/readmore.png){: width="25"} [Address limits in xProfile](../GraphQL-Storefront-API-Reference-xAPI/Profile/overview.md#input-validation)
 
 
 
@@ -1519,6 +1615,7 @@ This configuration node configures the ASP.NET Core Identity system.
 | Password:RequireNonAlphanumeric           | false               | Indicates whether a non-alphanumeric character is required in user passwords.                                          |
 | Password:RepeatedResetPasswordTimeLimit   | "0:01:0"            | The time span within which a user cannot repeatedly reset their password.                                              |
 | Password:PasswordHistory                  | 0                   | The number of previous passwords a user cannot reuse. Set to 0 to turn the check off. Starting with Platform 3.1108.0, the default is 4 in Production mode. |
+| Password:ResetPasswordBaseUrl             | "https://admin.example.com" | Available from Platform 3.1116.0. The public address of the Platform used in the links of password reset emails. An absolute `http` or `https` address, with an optional path and without a query or fragment. If empty, the Platform detects the address and writes a warning to the log. The Platform does not start if the address is not valid. |
 | User                                      |                     | Configuration settings related to user accounts.                                                                |
 | User:MaxPasswordAge                       | 90                  | Defines the maximum number of days a user can use the same password before being required to change it.<br> Set to 0 to disable the password expiration policy.       |
 | User:RequireUniqueEmail                   | true                | Indicates whether each user must have a unique email address.                                                          |
@@ -1538,7 +1635,8 @@ This configuration node configures the ASP.NET Core Identity system.
       "RequiredLength": 8,
       "RequireDigit": false,
       "RequireNonAlphanumeric": false,
-      "RepeatedResetPasswordTimeLimit": "0:01:0"
+      "RepeatedResetPasswordTimeLimit": "0:01:0",
+      "ResetPasswordBaseUrl": "https://admin.example.com"
     },
     "User": {
       "MaxPasswordAge": 90,
@@ -1551,6 +1649,10 @@ This configuration node configures the ASP.NET Core Identity system.
     }
 ```
 <!--security-end-->
+
+### HtmlToPdf
+
+This node configures the conversion of documents, such as the order invoice, to PDF. For the keys and their defaults, see [Generating PDFs](../Tutorials-and-How-tos/How-tos/generating-pdfs.md).
 
 ### LoginPageUI
 
@@ -1636,6 +1738,7 @@ This node configures the second sign-in factor the [MFA module](/platform/user-g
 | Node | Default or sample value | Description |
 | --- | --- | --- |
 | TwoFactorTokenLifetime | "00:10:00" | How long the second step stays open after the password: the two-factor token of the token endpoint and the two-factor cookie of the Backoffice. |
+| CodeLifetime | "00:05:00" | Available from MFA 3.1011.0. How long a code works after it is sent. The maximum is 6 minutes. Keep it longer than `CodeResendInterval`. The email shows the lifetime to the user. |
 | CodeResendInterval | "00:00:30" | How often a code can be sent to a user by the same provider. Must be shorter than `TwoFactorTokenLifetime`. |
 | MaxCodeAttempts | 3 | How many wrong codes a user can enter within `TwoFactorTokenLifetime`, at the token endpoint and on the Backoffice code screen together. |
 | DisableEnforcement | false | Stops requiring the code whatever the settings say. A recovery switch for an administrator who can't pass the second factor. |
@@ -1646,6 +1749,7 @@ This node configures the second sign-in factor the [MFA module](/platform/user-g
 {
   "MultiFactorAuthentication": {
     "TwoFactorTokenLifetime": "00:10:00",
+    "CodeLifetime": "00:05:00",
     "CodeResendInterval": "00:00:30",
     "MaxCodeAttempts": 3,
     "DisableEnforcement": false
@@ -1711,6 +1815,9 @@ This node enables notification configuration for the Virto Commerce Notification
 | SendGrid:ApiKey                   |                                 | The API key for authenticating to the SendGrid service.                                                        |
 | Notifications:DiscoveryPath       |                                 | Relative folder path in the local file system<br>that will be used to discover notification template files<br>during notification rendering. |
 | Notifications:FallbackDiscoveryPath|                                | Alternative relative folder path in the local file<br>system that will be used to discover alternative template<br>files during notification rendering.<br>Templates found through this path will be used as a backup,<br>in case the templates defined in the<br>**Notifications:DiscoveryPath** setting are not found. |
+| Attachments:MaxSize               | 20971520                        | Available from Notifications 3.1027.0. The maximum size of one attachment in bytes. Set to **0** to turn the limit off. |
+| Attachments:AllowedLocalPaths     | []                              | Available from Notifications 3.1027.0. Folders that local files can be attached from. |
+| Attachments:AllowedInternalHosts  | []                              | Available from Notifications 3.1027.0. Internal hosts that attachments can be downloaded from. |
 
 **Example**
 
@@ -1731,6 +1838,11 @@ This node enables notification configuration for the Virto Commerce Notification
     },
     "SendGrid": {
       "ApiKey": ""
+    },
+    "Attachments": {
+      "MaxSize": 20971520,
+      "AllowedLocalPaths": [],
+      "AllowedInternalHosts": []
     },
     "Notifications:DiscoveryPath": "Templates",
     "Notifications:FallbackDiscoveryPath": ""
@@ -1775,7 +1887,7 @@ The Payments node configures various payment gateway integrations for the Virto 
 
 This node configures the Authorize.Net payment gateway integration, enabling secure payment processing using Accept.js and the Authorize.Net API. Confidential Authorize.Net account settings should be configured in appsettings.json.
 
-![Readmore](media/readmore.png){: width="25"} [Configuring non-confidential settings](/platform/user-guide/latest/authorize-net/manage-authorize-net-module#configure-settings)
+![Readmore](media/readmore.png){: width="25"} [Configuring non-confidential settings](/platform/user-guide/latest/authorize-net/settings)
 
 
 <!--authorize-net-start-->
@@ -2668,7 +2780,7 @@ This node configures security-related HTTP headers in the Virto Commerce Platfor
 | Node           | Default or sample value | Description                                                                                                       |
 |----------------|-------------------------|-------------------------------------------------------------------------------------------------------------------|
 | FrameOptions   | "Deny"                  | Specifies the `X-Frame-Options` header configuration. Allowed values are `Deny` (default), `SameOrigin`, or a custom URI.|
-| FrameAncestors | "None"                  | Configures the `FrameAncestors` directive within the `Content-Security-Policy` header. Allowed values are `None` (default), `Self`, or a custom URI. |
+| FrameAncestors | "Self"                  | Configures the `frame-ancestors` directive within the `Content-Security-Policy` header. Allowed values are `None`, `Self`, or a custom URI. The **appsettings.json** file of the Platform sets `Self`. If the key is missing, `None` is used. |
 
 `FrameOptions` and `FrameAncestors` are the only configurable security headers. Other `Content-Security-Policy` directives, for example, `script-src`, `default-src`, or `connect-src`, are not exposed here; set them at the reverse proxy or CDN if you need them.
 
@@ -2676,14 +2788,23 @@ This node configures security-related HTTP headers in the Virto Commerce Platfor
 
 ```json title="appsettings.json"
 {
-  "VirtoCommerce": {
-    "SecurityHeaders": {
-      "FrameOptions": "Deny",
-      "FrameAncestors": "None"
-    }
+  "SecurityHeaders": {
+    "FrameOptions": "Deny",
+    "FrameAncestors": "Self"
   }
 }
 ```
+
+### SecurityPosture
+
+This node configures the [Security Posture module](/platform/user-guide/latest/security-posture/overview) 3.1100.0 and higher.
+
+| Node | Default or sample value | Description |
+| --- | --- | --- |
+| SelfUrl | "https://admin.example.com" | The address the module uses to reach its own Platform, for example behind a proxy. If empty, the module uses the first address the server listens on. |
+| Guard:Operators | [] | User names of the permanent operators of Security Guard. Restart the Platform after you change the list. |
+| Notifications:BackofficeUrl | "https://admin.example.com" | The back office address for links in security emails. Takes precedence over the module setting. Empty by default. |
+| Feeds:PrivateSasToken | | The SAS URL of the private security advisories feed, as provided by Virto Commerce. Keep it in a secret store. |
 
 ### SEO
 
@@ -2750,6 +2871,42 @@ This node configures the Serilog logging library, allowing customization of logg
 }
 ```
 
+
+### SignInMethodDefaults
+
+This node sets which [sign-in methods](/platform/user-guide/latest/security/sign-in-methods) are on by default for each account type. It is available from Platform 3.1123.0.
+
+| Node | Default or sample value | Description |
+| --- | --- | --- |
+| {account type}:{method} | true<br>false | Turns the method on or off for accounts of this type. |
+| *:{method} | true<br>false | Applies to every account type that has no value of its own for the method. |
+
+A method without a value is on. Account types and method names are not case-sensitive. An account without a type is treated as **Customer**.
+
+**Example**
+
+```json title="appsettings.json"
+"SignInMethodDefaults": {
+  "Manager": {
+    "Password": false
+  },
+  "*": {
+    "Password": true
+  }
+}
+```
+
+In this example, managers cannot sign in with a password, unless an administrator turns it on for their account.
+
+Keep in mind the following:
+
+* A value set for an account takes precedence over the default.
+* Administrators are not affected by the defaults.
+* A changed default does not remove passwords and does not end open sessions.
+* If **Password** is off by default for an account type, accounts of this type cannot be created with a password. For the **Customer** type, this also blocks registration with a password on the Frontend.
+* Before you turn a method off, make sure the accounts have another one they can use. For example, OTP works only for customers on the Frontend, so it does not replace the password for managers.
+* The Platform does not start if every method of an account type is off. A method name that is not installed is reported as a warning in the log.
+* If you renamed the password method in `PasswordLogin:AuthenticationType`, use the new name.
 
 ### Tax
 
@@ -2835,36 +2992,29 @@ The Intent Search module uses Weaviate as its vector database for semantic searc
 This node configures the UCP protocol adapter.
 
 <!--ucp-start-->
-This configuration node configures the UCP protocol adapter. It sets the default store context, the public UCP URLs, and the checkout handoff behavior.
+This configuration node configures the UCP protocol adapter. Starting with UCP 3.1011.0, the store, its URL, and its settings replace most of the keys. Except for `PublicOrigin`, the obsolete keys work as a fallback, and the Platform logs a warning at startup for each one.
 
 | Node | Default or sample value | Description |
 | ------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------- |
-| DefaultStoreId | "store-acme" | Virto Commerce Store ID used when the client does not pass `store_id`. Use the exact Store ID, not the display name. |
-| DefaultCurrency | "USD" | Default currency code for catalog, cart, and checkout operations. |
-| DefaultCultureName | "en-US" | Default culture, for example `en-US`. |
-| UcpBaseUrl | "https://store.example.com/ucp/v1" | Public base URL of the UCP API published in the discovery profile. |
-| StorefrontOrigin | "https://store.example.com" | Fallback Frontend origin for hosted checkout URLs in environments without Store URLs. |
-| HandoffUrlTemplate | "https://store.example.com/checkout?ucp_session={token}" | Explicit override for the hosted checkout handoff URL. `{token}` is replaced with the `ucp_session` token. |
-| HandoffTokenTtlMinutes | 15 | Absolute expiration of temporary checkout handoff sessions in the distributed cache. |
-| AnonymousCatalog | true | Allows anonymous catalog search and product detail requests. |
-| Observability.InputCaptureMode | "ErrorsOnly" | Controls when request and response payloads are attached to traces. `ErrorsOnly` captures input only for failed operations. |
-| Observability.EnableApplicationInsightsCompatibilityBridge | false | Emits UCP dependency telemetry in the legacy Application Insights shape in addition to OpenTelemetry. Keep disabled for plain OpenTelemetry setups to avoid duplicate UCP dependencies. |
+| DefaultStoreId | "store-acme" | Obsolete starting with UCP 3.1011.0. The store is found by the host of the request. For other hosts, use `VirtoCommerce:Stores:DefaultStore`. |
+| DefaultCurrency | "USD" | Obsolete starting with UCP 3.1011.0. The default currency of the store is used. |
+| DefaultCultureName | "en-US" | Obsolete starting with UCP 3.1011.0. The default language of the store is used. |
+| UcpBaseUrl | "https://store.example.com/ucp/v1" | Obsolete starting with UCP 3.1011.0. The URL of the store is used. |
+| StorefrontOrigin | "https://store.example.com" | Obsolete starting with UCP 3.1011.0. The URL of the store is used. |
+| PublicOrigin | "https://store.example.com" | Obsolete starting with UCP 3.1011.0. Use the URL of the store or `MCP:Scopes:ucp:PublicOrigin`. Until you remove the key, it overrides the URL of every store in the discovery profile and in the token audience. |
+| HandoffUrlTemplate | "https://store.example.com/checkout?ucp_session={token}" | Obsolete starting with UCP 3.1011.0. Use the `UCP.CheckoutUrlTemplate` store setting. |
+| HandoffTokenTtlMinutes | 15 | Obsolete starting with UCP 3.1011.0. Use the `UCP.CheckoutLinkLifetimeMinutes` store setting. |
+| AnonymousCatalog | true | If set to **false**, the MCP endpoint asks buyers to sign in from the first request, even if the store allows anonymous users. It does not restrict the REST API.<br>The default is **true**. |
+| Observability.InputCaptureMode | "ErrorsOnly" | Defines when selected input values of an operation are written to logs and traces: `ErrorsOnly` (default), `Always`, or `None`. |
+| Observability.EnableApplicationInsightsCompatibilityBridge | false | Removed in UCP 3.1011.0. |
 
 **Example**
 
 ```json title="appsettings.json"
 "UCP": {
-  "DefaultStoreId": "store-acme",
-  "DefaultCurrency": "USD",
-  "DefaultCultureName": "en-US",
-  "UcpBaseUrl": "https://store.example.com/ucp/v1",
-  "StorefrontOrigin": "https://store.example.com",
-  "HandoffUrlTemplate": "https://store.example.com/checkout?ucp_session={token}",
-  "HandoffTokenTtlMinutes": 15,
   "AnonymousCatalog": true,
   "Observability": {
-    "InputCaptureMode": "ErrorsOnly",
-    "EnableApplicationInsightsCompatibilityBridge": false
+    "InputCaptureMode": "ErrorsOnly"
   }
 }
 ```
@@ -2898,6 +3048,16 @@ When a store has a custom **Store asset URL**, the Platform rebases absolute ass
 <!--storeassets-end-->
 
 ![Readmore](media/readmore.png){: width="25"} [Store query](../GraphQL-Storefront-API-Reference-xAPI/Store/queries/store.md)
+
+### Webhooks
+
+This node configures the [Webhooks module](/platform/user-guide/latest/webhooks/overview) 3.1009.0 and higher.
+
+| Node | Default or sample value | Description |
+| --- | --- | --- |
+| AllowedInternalHosts | ["erp.example.local"] | Host names or IP addresses of internal receivers. Other receivers must have a public address. Empty by default. |
+| ExcludedPayloadProperties | [] | Names of the properties that are never sent, at any level of the payload. Added to the built-in list. |
+| ExcludedPayloadPaths | {} | JSON paths that are never sent, grouped by the full name of the entity type. Use `*` for all types. Added to the built-in list. |
 
 ## Hierarchic keys and separators
 

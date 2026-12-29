@@ -19,6 +19,7 @@ nav:
                 - Searching and Filtering Lists: admin-shell/searching-and-filtering.md
                 - Customizing Dashboard: admin-shell/dashboard-editor.md
                 - Running Background Jobs: admin-shell/background-jobs.md
+                - Viewing My Notifications: admin-shell/my-notifications.md
           - <b>Catalog</b>:
                 - Overview: catalog/overview.md
                 - Managing Catalogs:
@@ -62,12 +63,14 @@ nav:
                 - Overview: inventory/overview.md
                 - Managing Inventory: inventory/managing-inventory.md
                 - Managing Fulfillment Centers: inventory/managing-fulfillment-centers.md
+                - Which Location Fulfills Order: inventory/which-location-fulfills-order.md
                 - Settings: inventory/settings.md
           - <b>Orders</b>:
                 - Overview: order-management/overview.md
                 - Order Information: order-management/main-objects.md
                 - Order Processing Scenarios:
                       - Managing Documents: order-management/managing-documents.md
+                      - Shipping from Several Warehouses: order-management/shipping-from-several-warehouses.md
                       - Tracking Order Changes: order-management/tracking-order-changes.md
                       - Managing Returns: order-management/managing-returns.md
                       - Sending Order Information to AvaTax: order-management/sending-order-information-to-avatax.md
@@ -79,6 +82,7 @@ nav:
           - <b>Contacts</b>:
                 - Overview: contacts/overview.md
                 - Managing Companies and Contacts: contacts/managing-contacts.md
+                - Company Hierarchies: contacts/company-hierarchies.md
                 - Managing Organization-Scoped Roles: contacts/managing-organization-roles.md
                 - Managing Organization Membership Status: contacts/managing-organization-membership-status.md
                 - Filtering Options: contacts/filtering-options.md
@@ -355,6 +359,7 @@ nav:
           - Security:
                 - Overview: security/overview.md
                 - Managing User Accounts: security/managing-users.md
+                - Managing Sign-in Methods: security/sign-in-methods.md
                 - Roles and Permissions:
                       - Managing Roles and Permissions: security/roles-and-permissions.md
                       - Administrator: security/administrator.md
@@ -367,6 +372,13 @@ nav:
                 - Managing Active Sessions: security/active-sessions.md
                 - Sign-in Log: security/sign-in-log.md
                 - Settings: security/settings.md
+          - Security Posture:
+                - Overview: security-posture/overview.md
+                - Setting Up Security Posture: security-posture/set-up-security-posture.md
+                - Managing Findings and Approvals: security-posture/findings-and-approvals.md
+                - Security Guard: security-posture/security-guard.md
+                - Compliance and Rules: security-posture/compliance-and-rules.md
+                - Settings: security-posture/settings.md
           - SEO:
                 - Overview: seo/overview.md
                 - Managing SEO: catalog/managing-SEO.md
@@ -389,6 +401,7 @@ nav:
           - SQL Queries:
                 - Overview: sql-queries/overview.md
                 - Running Queries: sql-queries/running-queries.md
+                - Security and Upgrade: sql-queries/security-and-upgrade.md
           - Subscription:
                 - Overview: subscription/overview.md
                 - Enabling Subscriptions: subscription/enabling-subscriptions.md

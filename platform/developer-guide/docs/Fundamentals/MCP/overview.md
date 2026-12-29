@@ -23,9 +23,12 @@ A scope is an MCP endpoint for one kind of agent. Only the tools, prompts, and r
 | Scope | Endpoint | Registered by | Who connects |
 | --- | --- | --- | --- |
 | `admin` | `/admin/mcp` | MCP module | Back-office users. Each user sees the tools their permissions allow. |
-| `ucp` | `/ucp/mcp` | [UCP module](../UCP/overview.md) 3.1011.0 and higher | Buyers and shopping agents. |
+| `ucp` | `/ucp/mcp` | [UCP module](../UCP/overview.md) 3.1011.0 and higher | Buyers and shopping agents, anonymous or signed in. |
+| Custom | `/{scope}/mcp` | Any module | Defined by the scope. |
 
-A module can [register its own scope](building-toolsets.md#add-scope). It is served at `/{scope}/mcp` and, if configured, at `/mcp` on its own host.
+A module can [register its own scope](building-toolsets.md#add-scope). The MCP module itself registers only `admin`. The `vendor` name is reserved for the vendor portal, but no released module serves `/vendor/mcp` yet.
+
+Any scope can also be served at `/mcp` on its own host, set in `MCP:Scopes:{scope}:Hosts`. The two addresses are separate OAuth resources: a token issued for one is not accepted at the other.
 
 Endpoints are stateless. The scope and the user are resolved for every request, so several Platform instances need no session affinity.
 
@@ -33,7 +36,7 @@ Endpoints are stateless. The scope and the user are resolved for every request, 
 
 MCP endpoints accept only bearer tokens issued by the Platform for this endpoint, to an OAuth client, for a signed-in user. Cookies, API keys, basic authentication, and tokens of the client credentials grant are not accepted.
 
-An anonymous request to a scope that requires a user gets `401` with a link to the protected resource metadata:
+The `ucp` scope also serves anonymous requests. An anonymous request to a scope that requires a user gets `401` with a link to the protected resource metadata:
 
 ```http
 GET /.well-known/oauth-protected-resource/{scope}/mcp
@@ -44,7 +47,7 @@ The metadata starts the OAuth flow in the MCP client: sign-in, [consent](../Secu
 An agent becomes an OAuth client in one of two ways:
 
 * It [registers itself](../Security/authentication/oauth-sign-in-and-consent.md#clients-that-register-themselves). The Platform accepts its token only at its MCP endpoint.
-* An administrator [registers it as an OAuth application](https://docs.virtocommerce.org/platform/user-guide/security/oauth-applications/#register-ai-agent).
+* An administrator [registers it as an OAuth application](/platform/user-guide/latest/security/oauth-applications/#register-ai-agent).
 
 !!! warning
     The Platform does not check the audience of a token issued to an agent that an administrator registered. The REST API and GraphQL accept such a token too, with the permissions of the user. Approval, confirmation, tool switches, and the MCP audit apply only to calls made through MCP. They protect against mistakes of the agent, not against someone who holds the token.

@@ -14,9 +14,27 @@ This section covers the errors you are most likely to hit when working with xAPI
 
 ## Inspecting requests in Application Insights
 
-By default, all GraphQL requests are sent via the HTTP `POST /graphql` endpoint, and all information about the request is included in the POST request body. As a result, the ability to see in [Application Insights](../Fundamentals/Logging/application-insights.md) which query or mutation was executed is lost.
+By default, all GraphQL requests are sent via the HTTP `POST /graphql` endpoint, and all information about the request is included in the POST request body. To show in [Application Insights](../Fundamentals/Logging/application-insights.md) which query or mutation was executed, the xAPI module records each request under its operation name, for example, `POST graphql/GetProduct`.
 
-By overriding the default GraphQL executor, you can send custom telemetry to Application Insights and see which mutation or query was executed and which errors, if any, were handled by GraphQL.
+Give every operation a name, so you can find it in the list. Starting with xAPI 3.1036.0, operations without a name are recorded as `POST graphql`. Earlier versions do not send them to Application Insights. Errors that GraphQL handled are attached to the request as exceptions.
+
+Starting with version 3.1031.0, the xAPI module writes this data to the OpenTelemetry activity of the request, so other OpenTelemetry exporters receive it too. This version is required for the Application Insights module 3.1007.0 and higher.
+
+In xAPI 3.1036.0 and higher, each request has the following tags. This version requires Platform 3.1113.0 or higher.
+
+| Tag | Content |
+| --- | --- |
+| `graphql.operation.name` | The name of the operation. |
+| `graphql.operation.type` | `query`, `mutation` or `subscription`. |
+| `graphql.operation.root_fields` | The root fields of the operation, for example `products`. |
+| `graphql.request.operation_name` | The operation name sent by the client. Present only if the operation cannot be determined from the request. |
+| `graphql.batch.size` | The number of operations in a batched request. |
+| `graphql.error.codes` | The error codes of a failed request. |
+
+Requests that only read the schema and have no errors are not sent to Application Insights.
+
+!!! note
+    After the upgrade from an earlier version, check dashboards and alerts that use request names. Unnamed operations now appear in the list, and a request sent with the GET method is named `GET graphql/{operation name}`.
 
 * The general list of requests can be seen in the **Performance** tab:
 

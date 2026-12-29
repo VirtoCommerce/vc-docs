@@ -12,11 +12,14 @@ For example, `"color_primary_50": "#f6f1ef"` becomes `--color-primary-50: #f6f1e
 
 You can use the following presets as a base to create own presets:
 
-* The [default preset](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/assets/presets/mercury.json): Uses the base palette without additional variables.
-* The [Coffee](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/assets/presets/coffee.json), [Black-Gold](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/assets/presets/black-gold.json), [Purple-Pink](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/assets/presets/purple-pink.json), [Watermelon](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/assets/presets/watermelon.json) presets: Redefine palettes and may introduce additional variables if needed.
+* The [default preset](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/ui-kit/presets/mercury.json): Uses the base palette without additional variables.
+* The [Coffee](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/ui-kit/presets/coffee.json), [Black-Gold](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/ui-kit/presets/black-gold.json), [Purple-Pink](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/ui-kit/presets/purple-pink.json), [Watermelon](https://github.com/VirtoCommerce/vc-frontend/blob/dev/client-app/ui-kit/presets/watermelon.json) presets: Redefine palettes and may introduce additional variables if needed.
 
 !!! note
-    Dark mode is available for **Mercury** (default), **Coffee**, **Watermelon**, **Black-Gold**, **Red** themes.
+    All stock presets have a dark version, for example **coffee.dark.json** for **coffee.json**.
+
+!!! note
+    In Frontend version 2.64.0 and higher, the stock presets are in **client-app/ui-kit/presets**. Keep your own presets in **client-app/assets/presets**, and add them to `presets` and `darkPresets` in **index.ts** in the same folder.
 
 !!! note
     You can use AI to create color palettes - ask it to generate colors for an e-commerce website in JSON format based on presets. 
@@ -32,6 +35,12 @@ Below is the breakdown of some variables:
 
 ![Variables](media/colors-explanation.png)
 
+
+## Designs
+
+Presets define colors. The shape of the elements, spacing, and fonts come from a design. Besides the default `classic` design, the Frontend has the `soft` design with rounded elements.
+
+![Readmore](media/readmore.png){: width="25"} [Frontend designs](designs.md)
 
 ## Border radius configuration
 
@@ -79,5 +88,5 @@ Component styles follow the **BEM methodology**. To avoid merge conflicts and ke
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../customization-overview">← Customization overview</a>
-    <a href="../functionality-customization">Functionality customization →</a>
+    <a href="../designs">Frontend designs →</a>
 </div>

@@ -46,6 +46,8 @@ Prefer the header: URLs are often written to access and proxy logs. To accept ke
 
 ## Manage API keys through REST API
 
+Starting with Platform 3.1123.0, creating, updating and replacing the API keys of another user also requires the `platform:security:update:credentials` permission for the account type of the key's owner.
+
 | Endpoint | Permission | Result |
 | -------- | ---------- | ------ |
 | `GET /api/platform/security/users/{userId}/apikeys` | | The user's keys; `apiKey` holds the hint, never the key or the hash. |

@@ -12,6 +12,11 @@ A member's effective permissions are the union of three role sources, re-evaluat
 
 In this article we are going to explore the organization and membership roles assigned via the Contacts module.
 
+Starting with the Customer module 3.1039.0, changing organization or membership roles requires the `platform:security:update:role` permission for every role you add or remove. See [Limit role assignment with scopes](../security/roles-and-permissions.md#limit-role-assignment-with-scopes). The module requires Platform 3.1113.0 or higher.
+
+!!! warning
+    When a whitelist with at least one role is saved in the Platform **Settings**, roles outside it cannot be added. Organization roles outside a saved **Organization roles whitelist** also stop giving permissions to the members, even if they were assigned before the upgrade. Check the whitelist before you upgrade.
+
 ## Assign organization-level role
 
 To assign a role to every employee of an organization at once:
@@ -126,6 +131,6 @@ The xAPI applies the same whitelist. When an organization member invites a user 
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../managing-contacts">← Managing companies and contacts</a>
+    <a href="../company-hierarchies">← Company hierarchies</a>
     <a href="../filtering-options">Filtering options →</a>
 </div>

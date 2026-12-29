@@ -84,5 +84,5 @@ Virto Commerce does not publish a Helm chart for self-managed Kubernetes. To run
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../system-requirements">← System requirements</a>
-    <a href="../Installation-Guide/windows">Installation on Windows →</a>
+    <a href="../production-and-development-modes">Production and Development modes →</a>
 </div>

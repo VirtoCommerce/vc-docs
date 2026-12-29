@@ -84,9 +84,25 @@ In Admin Shell, the notification opens the job progress page with the counts, th
 | Queue | Routes the job to a dedicated queue and worker pool. |
 | ReportProgress | Streams progress to the Admin UI. |
 | ProgressNotificationId | Reports into an existing notification instead of creating a new one. The caller owns that notification, and the job never closes it. In-process callers only: the REST enqueue endpoint refuses it. |
-| UniqueKey | Deduplication hint, honored by engines that support it. |
+| UniqueKey | Deduplication hint for custom engines. The Hangfire, RabbitMQ, and In-Memory engines do not deduplicate jobs. |
+| MaxRetryAttempts | Overrides the number of retries for this job. |
 
-Retries are configured globally through `VirtoCommerce:BackgroundJobs:MaxRetryAttempts`.
+By default, the number of retries is set globally through `VirtoCommerce:BackgroundJobs:MaxRetryAttempts`.
+
+!!! note
+    A job can run more than once, for example after a lost connection to the broker. Make your handlers idempotent.
+
+## Handle enqueue errors
+
+With the RabbitMQ engine and Background Jobs module 3.1058.0 and higher, `Enqueue` can throw the following exceptions:
+
+| Exception | Reason |
+| --- | --- |
+| `IOException` | The broker is not available. The job is not accepted. |
+| `TimeoutException` | The broker did not confirm the job within 30 seconds. The broker can still accept the job later. |
+| `JobPayloadTooLargeException` | The message exceeds the size limit of the broker. `MessageSize` contains its size. Pass IDs instead of large objects in the payload. |
+
+If the job must not be lost, catch these exceptions and enqueue the job again later.
 
 ## Static enqueue
 

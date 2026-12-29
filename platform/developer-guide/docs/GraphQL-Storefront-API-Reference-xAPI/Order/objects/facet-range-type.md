@@ -25,5 +25,5 @@ This type represents a range within a facet used for filtering search results ba
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../facet-term-type">← FacetTermType</a>
-    <a href="../../mutations/change-purchase-order-number">ChangePurchaseOrderNumber mutation →</a>
+    <a href="../PurchasedProductConnection">PurchasedProductConnection →</a>
 </div>

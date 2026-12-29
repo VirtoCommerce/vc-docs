@@ -161,5 +161,5 @@ To store extra data on pricing entities, use the standard extensibility framewor
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../overriding-rounding-policy">← Overriding rounding policy </a>
-    <a href="../feature-flags">Using feature flags →</a>
+    <a href="../real-time-erp-pricing">Real-time ERP pricing →</a>
 </div>

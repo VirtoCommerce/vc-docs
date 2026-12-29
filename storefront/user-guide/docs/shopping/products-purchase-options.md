@@ -1,11 +1,11 @@
 # Options for Buying Products
 
-In our Frontend Application, buyers have the following options to purchase products:  
+In the Frontend, buyers have the following options to purchase products:  
 
 * [Quick purchase from the product list.](#purchase-from-product-list)
 * [Choosing the required product variation.](#choose-from-product-variations)
 * [Customizing products.](#configure-products)
-* [Buying products from the the loyalty catalog.](#buy-products-from-loyalty-catalog)
+* [Buying products from the loyalty catalog.](#buy-products-from-loyalty-catalog)
 
 ## Purchase from product list
 
@@ -34,17 +34,11 @@ For products available in multiple colors, the frontend provides a multicolor se
 
 ## Configure products
 
-Users adapt products to their preferences by configuring available options, such as selecting decorations for a cake or features for a bike, by clicking the **Customize** button. Below are some basic features:
+Users adapt products to their preferences, such as selecting decorations for a cake or features for a bike, by clicking the **Customize** button and choosing options on the product page. The price follows the selected options. Configurations can be [compared](compare-products.md) with each other or with other products. After the product is added to the cart, it remains editable:
 
-* Some options are required, i.e. users must select one of the available options when configuring the product. 
-* A **None** option allows users to skip selecting an option for that section when configuring their product.
-* Some options are set as default. This provides a clear starting point for selections.
-* In the text message widget, users can either enter custom text or select from predefined options while personalizing their products. This can be used for messages on postcards, engravings on rings, greetings on cakes, and more. 
-* Users can also upload files for further customization. This feature can be used to print a logo on the ordered product.
-* Products configurations can be [compared](compare-products.md) with each other or with other products. 
-* After the product is added to cart, it remains editable:
+![Configurable product](../media/configurator-tiles.png)
 
-<div> <script async src="https://js.storylane.io/js/v2/storylane.js"></script> <div class="sl-embed" style="position:relative;padding-bottom:calc(49.22% + 25px);width:100%;height:0;transform:scale(1)"> <iframe loading="lazy" class="sl-demo" src="https://virtocommerce.storylane.io/demo/lcuk7k9sukin?embed=inline" name="sl-embed" allow="fullscreen" allowfullscreen style="position:absolute;top:0;left:0;width:100%!important;height:100%!important;border:1px solid rgba(63,95,172,0.35);box-shadow: 0px 0px 18px rgba(26, 19, 72, 0.15);border-radius:10px;box-sizing:border-box;"></iframe> </div> </div>
+![Readmore](../media/readmore.png){: width="25"} [Configurable products](configurable-products.md)
 
 ## Buy products from loyalty catalog
 
@@ -67,5 +61,5 @@ If your store runs a loyalty program, you can buy products with the points you h
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../../account/company-members">← Company members</a>
-    <a href="../searching-for-products">Search options →</a>
+    <a href="../configurable-products">Configurable products →</a>
 </div>

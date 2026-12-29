@@ -20,7 +20,12 @@ Managing promotions includes:
 
 	![fields](media/create-promotion.png){: style="display: block; margin: 0 auto;" }
 
+1. Optionally, set **Start date** and **Expiration date**. Without a start date, the promotion becomes active immediately. Without an expiration date, it is active until you deactivate it.
 1. Click **Create** to save the changes. 
+
+With Marketing module 3.1014.0 and higher, the expiration date cannot be earlier than the start date. The calendar does not let you select earlier days. If you type an earlier date, a message appears, and you cannot save the promotion until you correct it:
+
+![Expiration date validation](media/promotion-dates-validation.png){: style="display: block; margin: 0 auto;" }
 
 Your newly created promotion appears in the promotions list and on the Frontend:
 
@@ -68,7 +73,7 @@ To edit a promotion:
 1. Click **Marketing** in the main menu.
 1. In the next blade, click **Promotions**.
 1. Click the required promotion in the **Promotions** blade.
-1. In the next blade, edit the required fields. 
+1. In the next blade, edit the required fields. The expiration date cannot be earlier than the start date.
 1. Click **Save** to save the changes.
 
 The modifications have been saved.

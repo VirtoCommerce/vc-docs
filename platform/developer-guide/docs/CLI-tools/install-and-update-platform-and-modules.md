@@ -101,6 +101,9 @@ To update Platform and modules to the latest available (edge) versions, run:
 vc-build update -edge
 ```
 
+!!! warning
+    `vc-build update` does not add new modules, except for required dependencies. When you update to Platform 3.1092.0 or higher, add the **VirtoCommerce.AdminAngularJs** module. Otherwise, the back office is not available. See [Upgrade to Platform 3.1092.0 or higher](../Getting-Started/choosing-admin-ui.md#upgrade-to-platform-310920-or-higher).
+
 ## Install custom modules
 
 Custom modules are defined in the **vc-package.json** manifest. Virto Commerce supports multiple module sources — both public and private. When working with private or authenticated sources, you may need to provide access tokens or credentials using specific command-line parameters.

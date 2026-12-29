@@ -19,5 +19,5 @@ Your modifications have been applied.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../sign-in-log">← Sign-in log</a>
-    <a href="../../intent-search/overview">Intent Search module overview →</a>
+    <a href="../../security-posture/overview">Security Posture module overview →</a>
 </div>

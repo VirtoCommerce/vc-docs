@@ -10,11 +10,12 @@ Our Frontend provides the following ways to find products:
 
 Enter keywords, SKU numbers, or other product attributes in the search bar. Use filters (facets) such as category, brand, price, and availability to refine results. 
 
-For example, when searching for books, you can narrow your selection by author, course, or price. For additional precision, you can filter results based on product availability, indicated by the **Show in stock** checkbox. Search results can be sorted:
+For example, when searching for books, you can narrow your selection by author, course, or price. For additional precision, you can filter results based on product availability, with the **In stock** switch above the results. On smaller screens and in Frontend versions before 2.65.0, it is the **Show in stock** checkbox. Search results can be sorted:
 
-* Alphabetically.
+* By relevance (**Featured**).
 * By price.
 * By date.
+* Alphabetically. In Frontend version 2.65.0 and higher, this order is offered only on small screens and with horizontal filters.
     
 ![facet search](../media/faceted-search.png){: style="display: block; margin: 0 auto;" }
 
@@ -91,6 +92,6 @@ If no search results are found or a selected combination of filters returns no p
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../products-purchase-options">← Company members</a>
+    <a href="../configurable-products">← Configurable products</a>
     <a href="../back-in-stock-notifications">Back-in-stock notifications →</a>
 </div>

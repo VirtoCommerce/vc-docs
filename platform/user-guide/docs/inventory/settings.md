@@ -38,6 +38,6 @@ The modifications have been applied.
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../managing-fulfillment-centers">← Managing fulfillment centers</a>
+    <a href="../which-location-fulfills-order">← Which location fulfills order</a>
     <a href="../../order-management/overview">Order module overview →</a>
 </div>

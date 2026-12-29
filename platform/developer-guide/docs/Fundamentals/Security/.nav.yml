@@ -7,4 +7,5 @@ nav:
   - extensions
   - Security in Depth: security-in-depth.md
   - Password Management: passwords-management.md
+  - Secret Settings: secret-settings.md
   - Configuration: configuration.md

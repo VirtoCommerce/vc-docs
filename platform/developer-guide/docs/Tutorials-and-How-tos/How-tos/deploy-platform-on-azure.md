@@ -45,6 +45,9 @@ The following resources will be created during deployment:
     
     ![Deploy to azure](media/sign-in-page.png)
 
+    !!! note
+        If you see the **No admin UI is installed on this instance** message instead of the sign-in page, [install an admin UI module](../../Getting-Started/choosing-admin-ui.md#restore-a-missing-back-office).
+
 1. After the database initialization is complete, Virto Commerce offers you to install sample data. Select this if required. The sample data can be a good starting point to launch a demo Frontend Application and play around with the Platform:
 
     ![Choose sample data type](media/choose-sample-data-type.png)

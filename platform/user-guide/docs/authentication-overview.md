@@ -14,6 +14,12 @@ Each way is delivered as its own module, and each is configured differently:
 !!! note
     Google SSO, Azure AD, Passkeys, and OTP replace the password at sign-in. You turn each of them on or off per store in the **Authentication** widget. OTP is listed there starting with OTP module 3.1003.0. MFA doesn't replace the password: it adds a code after it, and is also configured in its own settings.
 
+## Sign-in methods of one account
+
+Starting with Platform 3.1123.0, you can also turn sign-in methods on or off for a single account. On the Frontend, a user can sign in with a method only if it is on both in the store and in the account.
+
+![Readmore](media/readmore.png){: width="25"} [Managing sign-in methods](security/sign-in-methods.md)
+
 <br>
 <br>
 ********

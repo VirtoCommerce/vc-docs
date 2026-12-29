@@ -46,9 +46,17 @@ The diagram below illustrates the interconnections among various key entities wi
 With the Orders module, you can:
 
 * [Manage shipment, payment, and refund documents](managing-documents.md)
+* [Ship one order from several warehouses](shipping-from-several-warehouses.md)
 * [Manage returns](managing-returns.md)
 * [Send order information to Avalara](sending-order-information-to-avatax.md)
 * [Track order changes](tracking-order-changes.md)
+
+## Orders from every channel in one customer portal
+
+Orders created through the Orders API, for example, from EDI or a customer service system, appear in the customer's order history on the Frontend. They are listed next to the orders placed online. Save each order with the customer's user and company, so that it appears in the right account.
+
+!!! note
+    The order history on the Frontend needs order indexing. [Set `Search:OrderFullTextSearchEnabled` to `true`](/platform/developer-guide/latest/GraphQL-Storefront-API-Reference-xAPI/getting-started) in the Platform configuration.
 
 
 <br>
