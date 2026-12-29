@@ -59,6 +59,6 @@ For installation and configuration, see [MCP module](https://docs.virtocommerce.
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../contentful/overview">← Contentful module overview</a>
+    <a href="../../ai/settings">← AI module settings</a>
     <a href="../connect-an-agent">Connecting AI agent →</a>
 </div>

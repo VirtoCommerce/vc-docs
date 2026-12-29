@@ -154,6 +154,11 @@ nav:
                       - Settings: sanity/settings.md
                 - Contentful:
                       - Overview: contentful/overview.md
+          - AI:
+                - Overview: ai/overview.md
+                - Connecting to Virto OZ: ai/connecting-virto-oz.md
+                - Using Virto OZ: ai/using-virto-oz.md
+                - Settings: ai/settings.md
           - AI Agents (MCP):
                 - Overview: mcp/overview.md
                 - Connecting AI Agent: mcp/connect-an-agent.md

@@ -31,5 +31,5 @@ With the Contentful module, you can:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../../sanity/overview">← Sanity module overview</a>
-    <a href="../../mcp/overview">MCP module overview →</a>
+    <a href="../../ai/overview">AI module overview →</a>
 </div>
