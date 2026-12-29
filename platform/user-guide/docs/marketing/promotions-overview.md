@@ -12,7 +12,7 @@ Promotions can be store-specific or shared across multiple stores.
 
 Managing promotions includes:
 
-* [Creating promotions.](managing-promotions.md#creating-new-promotion)
+* [Creating promotions.](managing-promotions.md#create-new-promotion)
 * [Configuring promotion rules.](promotion-rules.md)
 * [Setting promotion combination policies.](combining-active-promotions.md)
 

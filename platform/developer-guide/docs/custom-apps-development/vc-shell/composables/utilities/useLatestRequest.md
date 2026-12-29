@@ -147,4 +147,4 @@ try {
 ## Related
 
 - [useAsync](./useAsync.md) — loading state, error state and error notifications for a single call
-- [useLoading](./useLoading.md) — aggregates several loading flags
+- [useLoading](../ui-state/useLoading.md) — aggregates several loading flags

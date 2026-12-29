@@ -80,7 +80,7 @@ After your product has been approved by an Operator Portal manager it appears in
 
     ![Add offer to own product](media/add-offer-to-own-product.gif)
 
-Your offer has been added to the product. All vendor-created product offers are stored in the **Offers** section of the main menu, where they can be easily managed. Another way to add offers to your products is described [here](offers.md#add-offers-to-product). 
+Your offer has been added to the product. All vendor-created product offers are stored in the **Offers** section of the main menu, where they can be easily managed. See [Offers](offers.md). 
 
 Complete your offer by [adding price tags](#add-price-tags-to-offer).
 

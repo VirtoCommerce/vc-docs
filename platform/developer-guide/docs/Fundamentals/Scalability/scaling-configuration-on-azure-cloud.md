@@ -152,7 +152,7 @@ The reference configurations below follow this rule:
 | --- | --- |
 | [Authoring](#authoring-app) (Platform Manager UI) | On |
 | [Commerce service](#commerce-service-app) (backend for frontend) | Off |
-| [Frontend](#frontend-app) | On |
+| [Frontend](#frontend) | On |
 
 !!! warning
     If ARR Affinity is off on an app where users work with the Platform Manager UI, push notifications may not reach the browser, because the SignalR connection is not pinned to the instance that produced them.
@@ -183,7 +183,7 @@ To illustrate configuration setups, here are examples for different components:
 
 * [Authoring App.](scaling-configuration-on-azure-cloud.md#authoring-app)
 * [Commerce Service App.](scaling-configuration-on-azure-cloud.md#commerce-service-app)
-* [Frontend App.](scaling-configuration-on-azure-cloud.md#frotend-app)
+* [Frontend App.](scaling-configuration-on-azure-cloud.md#frontend)
 
 ### Authoring app
 

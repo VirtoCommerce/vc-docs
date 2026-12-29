@@ -2,11 +2,11 @@
 
 Managing contact entities (companies, employees, customers, and vendors) includes:
 
-* [Adding contacts.](#adding-contacts)
+* [Adding contacts.](#add-contacts)
 * [Editing company info.](#edit-company-info)
 * [Editing customer info.](#edit-customer-info)
 * [Inviting contacts.](#invite-contacts)
-* [Deleting contacts.](#deleting-contacts)
+* [Deleting contacts.](#delete-contacts)
 * [Exporting contacts.](#export-contacts)
 * [Importing contacts.](#import-contacts)
 * [Updating contacts.](#import-contacts)

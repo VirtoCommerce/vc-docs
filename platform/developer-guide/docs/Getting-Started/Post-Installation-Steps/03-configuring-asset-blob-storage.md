@@ -4,8 +4,8 @@ Blob is an abstraction that acts as a single point of access for all media files
 
 By default, the Platform allows you to configure one of the following blob storage providers:
 
-* [FileSystem.](03-configuring-asset-blob-storage.md#setting-up-filesystem-asset-storage-in-development-mode)
-* [Azure Blob Storage.](03-configuring-asset-blob-storage.md#setting-up-azure-blob-storage-in-production-mode)
+* [FileSystem.](03-configuring-asset-blob-storage.md#set-up-filesystem-asset-storage-in-development-mode)
+* [Azure Blob Storage.](03-configuring-asset-blob-storage.md#set-up-azure-blob-storage-in-production-mode)
 
 For an Amazon S3-backed setup, see [Storage strategy](/platform/developer-guide/latest/Tutorials-and-How-tos/How-tos/deploy-platform-on-aws#storage-strategy) in the AWS deployment guide.
 

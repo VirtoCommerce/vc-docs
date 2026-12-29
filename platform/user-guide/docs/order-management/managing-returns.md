@@ -13,7 +13,7 @@ A return can be created by an operator against an existing order in the Admin UI
 Managing returns includes:
 
 * [Creating returns.](managing-returns.md#create-return)
-* [Processing returns.](managing-returns.md#viewing-and-processing-returns)
+* [Processing returns.](managing-returns.md#view-and-process-returns)
 
 ## Create return
 

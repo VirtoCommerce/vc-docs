@@ -77,6 +77,6 @@ Virto Search is a search component that gives developers infrastructure, APIs, a
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../data-import/01-main-concept">← Data import</a>
+    <a href="../../Data-Import/01-main-concept">← Data import</a>
     <a href="../search-query-syntax-reference">Search query syntax →</a>
 </div>

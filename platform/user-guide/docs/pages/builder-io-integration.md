@@ -6,7 +6,7 @@ The Builder.io integration allows to resolve and render published pages by slug 
 
 To make Builder.io pages visible inside Virto Pages, you need to configure:  
 
-1. [Webhooks.](#webhook-сonfiguration)
+1. [Webhooks.](#webhook-configuration)
 1. [Access and visibility.](#page-visibility-and-access-control) 
 
 ### Webhook configuration

@@ -19,7 +19,7 @@ The diagram below illustrates the interconnections among various key entities wi
 With the Store module, you can:
 
 * [Create any number of stores](adding-new-store.md)
-* [Manage SEO settings](configuring-store.md#SEO)
+* [Manage SEO settings](../seo/overview.md)
 * [Set individual payment and shipping methods](configuring-store.md)
 * [Manage tax providers](configuring-store.md)
 * [Linking customer accounts across stores](configuring-store.md)

@@ -6,7 +6,7 @@ The following skills are important for working with Virto Commerce:
 
 * [Common skills](skills-required-for-VC-developers.md#common-skills)
 * [eCommerce common skills](skills-required-for-VC-developers.md#ecommerce-common-skills)
-* [Virto Commerce developer skills](skills-required-for-VC-developers.md#virto-commerce-developers-skills)
+* [Virto Commerce developer skills](skills-required-for-VC-developers.md#virto-commerce-developer-skills)
 
 ## Common skills
 

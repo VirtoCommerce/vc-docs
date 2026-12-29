@@ -53,7 +53,7 @@ To edit a BOPIS shipping method:
     * Select tax type from the dropdown list.
     * Specify logo URL.
     * Enter shipping method description.
-    * Click the **Pickup locations** widget to [add or edit pickup points](#add-or-edit-pickup-points).
+    * Click the **Pickup locations** widget to [add or edit pickup points](#add-or-edit-pickup-location).
 
     ![Edit shipping method](media/edit-bopis-shipping-method.png){: style="display: block; margin: 0 auto;" }
 

@@ -46,7 +46,7 @@ To integrate a Frontend Application (for example, **B2B-loyalty**) into your Vir
 1. Configure domain and routing in ingress:
 
     !!! note
-      3rd-level domain for **govirto.com** will be enabled automatically. If you need additional steps for custom domain assignment, follow [Virto Cloud documentation](/platform/deployment-on-cloud/latest/index) for it. 
+      3rd-level domain for **govirto.com** will be enabled automatically. If you need additional steps for custom domain assignment, follow [Virto Cloud documentation](/platform/deployment-on-cloud/latest/) for it. 
 
     ```yaml
         - host: virtostart-loyalty-store.govirto.com

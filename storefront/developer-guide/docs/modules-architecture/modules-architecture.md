@@ -9,7 +9,7 @@ This document provides an overview of the Virto Commerce Frontend modules archit
 
 This article describes a module built directly inside the vc-frontend repository. A backend module can instead ship its own Frontend UI as a separately built plugin, loaded at runtime.
 
-![Readmore](media/readmore.png){: width="25"} [Module Federation](module-federation.md)
+![Readmore](../media/readmore.png){: width="25"} [Module Federation](module-federation.md)
 
 ## Key concepts
 

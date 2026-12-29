@@ -214,5 +214,5 @@ Building definitions by hand (`{ key: "s", mod: true }`) works identically to `h
 ## Related
 
 - [useToolbar](../services/useToolbar.md) -- registers the toolbar items that carry `shortcut`; see its `IBladeToolbar`/`IToolbarItem` reference for the full item shape
-- [Blade Navigation Composables](../../blade-navigation/) -- the blade stack that scopes shortcut dispatch to the active blade and hosts the two built-in shortcuts
+- [Blade navigation](../../concepts/blade-navigation.md) -- the blade stack that scopes shortcut dispatch to the active blade and hosts the two built-in shortcuts
 - `IBladeToolbar` in [Core types](../../reference/api/types-core.md) -- the `shortcut?: ShortcutDefinition` field lives here

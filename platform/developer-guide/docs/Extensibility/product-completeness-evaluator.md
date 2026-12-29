@@ -96,8 +96,8 @@ If you prefer not to define your own product completeness evaluation process fro
 
 * [Default detail evaluators](#default-detail-evaluators): Use the default detail evaluators provided.
 * [Custom detail evaluators](#custom-detail-evaluators): Implement your own custom detail evaluators.
-* [Combining default and custom detail evaluators](#combining-default-and-custom-detail-evaluators): Mix default and custom detail evaluators to suit your needs.
-* [Mixing default and all custom detail evaluators](#mixing-default-and-all-custom-detail-evaluators): Utilize some default evaluators alongside entirely custom ones.
+* [Combining default and custom detail evaluators](#combine-default-and-custom-detail-evaluators): Mix default and custom detail evaluators to suit your needs.
+* [Mixing default and all custom detail evaluators](#mix-default-and-all-custom-detail-evaluators): Utilize some default evaluators alongside entirely custom ones.
 
 ### Default detail evaluators
 

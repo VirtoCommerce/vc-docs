@@ -45,6 +45,6 @@ The flexibility of these systems in VAA allows them to evolve to fit specific bu
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../getting-started/installation-guide/windows">← Installation guide</a>
+    <a href="../../Getting-Started/Installation-Guide/windows">← Installation guide</a>
     <a href="../01-tech-stack">Technology stack →</a>
 </div>

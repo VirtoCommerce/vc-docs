@@ -35,7 +35,7 @@ To create a new page in Designer:
 
     ![New page in Page Builder](media/new-page-opens.png){: style="display: block; margin: 0 auto;" }
 
-1. [Add new blocks](#add-content-to-page) to build your page.
+1. [Add new blocks](configure-content-block.md#add-content-blocks-to-page) to build your page.
 1. Click **Save** in the top right corner. 
 
 The page appears in the list of pages with the **.page-draft** extension. After you [publish](#publish-or-unpublish-pages) your page, it will receive the **.page** extension. 

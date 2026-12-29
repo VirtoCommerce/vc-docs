@@ -39,7 +39,7 @@ If you are building anything in vc-shell -- a new page, a CRUD flow, a dashboard
   - [Plugin Loading (Module Federation)](#plugin-loading-module-federation)
 - [Recipes](#recipes)
   - [Minimal Module (Blades Only)](#minimal-module-blades-only)
-  - [Module with CRUD Blades (List + Details)](#module-with-crud-blades-list--details)
+  - [Module with CRUD Blades (List + Details)](#module-with-crud-blades-list-details)
   - [Module with Dashboard Widgets](#module-with-dashboard-widgets)
   - [Module Extending Another Module](#module-extending-another-module)
 - [Common Mistakes](#common-mistakes)

@@ -2,9 +2,9 @@
 
 With Elastic App Search, you can make relevance and tune adjustments, or promote/demote results based on your findings in a few clicks, right from the management interface using:
 
-*  [Synonyms.](elastic-app-search-overview.md#synonyms)
-*  [Curations.](elastic-app-search-overview.md#curations)
-*  [Relevance tuning.](elastic-app-search-overview.md#relevance-tuning)
+*  [Synonyms.](#synonyms)
+*  [Curations.](#curations)
+*  [Relevance tuning.](#relevance-tuning)
 
 To start improving search relevance:
 

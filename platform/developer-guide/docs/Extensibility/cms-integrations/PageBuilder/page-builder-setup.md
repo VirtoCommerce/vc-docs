@@ -141,7 +141,7 @@ Now you are ready to create and manage content pages:
 
     Your new page appears in the list of pages.
 
-![Readmore](media/readmore.png){: width="25"} [Adding content to page](/platform/user-guide/latest/page-builder/manage-pages#add-content-to-page)
+![Readmore](media/readmore.png){: width="25"} [Adding content to page](/platform/user-guide/latest/page-builder/configure-content-block#add-content-blocks-to-page)
 
 ![Readmore](media/readmore.png){: width="25"} [Publishing and unpublishing pages](/platform/user-guide/latest/page-builder/manage-pages#publish-or-unpublish-pages)
 

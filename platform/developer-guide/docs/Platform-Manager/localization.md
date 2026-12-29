@@ -120,5 +120,5 @@ Once the PR is merged the new localization file becomes part of the module. The 
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../ui-scroll-directive">← UI scroll directive</a>
-    <a href="../extensibility-points/extending-main-menu">Extensibility points →</a>
+    <a href="../Extensibility-Points/extending-main-menu">Extensibility points →</a>
 </div>

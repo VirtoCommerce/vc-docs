@@ -2,7 +2,7 @@
 
 To integrate Google as a new SSO provider, install the [Google SSO module](https://github.com/VirtoCommerce/vc-module-google-sso/releases). After that:
 
-1. [Create Google OAuth 2.0 Client.](adding-google-as-sso-provider.md#google-oauth-20-client)
+1. [Create Google OAuth 2.0 Client.](adding-google-as-sso-provider.md#create-google-oauth-20-client)
 1. [Set the appsettings.json file.](adding-google-as-sso-provider.md#set-appsettingsjson-file)
 1. [Manage Platform settings.](adding-google-as-sso-provider.md#manage-platform-settings)
 

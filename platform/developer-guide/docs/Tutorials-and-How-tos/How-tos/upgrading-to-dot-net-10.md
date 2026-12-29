@@ -24,7 +24,7 @@ The release has undergone extensive testing, including unit, end-to-end, regress
 1. Install **.NET 10**. Begin by ensuring that you have .NET 10 installed on your system. Follow the [official installation guidelines](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) to set up the environment for the upgrade. 
 1. Update Virto Commerce Platform to **v3.1000** or higher.
 1. Update [**Customer**](https://github.com/VirtoCommerce/vc-module-customer) and [**xAPI**](https://github.com/VirtoCommerce/vc-module-x-api) modules to **v3.1000** or higher.
-1. Update other Virto Commerce modules to [Stable Release 12](https://docs.virtocommerce.org/platform/user-guide/1.0/versions/v3-2025-S12/) and higher. 
+1. Update other Virto Commerce modules to [Stable Release 12](/platform/user-guide/latest/versions/v3-2025-S12/) and higher. 
 
 !!! note
     By default, Virto Commerce Platform on .NET10 is backwards compatible with previous platform stable releases on .NET8 (3.800+). However, it is recommended to update custom modules to the latest versions to leverage new features and improvements.

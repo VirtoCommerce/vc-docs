@@ -28,7 +28,7 @@ To create a role for order administrators who must not see prices:
 
 The default price-visibility rule reads the **order:read_prices** permission and hides prices for any role that lacks it.
 
-![Readmore](media/readmore.png){: width="25"} [Creating new role](/platform/user-guide/latest/security/roles-and-permissions/#creating-new-role)
+![Readmore](media/readmore.png){: width="25"} [Creating new role](/platform/user-guide/latest/security/roles-and-permissions/#create-new-role-and-assign-permissions)
 
 ## What user sees
 
