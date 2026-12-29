@@ -5,6 +5,7 @@ Managing user accounts includes:
 * [Creating new users.](managing-users.md#create-new-users-and-assign-roles-to-them)
 * [Editing user accounts.](managing-users.md#edit-user-account)
 * [Assigning roles to the users.](managing-users.md#assign-roles-to-users)
+* [Choosing how users sign in.](sign-in-methods.md)
 
 ## Create new users and assign roles to them
 
@@ -18,7 +19,7 @@ To create new users and assign roles to them:
 
 	![Path](media/add-user-path.png){: style="display: block; margin: 0 auto;" }
 
-1. Fill in the fields. Each user must have at least one role assigned.
+1. Fill in the fields. Each user must have at least one role assigned. Starting with Platform 3.1123.0, setting a password for a new user requires the `platform:security:update:credentials` permission. Without a password, an employee signs in with [another method](sign-in-methods.md).
 
 	![New user](media/new-account-screen.png){: style="display: block; margin: 0 auto;" width="700"}
 
@@ -40,11 +41,16 @@ To edit a user:
 The modifications have been saved.
 
 !!! note
+    Starting with Platform 3.1123.0, changing the user name or email of another user requires the `platform:security:update:credentials` permission. To give a user a new password, use the [Sign-in methods](sign-in-methods.md#give-user-new-password) widget.
+
+!!! note
     When [MFA](../mfa/overview.md) requires a code at sign-in, the code is sent to the user's email, confirmed or not, and entering it confirms the email. A user [with lockout disabled](../mfa/enabling-mfa.md#users-with-lockout-disabled) cannot complete such a sign-in.
 
 ![Readmore](media/readmore.png){: width="25"} [Login on behalf](login-on-behalf.md)
 
 ![Readmore](media/readmore.png){: width="25"} [API keys](api-key.md)
+
+![Readmore](media/readmore.png){: width="25"} [Sign-in methods and passwords](sign-in-methods.md)
 
 ![Readmore](media/readmore.png){: width="25"} [Requiring MFA for a user](../mfa/enabling-mfa.md#assign-mfa-mode-to-users-in-admin-managed-and-customer-choice-stores)
 
@@ -75,7 +81,11 @@ For example, a support user limited to **Order Desk** and **Catalog Viewer** for
 
 ![Only assignable roles in the Roles field](media/assignable-roles-admin-shell.png){: style="display: block; margin: 0 auto;" }
 
-The **Account type** field is read-only without the `platform:security:update:accounttype` permission, and the **Is administrator** switch is shown only to administrators and to users with `platform:security:update:administrator`. If you open an account you are not allowed to manage, a banner explains why and the fields are read-only.
+The **Account type** field is read-only without the `platform:security:update:accounttype` permission, and the administrator switch is read-only without `platform:security:update:administrator`. In Admin AngularJS 3.1104.0 and higher and Admin Shell 3.1106.0 and higher, the switch is always visible, so you can see whether the account is an administrator, and a hint explains why you cannot change it:
+
+![Read-only administrator switch in Admin Shell](media/administrator-switch-read-only.png){: style="display: block; margin: 0 auto;" }
+
+If you open an account you are not allowed to manage, a banner explains why and the fields are read-only.
 
 ![Readmore](media/readmore.png){: width="25"} [User management permissions](roles-and-permissions.md#user-management-permissions)
 
@@ -85,5 +95,5 @@ The **Account type** field is read-only without the `platform:security:update:ac
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../overview">← Security module overview</a>
-    <a href="../roles-and-permissions">Managing roles and permissions →</a>
+    <a href="../sign-in-methods">Managing sign-in methods →</a>
 </div>

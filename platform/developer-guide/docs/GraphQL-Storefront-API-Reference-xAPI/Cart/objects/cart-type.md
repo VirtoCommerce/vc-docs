@@ -80,6 +80,6 @@ The `Cart.Addresses` field in `CartType` is a functional enabler. Currently, it 
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../../queries/getSavedForLater">← GetSavedForLater query</a>
+    <a href="../../queries/productsPricesSum">← ProductsPricesSum query</a>
     <a href="../CartTotalType">CartTotalType →</a>
 </div>

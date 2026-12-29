@@ -5,6 +5,7 @@ nav:
   - account
   - Shopping:
       - Options for Buying Products: shopping/products-purchase-options.md
+      - Configurable Products: shopping/configurable-products.md
       - Search Options: shopping/searching-for-products.md
       - Back-in-Stock Notifications: shopping/back-in-stock-notifications.md
       - Bulk Orders: shopping/bulk-orders.md

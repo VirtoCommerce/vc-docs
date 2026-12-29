@@ -130,6 +130,21 @@ The user's mode matters only where the store reads it. Stores in the **Use globa
 !!! note
     MFA module versions 3.1009.0 to 3.1011.0 had a store setting, **Enable MFA for new users by default**, which set the **Enabled** mode for new users of a **CustomerChoice** store. Version 3.1012.0 replaces it with **Default MFA mode for new users** and does not migrate the value. After the upgrade, select **Enabled** in the store's **Default MFA mode for new users** for every store where the old setting was on.
 
+## Code lifetime and wrong codes
+
+In the MFA module 3.1011.0 and higher, a sign-in code has a limited lifetime. By default, it is valid for five minutes after it is sent, and the email tells the user how long it works. This version requires Platform 3.1112.0 or higher.
+
+When a user enters an expired code, the sign-in page asks them to request a new one. An expired code does not count as a wrong code.
+
+![Expired code in the Backoffice](media/mfa-code-expired.png){: style="display: block; margin: 0 auto;" }
+
+By default, the user has to wait after three wrong codes, up to 10 minutes. The sign-in page shows the remaining time. Wrong codes also count toward the account lockout.
+
+The lifetime and the number of attempts are set in the Platform configuration. See the [MFA settings reference](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#multifactorauthentication).
+
+!!! note
+    If you customized the email template of the sign-in code, add `{{ expires_in_minutes }}` to it to show the lifetime. A custom frontend has to handle the `code_expired` error.
+
 ## Recover locked-out administrator
 
 If an administrator can no longer sign in because of MFA, ask your development team to set `MultiFactorAuthentication:DisableEnforcement` to `true` in the Platform configuration and restart the Platform. Once the account or the settings are fixed, ask them to remove the switch.

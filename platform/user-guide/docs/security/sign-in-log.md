@@ -16,6 +16,17 @@ The following logs are recorded:
 !!! note
     When [MFA](../mfa/overview.md) requires a code, a sign-in writes two records: the password step with a **Requires two factor** outcome, and the code step with the **MFA** sign-in type and its real outcome. Only the code step counts toward the summary widgets, so a completed sign-in is not counted twice.
 
+Starting with Platform 3.1123.0, a sign-in with a [method that is off](sign-in-methods.md) for the account is recorded with its own reason:
+
+| Reason | Description |
+| --- | --- |
+| **Method turned off** | The method was turned off for this account. |
+| **Method off for the account type** | The method is off by default for the account type. |
+
+Admin AngularJS shows these reasons as `SignInMethodDisabled` and `SignInMethodDisabledByDefault`.
+
+![Sign-in with a method that is off](media/sign-in-log-method-turned-off.png){: style="display: block; margin: 0 auto;" }
+
 To view the sign-in log:
 
 1. Click **Security** in the main menu.

@@ -14,6 +14,7 @@ nav:
       - Customization:
           - Overview: customization/customization-overview.md
           - Visual Theme Customization: customization/visual-theme-customization.md
+          - Frontend Designs: customization/designs.md
           - Functionality Customization: customization/functionality-customization.md
       - Development Accelerators:
           - Overview: customization/accelerators-overview.md

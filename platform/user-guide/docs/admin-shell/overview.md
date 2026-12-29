@@ -20,6 +20,7 @@ The **Admin Shell** is a new Vue-based back office for the Virto Commerce Platfo
 * Offers one [search bar with filters and saved views](searching-and-filtering.md) in the lists of many modules.
 * Lets administrators [customize the dashboard](dashboard-editor.md) for everyone and for each role.
 * Lets administrators [run background jobs](background-jobs.md) and follow their progress.
+* Keeps all notifications of a user on the [My notifications](my-notifications.md) page.
 
 ## Modules that failed to start
 

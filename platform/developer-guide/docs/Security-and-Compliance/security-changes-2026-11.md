@@ -37,5 +37,5 @@ This page lists the changes in the Edge releases and links to the pages that des
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../soc2-type-ii">← SOC 2 Type II compliance</a>
-    <a href="../../CLI-tools/overview">CLI tools overview →</a>
+    <a href="../security-changes-2026-12">Security changes in December 2026 →</a>
 </div>

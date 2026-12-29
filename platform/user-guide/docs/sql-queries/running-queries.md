@@ -9,6 +9,10 @@ To create and run custom SQL queries, follow these steps:
   </div>
 </div>
 
+Each query needs a connection string whose name starts with `SqlQueries.` and that uses a [read-only database account](security-and-upgrade.md#prepare-connection-string).
+
+To save a report as PDF, use the **Save as PDF** option of the browser print dialog.
+
 !!! info
     Database connection strings are preconfigured within the Cloud environment. Once activated, these connections become available automatically after the SQL Queries module is installed. The list of Cloud-connected databases will then appear in the module interface without requiring additional configuration.
 
@@ -19,5 +23,5 @@ To create and run custom SQL queries, follow these steps:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../overview">← SQL Queries module overview</a>
-    <a href="../../subscription/overview">Subscription module overview →</a>
+    <a href="../security-and-upgrade">Security and upgrade →</a>
 </div>

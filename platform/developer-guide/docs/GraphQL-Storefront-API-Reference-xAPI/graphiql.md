@@ -4,11 +4,13 @@ GraphiQL is an interactive IDE for exploring and testing GraphQL APIs. It allows
 
 ## Enable GraphiQL
 
-By default, GraphiQL is disabled. To enable it, configure the following setting in the **appsettings.json** file:
+Starting with Platform 3.1108.0, GraphiQL is disabled by default in [Production mode](../Getting-Started/production-and-development-modes.md). To enable it, configure the following setting in the **appsettings.json** file:
 
 ```json title="appsettings.json"
-"GraphQLPlayground": {
-  "Enable": true
+"VirtoCommerce": {
+  "GraphQLPlayground": {
+    "Enable": true
+  }
 }
 ```
 
@@ -46,6 +48,32 @@ By default, GraphiQL is disabled. To enable it, configure the following setting 
 1. Execute your query or mutation by clicking the **Play** button.
 
 The query or mutation result appears in the right panel.
+
+## Limit access to GraphiQL
+
+In xAPI 3.1039.0 and higher, you can keep GraphiQL and the GraphQL schema for developers only. To do this, set `RequireAuthorization` to `true` and restart the Platform:
+
+```json title="appsettings.json"
+"VirtoCommerce": {
+  "GraphQLPlayground": {
+    "Enable": true,
+    "RequireAuthorization": true
+  }
+}
+```
+
+GraphiQL and schema introspection are then available only to administrators and users with the `platform:developer-tools:access` permission:
+
+* A browser without a session is redirected from **/ui/graphiql** to the sign-in page. Any other client without credentials gets `401`. A signed-in user without access gets `403`, which requires Platform 3.1115.0 or higher.
+* A request that reads the schema without access gets the `NO_INTROSPECTION` error code. Other queries and mutations work as before.
+* Error messages do not suggest names of types and fields.
+
+After you sign in to the Backoffice, GraphiQL loads the schema. To run operations as a specific user, still add a bearer token in the **Headers** tab.
+
+!!! note
+    Tools that read the schema, such as the type generator of the Frontend, have to send credentials of an account with access.
+
+The REST API documentation has a similar option. See [Swagger](../Configuration-Reference/appsettingsjson.md#swagger).
 
 ## Partial GraphQL schema
 

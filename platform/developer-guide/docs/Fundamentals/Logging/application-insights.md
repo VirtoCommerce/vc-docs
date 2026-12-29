@@ -97,6 +97,10 @@ Modules can publish their own traces and metrics. The Application Insights modul
 
 The values must be JSON arrays. The [Open Telemetry module](../../Extensibility/opentelemetry.md) reads the same lists, so one configuration controls both modules.
 
+### Find xAPI requests
+
+xAPI requests are recorded under the names of their GraphQL operations, with tags for the operation type, root fields and error codes. See [Inspecting requests in Application Insights](../../GraphQL-Storefront-API-Reference-xAPI/troubleshooting.md#inspecting-requests-in-application-insights).
+
 ## Upgrade to Application Insights SDK 3.x
 
 SDK 2.x and 3.x cannot work together in one application. Plan the upgrade for the Platform, the modules, and your custom code at the same time.

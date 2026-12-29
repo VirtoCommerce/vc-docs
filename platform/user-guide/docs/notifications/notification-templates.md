@@ -35,8 +35,19 @@ To add a new notification template:
 
 You template has been added to the templates list.
 
-!!! tip
-	The PDF invoices templates can also be managed through the notification template widget. For Linux users, we recommend using embedded images instead of external image links. The reason for this is that using embedded images leads to faster rendering times when generating the PDF.
+## Translation keys in templates
+
+The `translate` filter inserts a text from the translations of the template language by its key, for example `{{ 'order.subject' | translate: language }}`. With Notifications module 3.1028.0 and higher, use plain keys only: names separated by dots, with an optional `$.` prefix, `['name']`, or `[0]`. Keys with JSONPath filters, wildcards, or `..` are shown in the message as written. After the update, preview your customized templates and replace such keys.
+
+## Images in invoice PDF template
+
+The invoice PDF template is managed in the same way as other notification templates. With Order module 3.1030.0 and higher, the PDF does not load external images, styles, and fonts by default. Embed the images in the template as `data:` URIs:
+
+```html
+<img src="data:image/png;base64,iVBORw0KGgo..." alt="Logo" />
+```
+
+Embedded images are shown on every operating system and render faster. If your template must use images from a public address, see [Invoice settings](../order-management/settings.md#invoice-settings).
 
 
 <br>

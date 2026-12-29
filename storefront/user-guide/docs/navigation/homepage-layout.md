@@ -58,7 +58,7 @@ In this area, you can:
 
 * Switch between grid view and list view of the catalog items.
 * Check the availability of the products in the selected branches.
-* Sort products by price or name.
+* Sort products by price or date.
 * View product details, etc.
 
 ![Catalog items details](../media/catalog-details.png)

@@ -2,6 +2,8 @@
 
 This mutation updates an organization.
 
+The number of addresses in one request is limited to 100 by default. See [Input validation](../overview.md#input-validation).
+
 ## Arguments
 
 The `InputUpdateOrganizationType!` represents the input object used to update an organization.

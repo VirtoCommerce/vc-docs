@@ -8,3 +8,4 @@ nav:
   - productConfiguration: productConfiguration.md
   - configurationItems: configurationItems.md
   - getSavedForLater: getSavedForLater.md
+  - productsPricesSum: productsPricesSum.md

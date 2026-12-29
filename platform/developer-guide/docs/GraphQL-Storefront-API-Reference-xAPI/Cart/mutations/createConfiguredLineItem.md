@@ -43,6 +43,9 @@ mutation createConfiguredLineItem($command: InputCreateConfiguredLineItemCommand
     extendedPrice {
       amount
     }
+    optionsPrice {
+      amount
+    }
   }
 }
 ```

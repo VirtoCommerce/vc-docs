@@ -19,6 +19,7 @@ With the Security module, you can:
 
 * [Create user accounts](managing-users.md#create-new-users-and-assign-roles-to-them).
 * [Assign various roles to users](managing-users.md). Each role includes specific granular permissions that give or restrict access to specific features within the Platform. This is useful when you want to restrict access to a specific store or do not want regular Platform users to edit sensitive data.
+* [Choose the sign-in methods](sign-in-methods.md) of each account.
 * [Manage API keys](api-key.md) for specific users.
 * [Manage OAuth applications](oauth-applications.md) of AI agents, mobile apps, and other external clients.
 * [Log in to the Frontend Application on behalf](login-on-behalf.md) of any user.

@@ -14,6 +14,7 @@ To open the account menu, click the round icon with your initials in the header.
 Which items and sections appear depends on the account type and configuration:
 
 * The **Addresses** item appears only in personal accounts.
+* The **All orders** and **My orders** items under **Orders** appear only if you are allowed to [view the orders of your organization](orders.md#view-orders-of-your-company) (Frontend version 2.66.0 or higher).
 * The **Corporate** section appears only in corporate accounts.
 * The **Sales reps** item appears only when the Sales Rep feature is enabled in the Platform and the store uses it.
 * The **Sales Rep Hub** section appears only for sales reps.

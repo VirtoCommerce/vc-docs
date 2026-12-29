@@ -5,7 +5,7 @@ In Virto Commerce Platform, permissions are granted through roles. Virto Commerc
 Managing roles includes:
 
 * [Understanding role scopes.](roles-and-permissions.md#role-scopes)
-* [Creating new roles and assigning permissions.](roles-and-permissions.md#create-new-role)
+* [Creating new roles and assigning permissions.](roles-and-permissions.md#create-new-role-and-assign-permissions)
 * [Editing roles.](roles-and-permissions.md#edit-roles)
 * [Granting user management permissions.](roles-and-permissions.md#user-management-permissions)
 
@@ -61,6 +61,9 @@ Starting with Platform 3.1111.0 (Stable 16: 3.1076.27), user and role management
 | `platform:security:update:role` | Assigning roles to users and removing them. | **Only these roles**, **Only for users of these account types** |
 | `platform:security:update:accounttype` | Changing the account type of a user and creating users of any account type. | |
 | `platform:security:update:administrator` | Turning the administrator flag on or off, giving or taking the Administrator account type, and changing, locking, unlocking or deleting an administrator account. | |
+| `platform:security:update:signInMethods` | Turning [sign-in methods](sign-in-methods.md) of a user on or off. Available from Platform 3.1123.0. | **Only for users of these account types** |
+| `platform:security:update:signInKeys` | Sending a set-password link, unlinking SSO accounts and revoking passkeys of a user. Available from Platform 3.1123.0. | **Only for users of these account types** |
+| `platform:security:update:credentials` | Setting a temporary password, creating a user with a password, changing the user name or email, adding an SSO account, and creating or replacing API keys of another user. Available from Platform 3.1123.0. | **Only for users of these account types** |
 
 The existing `platform:security:create`, `platform:security:update` and `platform:security:delete` permissions still create, edit and delete users, but no longer cover the actions above. Administrators are not affected by these checks.
 
@@ -75,6 +78,16 @@ Without a scope, the permission allows any role for any account type. When you s
 
 ![Scopes of the update role permission](media/update-role-scopes.png){: style="display: block; margin: 0 auto;" }
 
+In Admin AngularJS 3.1104.0 and higher, a scope that is not selected reads **All (not limited)**:
+
+![Scopes that do not limit the permission](media/role-scopes-not-limited.png){: style="display: block; margin: 0 auto;" }
+
+In Admin Shell 3.1106.0 and higher, an empty scope reads **All roles** or **All account types**:
+
+![Empty scopes in Admin Shell](media/role-scopes-admin-shell.png){: style="display: block; margin: 0 auto;" }
+
+The list of permissions of the role shows the selected scopes, for example **Roles: Order Desk, Catalog Viewer · Account types: Customer**, or **not limited (applies to everything)**.
+
 If a user has several roles with this permission, each role is checked on its own. Scopes from different roles are not combined.
 
 ### Set up a support role
@@ -87,6 +100,7 @@ To create a role that lets a support team manage customer accounts with a limite
     * `platform:security:access` and `platform:security:read` to open the **Security** module and view users.
     * `platform:security:create` and `platform:security:update` to create and edit users.
     * `platform:security:update:role` to assign roles.
+    * `platform:security:update:credentials` to set temporary passwords and change user names and emails, starting with Platform 3.1123.0. Limit it to the **Customer** account type.
 
 1. Click **platform:security:update:role. Assigned scopes**.
 1. In **Only these roles**, select the roles that support can assign, for example **Order Desk** and **Catalog Viewer**.
@@ -94,7 +108,7 @@ To create a role that lets a support team manage customer accounts with a limite
 1. Click **OK**, then **Save** in the toolbar.
 1. [Assign the role](managing-users.md#assign-roles-to-users) to the support users.
 
-The support users can now assign only the selected roles to Customer accounts. They do not see the **Administrator** switch, cannot change the account type, and cannot edit the role itself.
+The support users can now assign only the selected roles to Customer accounts. They cannot change the administrator switch or the account type, and cannot edit the role itself.
 
 !!! note
     A new user gets the account type the creator selects only if the creator has `platform:security:update:accounttype` or a `platform:security:update:role` that allows that account type. Otherwise, the new user gets the default account type. Add the default account type to the scope, or grant `platform:security:update:accounttype`, to let support create users of both types.
@@ -103,7 +117,7 @@ The support users can now assign only the selected roles to Customer accounts. T
 
 A user can change another account only if they could assign every role the account has, for that account's type. An administrator account requires `platform:security:update:administrator`. This keeps a support user from taking over an account with more access than they can grant, for example a security manager.
 
-If an account cannot be managed, its fields are read-only, and a banner above the form explains which permission or role blocks the change. The **Save**, **Reset**, **Change password**, **Lock** and **Unlock** actions are unavailable.
+If an account cannot be managed, its fields are read-only, and a banner above the form explains which permission or role blocks the change. The **Save**, **Reset**, **Lock** and **Unlock** actions are unavailable.
 
 ![Account the user cannot manage](media/account-cannot-be-managed.png){: style="display: block; margin: 0 auto;" }
 
@@ -203,6 +217,6 @@ A role that holds both linking permissions, like the administrator, sees no chan
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../managing-users">← Managing user accounts</a>
+    <a href="../sign-in-methods">← Managing sign-in methods</a>
     <a href="../administrator">Administrator →</a>
 </div>

@@ -2,6 +2,8 @@
 
 This mutation updates member addresses.
 
+The number of addresses in one request is limited to 100 by default. See [Input validation](../overview.md#input-validation).
+
 ## Arguments
 
 The `InputUpdateMemberAddressType!` represents the input values for updating member addresses.

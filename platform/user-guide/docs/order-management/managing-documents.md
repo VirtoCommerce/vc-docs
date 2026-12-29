@@ -99,9 +99,11 @@ Entering an amount less than the full paid total is how you issue a partial refu
 To get an invoice in PDF format:
 
 1. Follow steps 1-2 from the instruction above.
-1. In the **Edit order details and related documents** blade, click **Get invoices PDF** in the toolbar. 
+1. In the **Edit order details and related documents** blade, click **Get invoice PDF** in the toolbar.
 
 The invoice PDF opens in a new window.
+
+If images are missing from the PDF, check the [invoice settings](settings.md#invoice-settings).
 
 ![Readmore](media/readmore.png){: width="25"} [Managing PDF invoice template](../notifications/notification-templates.md)
 

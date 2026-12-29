@@ -1,6 +1,6 @@
 # Configuration
 
-This section explains the basic configuration for the security logic via the [appsettings.json file](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson.md#identityoptions).
+This section explains the basic configuration for the security logic via the [appsettings.json file](/platform/developer-guide/latest/Configuration-Reference/appsettingsjson#identityoptions).
 
 {% include-markdown "../../Configuration-Reference/appsettingsjson.md" start="<!--security-start-->" end="<!--security-end-->" %}
 
@@ -12,6 +12,6 @@ This section explains the basic configuration for the security logic via the [ap
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../passwords-management">← Passwords management </a>
+    <a href="../secret-settings">← Secret settings</a>
     <a href="../../logging/overview">Logging overview →</a>
 </div>

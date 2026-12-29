@@ -2,6 +2,9 @@
 
 The State machines section manages and automates the various states and their transitions within the marketplace. 
 
+!!! note
+    With Marketplace Vendor module 3.1003.0 and higher, only marketplace operators can create and change flows. Vendor roles can view the flows and move their orders and products through the states. Other state machine permissions are removed from the vendor roles at every start of the Platform.
+
 To add a flow:
 
 1. Click **State machines** in the main menu.

@@ -106,6 +106,9 @@ To add sections and options:
 
             ![Logo upload](media/logo-upload.png)
 
+    !!! note
+        In Frontend 2.66.0 and higher, a section with ten or more products is shown as a list with search and filters. The filters come from the product properties in which the options differ, so fill in these properties. See [Configurable products](/storefront/user-guide/latest/shopping/configurable-products).
+
     1. To make an option required, switch this option to on in the section description blade:
     
         ![Required option on](media/required-option-on.png){: style="display: block; margin: 0 auto;" }

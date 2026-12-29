@@ -8,6 +8,7 @@ To manage the settings:
     * [General settings.](#general-settings)
     * [Notification settings.](#notification-settings)
     * [Products settings.](#products-settings)
+    * [Invoice settings.](#invoice-settings)
     * [Template settings.](#template-settings)
 
 ## General settings
@@ -41,6 +42,24 @@ This setting activates the logic to enrich the product index with customer purch
 [Rebuild the product index](../catalog/product-indexing.md) to populate the `__purchase_by_user_<StoreId>` fields with historical data.
 
 To update the index with the corresponding user IDs upon new order creation, [trigger an update via the event](#products-settings) after the order has been successfully created.
+
+### Low stock threshold
+
+The **Low stock threshold for purchased products (xAPI)** setting is available in the settings of a store. Products with this stock or less appear under **Low stock** in the **Items** view of the customer's [orders page](/storefront/user-guide/latest/account/orders). The default is 50.
+
+The setting requires the xOrder module 3.1022.0 or higher and Frontend 2.66.0 or higher.
+
+## Invoice settings
+
+The **Allow external resources in invoice PDF** setting is available with Order module 3.1030.0 and higher. It defines whether the [invoice PDF](managing-documents.md#get-invoice-pdf) can load images, styles, and fonts from public addresses:
+
+* **Off** (default): External resources are not loaded. The PDF is still created, without them.
+* **On**: The PDF loads external resources from public addresses on ports 80 and 443. JavaScript stays blocked.
+
+If you customized the invoice template and it links to images, [embed the images in the template](../notifications/notification-templates.md#images-in-invoice-pdf-template) after you update the module. We recommend this option because it works with the default setting.
+
+!!! note
+    On Windows, images from `https` addresses do not appear in the PDF even when the setting is on. Embed them in the template.
 
 ## Template settings
 

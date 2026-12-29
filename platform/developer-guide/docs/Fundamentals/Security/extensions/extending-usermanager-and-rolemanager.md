@@ -45,6 +45,24 @@ You can get both user and role managers by adding the respective factory to your
 !!! note
 	In common cases, you do not need to get User or Role Manager directly by type. You can use factories instead.
 
+## Lock users from code
+
+To lock a user from an admin action, a background job or a module, use `IUserLockoutService`. It is available from Platform 3.1120.0:
+
+```csharp
+var result = await userLockoutService.LockAsync(user);
+```
+
+| Method | Result |
+| --- | --- |
+| `LockAsync` | Locks the user permanently and ends all their sessions. If the user is locked but some sessions could not be ended, the result has the `CommonErrorDescriber.SessionsNotTerminatedCode` error code, and you can repeat the call. |
+| `UnlockAsync` | Removes the lock and resets the number of failed sign-in attempts. |
+
+The service has a scoped lifetime. In a singleton, inject `IScopedFactory<IUserLockoutService>`.
+
+!!! warning
+    A lockout set through `UserManager.SetLockoutEndDateAsync` does not end the sessions of the user. If your module locks users this way, replace the call with `LockAsync`.
+
 ![Readmore](../media/readmore.png){: width="25"} [UserManager TUser Class in ASP.NET Core Identity](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.usermanager-1?view=aspnetcore-6.0)
     
 ![Readmore](../media/readmore.png){: width="25"} [RoleManager TRole Class in ASP.NET Core Identity](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.rolemanager-1?view=aspnetcore-6.0)

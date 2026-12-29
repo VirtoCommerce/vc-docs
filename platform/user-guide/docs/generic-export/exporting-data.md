@@ -42,7 +42,11 @@ To start the data export:
 
 1. In the **Export settings** blade, click **Start** to start data export. The export progress is displayed in the new blade.
 
-Once the export process is finished, a link to the export file is displayed, allowing the user to access and download the exported file.
+Once the export process is finished, a link to the export file is displayed, allowing the user to access and download the exported file. To download it, the user needs the **export:download** or **platform:export** permission.
+
+If some records cannot be exported, with Export module 3.1011.0 and higher the result lists the first 100 errors and the total number of the remaining ones.
+
+![Readmore](media/readmore.png){: width="25"} [Exported file names and deletion of old files](settings.md#exported-file-names)
 
 <br>
 <br>
