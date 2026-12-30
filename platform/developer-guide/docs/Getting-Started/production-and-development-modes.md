@@ -51,7 +51,10 @@ The Production file also sets `VirtoCommerce:AllowInsecureHttp` and `MultiFactor
 The last two rows are Platform settings, not configuration keys. The Production file changes only their default value through `VirtoCommerce:Settings:Override:DefaultValue:Global`. A value that an administrator saved in **Settings** still wins. A setting of a module that is not installed is ignored.
 
 !!! note
-    The Platform no longer locks inactive accounts: the `IdentityOptions:Lockout:AutoAccountsLockoutJobEnabled` and `IdentityOptions:Lockout:LockoutMaximumDaysFromLastLogin` keys are removed and ignored. To lock or warn accounts after a period without sign-in, install the [Account Lockout](https://github.com/VirtoCommerce/vc-module-account-lockout) module: it has a policy per user type and per store, warning emails and a journal.
+    The Platform no longer locks inactive accounts and does not read the `IdentityOptions:Lockout:AutoAccountsLockoutJobEnabled` and `IdentityOptions:Lockout:LockoutMaximumDaysFromLastLogin` keys. To lock or warn accounts after a period without sign-in, install the [Account Lockout](https://github.com/VirtoCommerce/vc-module-account-lockout) module: it has a policy per user type and per store, warning emails and a journal. The module takes `IdentityOptions:Lockout:CronAutoAccountsLockoutJob` as the default schedule of its job unless `IdentityOptions:Lockout:AutoAccountsLockoutJobEnabled` is `false`.
+
+!!! warning
+    The Account Lockout module counts the last interactive sign-in, which the sign-in form, the password grant and external sign-in record. Refresh tokens, API keys, Basic authentication and the client credentials flow do not update it. A customer who stays signed in through refresh tokens, or a service account that signed in interactively once and then works only with an API key, gets locked by the module. Unlike the removed Platform job, the module also locks accounts that never signed in interactively, counting from the creation of the account.
 
 ## Development defaults
 
