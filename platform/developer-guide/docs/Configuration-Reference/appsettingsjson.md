@@ -1623,8 +1623,8 @@ This configuration node configures the ASP.NET Core Identity system.
 | Lockout                                   |                     | Configuration settings related to account lockout.                                                          |
 | Lockout:DefaultLockoutTimeSpan            | "0:15:0"            | The default duration for which an account is locked out after the specified number of unsuccessful login attempts.  |
 | Lockout:MaxFailedAccessAttempts           | 5                   | The number of failed sign-in attempts after which an account is locked out. Failures at the token endpoint, at `api/platform/security/login`, and, starting with Platform 3.1104.0, with Basic authentication count toward this limit. See [Lockout after failed sign-in attempts](../Fundamentals/Security/passwords-management.md#managing-lockout-rules-after-failed-login-attempts). |
-| Lockout:AutoAccountsLockoutJobEnabled     | false               | Turns on a daily job that locks accounts with no interactive sign-in for **Lockout:LockoutMaximumDaysFromLastLogin** days. Starting with Platform 3.1108.0, the default is **true** in Production mode. |
-| Lockout:LockoutMaximumDaysFromLastLogin   | 365                 | The number of days without an interactive sign-in after which the daily job locks an account. Starting with Platform 3.1108.0, the default is 90 in Production mode. |
+
+The Platform no longer locks inactive accounts and does not read **Lockout:AutoAccountsLockoutJobEnabled**, **Lockout:LockoutMaximumDaysFromLastLogin** and **Lockout:CronAutoAccountsLockoutJob**. To lock or warn accounts after a period without sign-in, install the [Account Lockout](https://github.com/VirtoCommerce/vc-module-account-lockout) module. The module takes **Lockout:CronAutoAccountsLockoutJob** as the default schedule of its job unless **Lockout:AutoAccountsLockoutJobEnabled** is `false`.
 
 
 **Example**

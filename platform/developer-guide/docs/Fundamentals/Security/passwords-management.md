@@ -126,7 +126,7 @@ In Platform 3.1120.0 and higher, the effect of a lockout on open sessions depend
 | Cause | Open sessions |
 | --- | --- |
 | An administrator locks the account. | All sessions of the user end. |
-| The daily job locks an inactive account. | All sessions of the user end. |
+| The [Account Lockout](https://github.com/VirtoCommerce/vc-module-account-lockout) module locks an inactive account. | All sessions of the user end. |
 | The user enters a wrong password too many times. | Open sessions continue. New sign-ins are refused until the lockout ends. |
 
 If your custom code locks users, see [Lock users from code](extensions/extending-usermanager-and-rolemanager.md#lock-users-from-code).
