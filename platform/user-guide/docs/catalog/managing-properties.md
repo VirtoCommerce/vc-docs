@@ -448,6 +448,6 @@ The grouped properties appear on the frontend. The ungrouped properties are adde
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../setting-product-availability">← Managing product availability</a>
+    <a href="../seasonal-catalogs-digital-line-sheets">← Seasonal catalogs and digital line sheets</a>
     <a href="../configuring-barcode-scanner-search">Configuring barcode scanner search →</a>
 </div>

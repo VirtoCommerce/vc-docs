@@ -20,7 +20,7 @@ With the AvaTax Store module, users can:
 
 * [Schedule synchronization of VC Platform orders with AvaTax](orders-synchronization.md).
 * [Automate taxes calculation](taxes-calculation.md).
-* [Configure tax types and setting up tax exemption rules](tax-type-configuration.md).
+* [Configure tax types](tax-type-configuration.md).
 * [Validate addresses](address-validation.md).
 
 

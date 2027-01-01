@@ -79,18 +79,20 @@ To view the product details of the added product:
 	* Widgets:
 		![Products details widgets](media/product-properties-widgets.png)
 
-## Set up product pack size
+## Sell in full units: cases, pallets, truckloads {: #set-up-product-pack-size }
 
 To ensure that orders are placed in the correct quantities, set a pack size for a product:
 
 1. In the main menu, click **Catalog**.
 1. In the next blade, select the required catalog.
 1. In the next blade, select the required product.
-1. In the next blade, set pack size.
+1. In the next blade, set **Minimum quantity** and **Pack size**.
 
 	![Add pack size](media/add-pack-size.png){: style="display: block; margin: 0 auto;" }
 
 1. Click **Save** in the toolbar.
+
+The cart checks both when an item is added, on every cart line, and again before the order is created. For example, with a pack size of 24 and a minimum quantity of 24, buyers order 24, 48, or 72.
 
 This helps suppliers fulfill orders smoothly without needing to cancel or unexpectedly adjust quantities:
 

@@ -28,6 +28,15 @@ To view the list of orders:
 
 ![Other order information](media/other-order-information.png)
 
+## Work across stores
+
+One back office serves all your stores:
+
+* **See the store**: The order list shows the store of each order.
+* **Filter orders**: Filter the list by store, organization or customer, and save the filters you use often. Quick filters in the order menu need [order indexing](indexation.md).
+* **Limit access**: [Limit order permissions to selected stores](../security/order-manager.md#limit-permission-scope).
+* **Report per store**: Build a report for each store with the [SQL Queries module](../sql-queries/overview.md) or [Power BI Reports](../integrations/power-bi/overview.md).
+
 ## Orders in Admin Shell
 
 Starting with Orders module 3.1022.0, the order screens in [Admin Shell](../admin-shell/overview.md) show the time of each order, filter the order list from its search bar, and open for read-only roles without errors. The search bar filters need Admin Shell 3.1099.0 or higher.

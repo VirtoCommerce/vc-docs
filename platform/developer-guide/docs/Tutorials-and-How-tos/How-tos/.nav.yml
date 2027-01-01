@@ -22,6 +22,7 @@ nav:
   - Extending Pricing Module: extending-pricing-module.md
   - Real-Time ERP Pricing: real-time-erp-pricing.md
   - Connecting Your ERP: connecting-your-erp.md
+  - Integrating a CRM: integrate-a-crm.md
   - Using Feature Flags with VC Platform and Frontend: feature-flags.md
   - Using responseGroup in Virto Commerce REST APIs: using-responseGroups-in-rest-api.md
   - Partial Updates for Entities Using PATCH-Endpoint: update-using-patch.md

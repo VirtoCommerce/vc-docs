@@ -24,6 +24,17 @@ The created quotes are processed in accordance with the defined [states flow](..
   </div>
 </div>
 
+## Example: Sell a large service, such as a roof replacement
+
+1. The buyer adds the service to the cart and [requests a quote](/storefront/user-guide/latest/shopping/submit-quotes/), with a comment and up to five attached files for the project details.
+1. The vendor opens the request in the Vendor portal, keeps the listed price or enters a new one, and sends a proposal.
+1. The buyer reviews the proposal in their account and approves it to place the order, or declines it.
+
+If the request includes services from several vendors, it is split by vendor, and each vendor sees only their part.
+
+!!! note
+    Requests reach the Vendor portal when the **Enable QuoteRequest split** setting is on; it is off by default. A service needs a listed price above zero to be added to the cart, so enter a starting price if the final price depends on the project.
+
 <br>
 <br>
 ********

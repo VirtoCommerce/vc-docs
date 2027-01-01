@@ -12,6 +12,14 @@ Our Marketplace solution provides separate self-service portals to manage a rang
 * [Operator portal](Operator-portal/overview.md) for operators, i.e. marketplace owners or representatives.
 * [Vendor portal](Vendor-portal/overview.md) for vendors, also known as sellers, merchants, distributors, suppliers, etc.
 
+## One cart, one checkout, an order per seller
+
+Shoppers put items from several sellers into one cart and check out once. Virto Commerce then splits the order by seller automatically. You see the whole order in the Operator portal, under [Operator Orders](Operator-portal/operator-orders.md). Each seller sees only their part in the Vendor portal, with its own order number and totals, and [processes and ships it](Vendor-portal/orders.md#process-order) there.
+
+## Portal features
+
+The tabs below list the tasks for each portal:
+
 === "Operator portal"
 
     The Operator Portal shares many functionalities with the Platform. You can refer to the Platform user documentation for guides on [modules](/platform/user-guide/latest/glossary#module) like [Catalog](/platform/user-guide/latest/catalog/overview), [Pricing](/platform/user-guide/latest/pricing/overview), [Notifications](/platform/user-guide/latest/notifications/overview), and more. Below are the marketplace specific features:

@@ -82,5 +82,5 @@ To check product's availability:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../managing-product-configurations">← Managing product configurations</a>
-    <a href="../managing-properties">Managing properties →</a>
+    <a href="../seasonal-catalogs-digital-line-sheets">Seasonal catalogs and digital line sheets →</a>
 </div>

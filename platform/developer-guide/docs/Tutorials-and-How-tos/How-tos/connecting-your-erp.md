@@ -61,5 +61,5 @@ Decide how your integration handles the following cases before you build it:
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../real-time-erp-pricing">← Real-time ERP pricing</a>
-    <a href="../feature-flags">Using feature flags →</a>
+    <a href="../integrate-a-crm">Integrating a CRM →</a>
 </div>
