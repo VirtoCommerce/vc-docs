@@ -23,17 +23,6 @@ The tax type can be selected in the following locations:
     * The available tax types can be configured in the VC Platform settings:<br>
      **Settings > Commerce > General > Tax types**
 
-## Tax exemptions
-
-To provide the exemption number for selected customers to the Avalara Tax API:
-
-1. Open **Customer details** for the customer you want to configure exemption for.
-1. Open **Dynamic properties** for the customer.
-1. Add `Tax exempt` dynamic property and select the `ShortText` type.
-1. Fill the exemption certificate number to the value of this property.
-
-
-
 <br>
 <br>
 ********

@@ -51,5 +51,5 @@ Barcode scanner search is now configured for the store.
 
 <div style="display: flex; justify-content: space-between;">
     <a href="../managing-properties">← Managing properties</a>
-    <a href="../managing-SEO">Managing SEO →</a>
+    <a href="../search-by-sku-and-part-number">Search by SKU and part number →</a>
 </div>

@@ -26,6 +26,6 @@ SEO has been enabled for the **Bolts** category.
 ********
 
 <div style="display: flex; justify-content: space-between;">
-    <a href="../configuring-barcode-scanner-search">← Configuring barcode scanner search</a>
+    <a href="../search-by-sku-and-part-number">← Search by SKU and part number</a>
     <a href="../add-videos">Adding videos →</a>
 </div>

@@ -42,6 +42,10 @@ To view the sign-in log:
 
 Each record carries the date, the user name as it was typed, the outcome, the failure reason if any, the sign-in type, the operator for on-behalf rows, IP address, host, user agent, store and member. Names are stored as they were at the time, so a later rename does not rewrite history. Deleting a user account does not delete their records.
 
+To send sign-in attempts to a SIEM, subscribe to `UserSignInAttemptEvent` in the Event Bus module.
+
+![Readmore](media/readmore.png){: width="25"} [Send logs and sign-in events to your SIEM](/platform/developer-guide/latest/Fundamentals/Logging/extended-logging#send-logs-and-sign-in-events-to-your-siem)
+
 ## Sign-in types in Admin Shell
 
 In [Admin Shell](../admin-shell/overview.md) 3.1101.0 and higher, the **Sign-in type** filter of the sign-in log lists the Platform sign-in types and the types added by installed modules: passkey sign-in from the [Passkeys](../passkeys/overview.md) module, one-time code sign-in from the [OTP](../otp/overview.md) module, and **Two-step verification (MFA)** from the [MFA](../mfa/overview.md) module. A module's type appears only while the module is installed.

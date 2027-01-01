@@ -152,8 +152,10 @@ Equivalent in other ecommerce platforms:
 Virto Commerce does not have a single minimum-order-quantity setting. The requirement is assembled from separate mechanisms:
 
 * **Per-product order limits** → the `minQuantity` and `maxQuantity` fields on a product, enforced through the xAPI Catalog schema.
-* **Order multiples** → pack size, which rounds ordered quantities to a fixed step. See [Set up product pack size](catalog/managing-products.md#set-up-product-pack-size).
+* **Order multiples** → pack size, which accepts only multiples of a fixed number. The cart does not round the quantity; it shows an error.
 * **Quantity-tiered pricing** → the minimum quantity set on a price list entry, which selects a price breakpoint rather than blocking a smaller order. See [Creating a new price list](pricing/creating-new-price-list.md).
+
+For an example, see [Sell in full units: cases, pallets, truckloads](catalog/managing-products.md#set-up-product-pack-size).
 
 ## Organization
 Same as **Company**. A profile for an entire company, within which you can store employee profiles, other company profiles, and those of individual customers related to that company.

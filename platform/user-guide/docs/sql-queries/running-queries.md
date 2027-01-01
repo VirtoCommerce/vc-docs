@@ -16,6 +16,9 @@ To save a report as PDF, use the **Save as PDF** option of the browser print dia
 !!! info
     Database connection strings are preconfigured within the Cloud environment. Once activated, these connections become available automatically after the SQL Queries module is installed. The list of Cloud-connected databases will then appear in the module interface without requiring additional configuration.
 
+## Report sales per seller
+
+In a marketplace, each order line stores the ID of its seller in the `VendorId` column. Group order lines by this column to report sales per seller, and export the result to CSV. A marketplace order is split into seller orders, so count either the customer orders or the seller orders, not both.
 
 <br>
 <br>

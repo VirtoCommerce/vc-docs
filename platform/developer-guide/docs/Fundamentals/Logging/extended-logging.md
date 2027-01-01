@@ -48,6 +48,19 @@ This code shows how Serilog is being initialized in the Platform:
 
 Your custom logging configuration service is now registered and applied by the Platform.
 
+## Send logs and sign-in events to your SIEM
+
+The Platform writes its logs through Serilog. They can reach your SIEM in the following ways:
+
+* **Serilog sink**: Add the sink for your SIEM in a module, as described above.
+* **OpenTelemetry**: The [Open Telemetry module](../../Extensibility/opentelemetry.md) sends logs over OTLP to your collector, which passes them on.
+* **Application Insights**: The [Application Insights module](application-insights.md) sends logs to Azure.
+
+Sign-in attempts are sent separately. Each attempt, successful or failed, raises `UserSignInAttemptEvent`. The [Event Bus module](../Event-Driven-Development/event-bus.md) can forward it to Azure Event Grid, and from there it can go to your SIEM.
+
+!!! note
+    The event contains the user name, the outcome, the failure reason, and the sign-in type. The IP address, host, and user agent are only in the [sign-in log](/platform/user-guide/latest/security/sign-in-log). For API calls with basic authentication, only failed attempts raise the event.
+
 ## References
 
 * [Serilog library](http://serilog.net/)

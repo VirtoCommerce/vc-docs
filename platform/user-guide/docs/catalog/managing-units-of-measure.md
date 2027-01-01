@@ -20,40 +20,45 @@ To simplify initial configuration, we have added default dimensions and their me
     | Kilogram | KG   | 1                         | KG        | ✔       |
     | Gram     | G    | 0.001                     | KG        | x       |
     | Pound    | LB   | 0.453592                  | KG        | x       |
-    | Ounce    | OZ   | 0.0283495                 | KG        | x       |
+    | Ounce    | OZ   | 0.02835                   | KG        | x       |
 
 === "Volume"
     | Name        | Code  | Conversion rate (to base) | Base unit | Default |
     |-------------|-------|---------------------------|-----------|---------|
     | Liter       | L     | 1                         | L         | ✔       |
     | Milliliter  | ML    | 0.001                     | L         | x       |
-    | Gallon      | GAL   | 0.264172                  | L         | x       |
-    | Fluid Ounce | FL OZ | 33.814                    | L         | x       |
+    | Gallon      | GAL   | 3.78541                   | L         | x       |
+    | Fluid Ounce | FL OZ | 0.029574                  | L         | x       |
 
 === "Length"
     | Name       | Code | Conversion rate (to base) | Base unit | Default |
     |------------|------|---------------------------|-----------|---------|
     | Meter      | M    | 1                         | M         | ✔       |
+    | Millimeter | MM   | 0.001                     | M         | x       |
     | Centimeter | CM   | 0.01                      | M         | x       |
-    | Inch       | IN   | 39.3701                   | M         | x       |
-    | Foot       | FT   | 3.28084                   | M         | x       |
+    | Kilometer  | KM   | 1000                      | M         | x       |
+    | Inch       | IN   | 0.0254                    | M         | x       |
+    | Foot       | FT   | 0.3048                    | M         | x       |
 
 === "Quantity"
     | Name  | Code | Conversion rate (to base) | Base unit | Default |
     |-------|------|---------------------------|-----------|---------|
     | Piece | PCS  | 1                         | PCS       | ✔       |
     | Dozen | DOZ  | 12                        | PCS       | x       |
-    | Pack  | PACK | 1                         | PCS       | x       |
+    | Pack  | PACK | 6                         | PCS       | x       |
     | Case  | CASE | 24                        | PCS       | x       |
 
 === "Time"
-    | Name  | Code | Conversion rate (to base) | Base unit | Default |
-    |-------|------|---------------------------|-----------|---------|
-    | Hour  | HR   | 1                         | HR        | ✔       |
-    | Day   | DAY  | 24                        | HR        | x       |
-    | Week  | WK   | 168                       | HR        | x       |
-    | Month | MO   | 730                       | HR        | x       |
+    | Name        | Code | Conversion rate (to base) | Base unit | Default |
+    |-------------|------|---------------------------|-----------|---------|
+    | Second      | S    | 1                         | S         | ✔       |
+    | Millisecond | MS   | 0.001                     | S         | x       |
+    | Minute      | M    | 60                        | S         | x       |
+    | Hour        | H    | 3600                      | S         | x       |
+    | Day         | D    | 86400                     | S         | x       |
+    | Week        | W    | 604800                    | S         | x       |
 
+The conversion rate shows how many base units are in one unit. For example, one inch is 0.0254 meters, so its rate is 0.0254.
 
 To add the pre-filled dimensions and their measure units to your initial configuration:
 
